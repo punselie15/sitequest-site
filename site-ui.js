@@ -33,7 +33,7 @@
     var row = document.getElementById("themeRow");
     if (row) row.innerHTML = (t === "dark" ? ICON_SUN.replace(' class="i-sun"', "") : ICON_MOON.replace(' class="i-moon"', "")) + "<span>" + tr(t === "dark" ? "Light mode" : "Dark mode") + "</span>";
     var mc = document.querySelector('meta[name="theme-color"]');
-    if (mc) mc.setAttribute("content", "#F5F1E8");
+    if (mc) mc.setAttribute("content", "#100E0D");
   }
   // one colour scheme (see the palette stylesheet): no day/night switch
 

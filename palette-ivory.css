@@ -113,12 +113,12 @@ html[data-theme="dark"] .logo__img--dark { display: none; }
    Same three colours; only the supporting tones and details change.
    ===================================================================== */
 
-/* Stand-in fonts sized like Bodoni Moda and Jost, so text doesn't re-wrap and jump when the real fonts arrive */
-@font-face { font-family: "SQ Serif Fallback"; src: local("Georgia"); size-adjust: 104.6%; }
-@font-face { font-family: "SQ Sans Fallback"; src: local("Arial"); size-adjust: 95.5%; }
+/* Stand-in fonts sized like Newsreader and Albert Sans, so text doesn't re-wrap and jump when the real fonts arrive */
+@font-face { font-family: "SQ Serif Fallback"; src: local("Georgia"); size-adjust: 97.9%; }
+@font-face { font-family: "SQ Sans Fallback"; src: local("Arial"); size-adjust: 102.5%; }
 :root, html[data-theme="dark"] {
-  --f-display: "Bodoni Moda", "SQ Serif Fallback", Georgia, serif;
-  --f-body: "Jost", "SQ Sans Fallback", system-ui, sans-serif;
+  --f-display: "Newsreader", "SQ Serif Fallback", Georgia, serif;
+  --f-body: "Albert Sans", "SQ Sans Fallback", system-ui, sans-serif;
   /* soft text: a warm grey that belongs with porcelain (was a cool grey) */
   --pc-2: #5B564C;
 }
@@ -182,3 +182,18 @@ html[data-theme="dark"] .err { color: #8E2438; }
 .final p { text-shadow: none; }
 .toast { background: #151411; color: #F5F1E8; }
 .build__rail span { background: #F5F1E8; }
+
+/* ===== Typography (2026-11-28): Newsreader headings, Albert Sans text ===== */
+h1, h2, h3, h4, .hero h1, .final h2, .rpage__hero h1, h2, .try input, .pk__tier-top b, .pk__name, .faq summary, .bk b, .cmp thead th, .cmp summary span { font-weight: 400; letter-spacing: -.01em; }
+.est__total, .ticket__total b, .receipt__total b, .pk__price b, .pk__tier-price strong { font-weight: 300; }
+.rpage__hero h1 { max-width: 11em; }
+.rpage__hero h1 em { display: block; }
+/* the logo keeps its size when a language has long menu words */
+.nav .logo { flex: none; }
+@media (min-width: 961px) and (max-width: 1360px) {
+  .nav__cta { letter-spacing: .08em; font-size: 11px; padding-inline: 1.1em; }
+  .nav__links a { padding-inline: .55em; font-size: .9rem; }
+  .nav__inner { gap: 14px; }
+}
+/* narrow laptop with long menu words: the hero button below covers the quote link */
+@media (min-width: 961px) and (max-width: 1180px) { html:not([lang="en"]) .nav__cta { display: none; } }

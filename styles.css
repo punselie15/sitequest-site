@@ -20,8 +20,8 @@
   --ink-2: var(--stone);
   --line: rgba(14, 22, 40, .12);
 
-  --f-display: "Bodoni Moda", Georgia, serif;
-  --f-body: "Jost", system-ui, sans-serif;
+  --f-display: "Newsreader", Georgia, serif;
+  --f-body: "Albert Sans", system-ui, sans-serif;
 
   --step--1: clamp(.88rem, .85rem + .12vw, .95rem);
   --step-0: clamp(1rem, .96rem + .2vw, 1.1rem);
@@ -1412,12 +1412,12 @@ html[data-theme="dark"] .theme-btn .i-moon { display: none; }
 .nav__tools .lang.is-open .lang__menu { display: grid; }
 .nav__tools .lang__menu li { margin: 0; }
 
-/* ===== Typography (2026-11-26): Bodoni Moda headings, Jost text ===== */
+/* ===== Typography: heading weights (fonts are set in :root and the palette file) ===== */
 h1, h2, h3, h4 { font-weight: 500; }
 .hero h1, .final h2, .rpage__hero h1, h2 { font-weight: 500; line-height: 1; }
 .btn, .nav__links a, .chip { font-family: var(--f-body); letter-spacing: .01em; }
 body { font-weight: 400; }
-/* prices and numbers stay crisp: Jost, not Bodoni's hairlines */
+/* prices and numbers use the text font so they stay crisp */
 .pk__price b, .pk__tier-price, .pk__tier-price b, .pk__tier-price strong, .est__total, .ticket__total b, .receipt__total b,
 .proof__item b, .pg-fit__n, .rpage__score b, .work__score b, .pk__tier-top b + * strong { font-family: var(--f-body); font-weight: 500; letter-spacing: -.01em; }
 
