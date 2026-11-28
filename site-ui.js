@@ -144,6 +144,13 @@
     if (/^(TEXTAREA|SELECT|INPUT)$/.test(el.tagName)) { if (!el.parentElement || !skipped(el.parentElement)) doAttrs(el); return; }
     if (skipped(el)) return;
     doAttrs(el);
+    // the quote button in the header: a short wording per language (__cta), so the menu fits on one line
+    if (el.classList && el.classList.contains("nav__cta")) {
+      if (el.__cta == null) el.__cta = el.textContent;
+      var short_ = lang !== "en" && DICT ? DICT.__cta || lookup(el.__cta) : null;
+      if (el.textContent !== (short_ || el.__cta)) el.textContent = short_ || el.__cta;
+      return;
+    }
     // the hero slogan: four separate lines, translated as one sentence
     if (el.tagName === "H1" && el.querySelector(".line > span")) {
       var spans = el.querySelectorAll(".line > span");

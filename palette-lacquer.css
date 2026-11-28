@@ -196,3 +196,9 @@ p, .lede, .pk__tier-sub, .pk__for { text-wrap: pretty; }
   .hero { padding-top: 104px; }
   .hero__sub { margin-top: 12px; gap: 12px 30px; }
 }
+/* other languages have longer menu words: use the compact header up to wider screens */
+@media (min-width: 961px) and (max-width: 1500px) {
+  html:not([lang="en"]) .nav__links a { padding-inline: .6em; font-size: .92rem; }
+  html:not([lang="en"]) .nav__inner { gap: 14px; }
+  html:not([lang="en"]) .nav__cta { letter-spacing: .08em; font-size: 11px; padding-inline: 1.1em; }
+}
