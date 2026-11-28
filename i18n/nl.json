@@ -12,7 +12,6 @@
  "Get a free quote": "Vraag een gratis offerte aan",
  "Menu": "Menu",
  "Because the first impression isn’t only important for people.": "Want een eerste indruk is er niet alleen voor mensen.",
- "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, pay only when you love it.": "Voor de meeste klanten is je website de eerste indruk van je bedrijf. Wij ontwerpen websites, webshops en apps voor kleine bedrijven: je ziet eerst een gratis voorbeeld en betaalt pas als je het geweldig vindt.",
  "Type your business name and watch it become a website.": "Typ je bedrijfsnaam en zie hem een website worden.",
  "Your business name": "Je bedrijfsnaam",
  "Kind of business": "Soort bedrijf",
@@ -795,5 +794,6 @@
   ]
  ],
  "Dark mode": "Donkere modus",
- "Light mode": "Lichte modus"
+ "Light mode": "Lichte modus",
+ "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, <strong class=\"usp\">pay only when you love it.</strong>": "Voor de meeste klanten is je website de eerste indruk van je bedrijf. Wij ontwerpen websites, webshops en apps voor kleine bedrijven: je ziet eerst een gratis voorbeeld en <strong class=\"usp\">betaalt pas als je het geweldig vindt.</strong>"
 }

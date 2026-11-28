@@ -12,7 +12,6 @@
  "Get a free quote": "Pide un presupuesto gratis",
  "Menu": "Menú",
  "Because the first impression isn’t only important for people.": "Porque la primera impresión no es importante solo para las personas.",
- "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, pay only when you love it.": "Para la mayoría de tus clientes, tu web es la primera impresión que se llevan de ti. Diseñamos webs, tiendas online y apps para pequeños negocios: mira primero una vista previa gratis y paga solo cuando te encante.",
  "Type your business name and watch it become a website.": "Escribe el nombre de tu negocio y míralo convertirse en una web.",
  "Your business name": "Nombre de tu negocio",
  "Kind of business": "Tipo de negocio",
@@ -795,5 +794,6 @@
   ]
  ],
  "Dark mode": "Modo oscuro",
- "Light mode": "Modo claro"
+ "Light mode": "Modo claro",
+ "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, <strong class=\"usp\">pay only when you love it.</strong>": "Para la mayoría de tus clientes, tu web es la primera impresión que se llevan de ti. Diseñamos webs, tiendas online y apps para pequeños negocios: mira primero una vista previa gratis y <strong class=\"usp\">paga solo cuando te encante.</strong>"
 }
