@@ -182,3 +182,6 @@ h1, h2, h3, h4, .hero h1, .final h2, .rpage__hero h1, h2, .try input, .pk__tier-
 .build__rail span { background: #100E0D; }
 .final p { text-shadow: none; }
 .toast { background: #EEE7DB; color: #100E0D; }
+/* no single word left alone on the last line */
+p, .lede, .pk__tier-sub, .pk__for { text-wrap: pretty; }
+.hero .lede { max-width: 29em; }
