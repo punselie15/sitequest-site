@@ -1146,7 +1146,8 @@ function pickFly(src,r){if(REDUCED||!src){bump();return}
   const b=bagEl().getBoundingClientRect(),x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-h/2,mx=(x0+x1)/2,my=Math.min(y0,y1)-120;
   el.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${x0}px,${y0-26}px) rotate(-4deg)`,offset:.35},{transform:`translate(${mx}px,${my}px) scale(.75) rotate(-10deg)`,offset:.7},{transform:`translate(${x1}px,${y1}px) scale(.18)`,opacity:.4}],{duration:1150,delay:380,easing:"cubic-bezier(.45,0,.25,1)",fill:"both"}).onfinish=()=>{el.remove();bump()}}
 function addItem(id,from,fromHero){const it=BYID[id];addLine({key:id,name:it.n,note:`${it.pcs} · ${TIER[it.tier].n} plate`,unit:it.p,snap:id});
-  if(fromHero)pickFly(snapOf(id),{left:from.x-60,top:from.y-45,width:120,height:90});else pickFly(snapOf(id),from)}
+  // the 3D chopsticks on the belt already pick the plate up: no second (2D) pick, just a nudge on the bag
+  if(fromHero)setTimeout(bump,REDUCED?0:650);else pickFly(snapOf(id),from)}
 function addLine(it){const same=lines.find(l=>l.key===it.key);same?same.qty++:lines.push({...it,qty:1});save();renderCart();toast(`${it.name} added to your order`)}
 const total=()=>lines.reduce((s,l)=>s+l.qty*l.unit,0);
 const FEE=2.95,FREE=40,MIN=15;
