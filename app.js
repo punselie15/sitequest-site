@@ -323,6 +323,7 @@ const ADDONS = [
     { id: "brand", name: "Complete brand identity", desc: "Mini identity plus icons, patterns and full guidelines.", price: 349 },
     { id: "cards", name: "Business card design", desc: "Print-ready front and back.", price: 39 },
     { id: "social", name: "Social media kit", desc: "Profile images, covers and 6 post templates.", price: 59 },
+    { id: "motion", name: "Animated logo", desc: "A short logo animation for your site and socials.", price: 59 },
   ]},
   { group: "Features", items: [
     { id: "booking", name: "Online booking", desc: "Connect Calendly, Cal.com or similar.", price: 99 },
@@ -331,7 +332,13 @@ const ADDONS = [
     { id: "whatsapp", name: "WhatsApp button", desc: "Customers message you in one tap.", price: 29 },
     { id: "newsletter", name: "Newsletter signup", desc: "Mailchimp, Brevo or similar.", price: 49 },
     { id: "blog", name: "Blog", desc: "Write and publish posts yourself.", price: 79, inc: ["signature"] },
-    { id: "login", name: "Customer login", desc: "Accounts and a private area. Starting price.", price: 199, from: true },
+    { id: "reviews", name: "Google reviews on your site", desc: "Your best reviews, shown automatically.", price: 39 },
+    { id: "insta", name: "Instagram feed", desc: "Your latest posts on your site.", price: 39 },
+    { id: "video", name: "Video header", desc: "A calm, looping video at the top of your homepage.", price: 49 },
+    { id: "notice", name: "Announcement bar", desc: "A strip for news, sales or holiday hours.", price: 19 },
+    { id: "privacy", name: "Cookie banner and privacy page", desc: "Clear consent and a privacy statement.", price: 39 },
+    { id: "domain", name: "Domain and email setup", desc: "We connect your domain and business email.", price: 29 },
+    { id: "login", name: "Customer login", desc: "Accounts and a private area. Starting price.", price: 199, from: true, appOnly: true },
   ]},
   { group: "Online store", note: "Payment provider fees (for example Mollie or Stripe) are paid by you to the provider and are not included.", items: [
     { id: "store", name: "Online store", desc: "Cart, checkout and order emails. Starting price.", price: 299, from: true },
@@ -346,7 +353,8 @@ const ADDONS = [
     { id: "gbp", name: "Google Business Profile", desc: "We set up or tidy your profile.", price: 49 },
     { id: "copy", name: "Copywriting", desc: "We write your text. Per page.", price: 49, perPage: true },
     { id: "ai", name: "AI-assisted copy", desc: "Drafted with AI, edited by us. Per page.", price: 19, perPage: true },
-    { id: "translate", name: "Professional translation", desc: "Priced per word after we see your text.", quote: true },
+    { id: "photos", name: "Photo touch-up", desc: "We crop, colour-correct and optimise up to 20 photos.", price: 49 },
+    { id: "stock", name: "Free-licence photos", desc: "We pick matching photos for every page.", price: 29 },
   ]},
 ];
 const CARE = [
@@ -356,6 +364,7 @@ const CARE = [
   { id: "pro", name: "Pro", price: 99, desc: "Plus 3 hours of edits, priority support, monthly report." },
 ];
 const ALL_ADDONS = ADDONS.flatMap(g => g.items);
+const LANG_PRICE = 15; // per extra language, translation included (the client checks it)
 
 /* ============ Packages + live demos ============ */
 const pkState = { pk: "essential" };
@@ -934,6 +943,7 @@ addEventListener("load", () => setTimeout(() => {
 /* ============ Calculator ============ */
 const calc = Object.assign({ kind: "website", style: null, step: 0, pk: "essential", minPk: "basic", pagesSel: ["Home", "About us", "Services", "Contact"], pages: 0, langs: 0, addons: [], care: "basic" }, store.get("calc", {}));
 if (!PACKAGES[calc.pk]) calc.pk = "essential";
+calc.addons = calc.addons.filter(id => ALL_ADDONS.some(x => x.id === id && (!x.appOnly || calc.kind === "app")));
 if (!Array.isArray(calc.pagesSel)) calc.pagesSel = ["Home", "About us", "Services", "Contact"];
 
 /* What the client tells us in their own words */
@@ -1003,7 +1013,7 @@ const ICO = {
 };
 const ico = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k] || ICO.spark}"/></svg>`;
 const PAGE_ICON = { Home: "home", "About us": "users", Services: "spark", Prices: "tag", Products: "bag", "Our work": "image", Reviews: "star", Team: "users", "Book online": "calendar", "Blog / news": "doc", Questions: "help", Vacancies: "brief", Contact: "mail" };
-const ADDON_ICON = { logo: "pen", mini: "palette", brand: "palette", cards: "card", social: "phone", booking: "calendar", form: "inbox", maps: "map", whatsapp: "chat", newsletter: "mail", blog: "doc", login: "lock", store: "store", catalog: "box", filter: "filter", coupons: "tag", analytics: "chart", seo: "search", local: "pin", gbp: "store", copy: "pen", ai: "wand", translate: "globe" };
+const ADDON_ICON = { logo: "pen", mini: "palette", brand: "palette", cards: "card", social: "phone", booking: "calendar", form: "inbox", maps: "map", whatsapp: "chat", newsletter: "mail", blog: "doc", login: "lock", store: "store", catalog: "box", filter: "filter", coupons: "tag", analytics: "chart", seo: "search", local: "pin", gbp: "store", copy: "pen", ai: "wand", motion: "spark", reviews: "star", insta: "image", video: "image", notice: "tag", privacy: "lock", domain: "globe", photos: "image", stock: "image" };
 const POPULAR = ["logo", "booking", "whatsapp", "newsletter", "blog", "copy", "local", "gbp"];
 
 const BUILD_STEPS = ["What", "Look", "Pages", "Extras", "You", "Your menu"];
@@ -1047,7 +1057,7 @@ function calcTotals() {
   const pagesTotal = calc.pagesSel.length;
   const lines = isBrand() ? [] : [{ l: `${SIZES[calc.pk]} website (${p.name}), ${pagesTotal} pages`, v: p.price }];
   if (!isBrand() && calc.pages) lines.push({ l: `${calc.pages} extra page${calc.pages > 1 ? "s" : ""}`, v: calc.pages * 49 });
-  if (!isBrand() && calc.langs) lines.push({ l: `${calc.langs} extra language${calc.langs > 1 ? "s" : ""}`, v: calc.langs * 5 });
+  if (!isBrand() && calc.langs) lines.push({ l: `${calc.langs} extra language${calc.langs > 1 ? "s" : ""}`, v: calc.langs * LANG_PRICE });
   let quote = false;
   calc.addons.forEach(id => {
     const a = ALL_ADDONS.find(x => x.id === id); if (!a) return;
@@ -1086,13 +1096,13 @@ function stepHTML(i) {
     <div class="pg-fit"><span class="pg-fit__n">${t.pagesTotal}</span><span><b>${t.pagesTotal === 1 ? "page" : "pages"} = our ${SIZES[calc.pk].toLowerCase()} website, ${eur(p.price)}</b><small>Live about ${p.days} days after you approve your free preview.</small></span></div>
     <div class="pg-opts">
       <label class="tog"><input type="checkbox" data-special ${calc.minPk === "signature" ? "checked" : ""}><i aria-hidden="true"></i><span><b>Make it extra special</b><small>Our most detailed design and rich animation</small></span></label>
-      <div class="tog tog--step"><span><b>Other languages</b><small>${eur(5)} each, you supply the text</small></span><div class="stepper"><button type="button" data-step="langs" data-d="-1" aria-label="Fewer languages">−</button><output>${calc.langs}</output><button type="button" data-step="langs" data-d="1" aria-label="More languages">+</button></div></div>
+      <div class="tog tog--step"><span><b>Other languages</b><small>${eur(LANG_PRICE)} each, translation included</small></span><div class="stepper"><button type="button" data-step="langs" data-d="-1" aria-label="Fewer languages">−</button><output>${calc.langs}</output><button type="button" data-step="langs" data-d="1" aria-label="More languages">+</button></div></div>
     </div>`;
   }
   if (i === 3) {
     // Popular extras first, as big icon tiles; everything else folds away so the step stays short.
     const pop = isBrand() ? BRAND_IDS : [...POPULAR, ...(calc.kind === "store" || calc.addons.includes("store") ? ["catalog", "coupons", "filter"] : []), ...(calc.kind === "app" ? ["login"] : [])];
-    const rest = isBrand() ? [] : ALL_ADDONS.map(a => a.id).filter(id => !pop.includes(id) && id !== "store" && !(id === "login" && calc.kind === "app") && (!["catalog", "coupons", "filter"].includes(id) || calc.kind === "store"));
+    const rest = isBrand() ? [] : ALL_ADDONS.map(a => a.id).filter(id => !pop.includes(id) && id !== "store" && id !== "login" && (!["catalog", "coupons", "filter"].includes(id) || calc.kind === "store"));
     const tile = id => {
       const a = ALL_ADDONS.find(x => x.id === id), inc = !isBrand() && a.inc && a.inc.includes(calc.pk), on = inc || calc.addons.includes(id);
       return `<button class="xt${inc ? " is-inc" : ""}" type="button" data-addon="${id}" aria-pressed="${on}" ${inc ? "disabled" : ""} title="${a.desc}">${ico(ADDON_ICON[id] || "spark")}<b>${a.name}</b><em>${inc ? "Included" : a.quote ? "Quote" : (a.from ? "from " : "") + eur(a.price) + (a.perPage ? "/page" : "")}</em><span class="xt__tick" aria-hidden="true"></span></button>`;
@@ -1306,7 +1316,7 @@ function briefPayload() {
     ["Are there monthly costs?", "Only if you choose a care plan, which covers hosting, updates and backups. You can also host it yourself. Your domain name renews yearly with your registrar, usually around €10–15."],
     ["How long does it take?", "Basic sites go live about 5 days after you approve the preview, Essential about 7, Business about 14, Signature about 21. It depends on how quickly we get your text and photos."],
     ["Do I need technical knowledge?", "No. We handle the technical side. With Business and Signature you can edit your own text and photos in a simple editor."],
-    ["Can I add pages or languages later?", "Yes. Extra pages are €49 each, extra languages €5 each to set up. Translation is quoted separately, or you supply your own text."],
+    ["Can I add pages or languages later?", "Yes. Extra pages are €49 each and extra languages €15 each, translation included. You check the text before it goes live."],
     ["Can I move my site to another provider?", "Yes, any time. We give you the files and help you move. No lock-in."],
     ["How do I reach you?", "Email hello@sitequest.studio. A real person replies within two working days. Prefer to talk? Tick “I’d like a short call” in your site menu and we’ll ring you."],
   ];

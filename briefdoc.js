@@ -41,7 +41,15 @@ const FEATURE_TASKS = {
   gbp: { decide: ["Does a Google Business Profile exist already, and who owns it?"], done: "The profile is verified, complete and links to the new site." },
   copy: { decide: ["Tone of voice: formal, friendly or playful?", "Which questions go in the online story questionnaire?"], done: "The client approves the text for every page." },
   ai: { decide: ["Tone of voice, and three facts every page must get right"], done: "The client approves the edited text for every page." },
-  translate: { decide: ["Which languages, and how many words roughly?"], done: "Every page reads naturally in each language." },
+  motion: { decide: ["Where will the animation be used: site, socials or video?"], done: "Animated logo delivered as web file and MP4." },
+  reviews: { decide: ["Which review source, and is there a minimum rating to show?"], done: "Reviews show on the site and update on their own." },
+  insta: { decide: ["Which Instagram account?"], done: "The latest posts appear on the site." },
+  video: { decide: ["Who supplies the footage, or should we pick free-licence video?"], done: "The video loops smoothly and has a still image on slow connections." },
+  notice: { decide: ["What should the first announcement say?"], done: "The client can change or hide the bar." },
+  privacy: { decide: ["Which tools collect data (analytics, forms, embeds)?"], done: "Cookie consent works and the privacy page lists every tool." },
+  domain: { decide: ["Which domain, where is it registered, and which email addresses are needed?"], done: "The site runs on the domain and the email addresses send and receive." },
+  photos: { decide: ["Which photos, and in what order?"], done: "Up to 20 photos are cropped, colour-corrected and optimised." },
+  stock: { decide: ["Which mood: bright, warm, minimal?"], done: "Every page has matching free-licence photos, credited where needed." },
   logo: { decide: ["Three words that describe the brand", "Logos you like and dislike, and why"], done: "Final logo delivered in SVG, PNG and PDF, light and dark versions." },
   mini: { decide: ["Three words that describe the brand", "Brands they admire"], done: "Logo, colours, fonts and a one-page guide are delivered." },
   brand: { decide: ["Brand personality, audience and competitors", "Where will the brand be used most?"], done: "Full identity and guidelines are delivered and approved." },
@@ -90,7 +98,7 @@ function projectBrief() {
     const inc = !isBrand() && a.inc && a.inc.includes(calc.pk);
     add(a.name, `${a.desc}${inc ? " Included in the package." : ""}`, ft.decide, ft.done);
   });
-  if (!isBrand() && calc.langs) add(`${calc.langs} extra language${calc.langs > 1 ? "s" : ""}`, "Added in the build menu.", ["Which languages, and who supplies the text?"], "A language switcher works on every page.");
+  if (!isBrand() && calc.langs) add(`${calc.langs} extra language${calc.langs > 1 ? "s" : ""}`, "Added in the build menu.", ["Which languages? We translate; the client checks the text."], "A language switcher works on every page.");
   if (!isBrand()) {
     if (!calc.addons.includes("copy") && !calc.addons.includes("ai")) add("Text and content", `${p.brand.content}.`, ["Who writes what, and by when?", "Tone of voice in three words"], "Every page has approved text and images.");
     add("Quality check", "Every SiteQuest site is checked before launch.", ["Any must-test devices or browsers for this client?"], "Fast on 4G, readable contrast, works with keyboard and screen readers, no broken links.");
