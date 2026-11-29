@@ -766,7 +766,7 @@ document.addEventListener("click", e => { if (!e.target.closest(".pick")) Object
 const countBy = (k, v) => SITES.filter(s => s[k] === v).length;
 makePick($("#pStyle"), "style", "Style", [{ v: "All", label: "All styles", all: "All 20 styles", sub: `${SITES.length} concepts` }, ...DESIGN_STYLES.map(st => ({ v: st.id, tile: styleTile(st), sub: `${countBy("style", st.id)} concepts` }))], "pick__pop--styles");
 makePick($("#pCx"), "cx", "Detail", [{ v: "All", label: "Any detail" }, { v: "Minimal", sub: "Calm and simple" }, { v: "Balanced", sub: "A bit of everything" }, { v: "Rich", sub: "Lots of motion and depth" }]);
-makePick($("#pPk"), "pk", "Package", [{ v: "All", label: "Any package" }, { v: "Essential", sub: "from €499" }, { v: "Business", sub: "from €999" }, { v: "Signature", sub: "from €1,999" }, { v: "Saved", label: "My saved concepts", sub: "Tap the heart to save one" }]);
+makePick($("#pPk"), "pk", "Package", [{ v: "All", label: "Any package" }, { v: "Basic", sub: "from €299" }, { v: "Essential", sub: "from €499" }, { v: "Business", sub: "from €999" }, { v: "Signature", sub: "from €1,999" }, { v: "Saved", label: "My saved concepts", sub: "Tap the heart to save one" }]);
 function syncClear() { $("#fClear").hidden = show.industry === "All" && show.style === "All" && show.cx === "All" && show.pk === "All"; }
 $("#fClear").addEventListener("click", () => {
   show.industry = show.style = show.cx = show.pk = "All";
