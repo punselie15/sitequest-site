@@ -1150,6 +1150,17 @@ function stepHTML(i) {
     ${sec("Your wishes", 4, `${(f.wants || []).length ? `<ul class="mc__wants">${f.wants.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}${f.bNotes ? `<p class="mc__note">“${esc(f.bNotes)}”</p>` : ""}${f.bSite ? `<p>Current site: ${esc(f.bSite)}</p>` : ""}${menuFiles.length ? `<div class="files files--sm">${menuFiles.map(x => `<figure class="file">${x.data ? `<img src="${x.data}" alt="">` : `<span class="file__doc">PDF</span>`}<figcaption>${esc(x.name)}</figcaption></figure>`).join("")}</div>` : ""}${!(f.wants || []).length && !f.bNotes && !f.bSite && !menuFiles.length ? "<p>Nothing added yet</p>" : ""}${f.call ? `<p class="mc__call">Would like a call · ${esc(f.callTime || "")}${f.bPhone ? ` · ${esc(f.bPhone)}` : ""}</p>` : ""}`)}
     <div class="mc__total"><span>One-time price</span><b class="est__total" data-to="${t.one}">${eur(0)}</b><small>excl. VAT (${eur(t.one * 1.21)} incl.)${t.care.price ? ` · plus ${eur(t.care.price)}/mo` : ""}</small></div>
     <div class="est__split"><div><small>Today</small><b>€0</b><span>Free preview</span></div><div><small>After you approve</small><b>${eur(h1)}</b><span>Half to start</span></div><div><small>At launch</small><b>${eur(t.one - h1)}</b><span>About ${t.days} days later</span></div></div>
+    <div class="mc__next">
+      <p class="mc__next-h">What happens next</p>
+      <ol class="mc__flow">
+        <li><b>You send it</b><span>Takes a minute.</span></li>
+        <li><b>We contact you</b><span>Within two working days.</span></li>
+        <li><b>Your free preview</b><span>Made exactly how you want it.</span></li>
+        <li><b>We build it</b><span>A few days, once you’re happy.</span></li>
+        <li><b>You pay, it’s yours</b><span>When you approve the design.</span></li>
+      </ol>
+      <p class="mc__next-sure">You only pay when you’re sure.</p>
+    </div>
     <div class="mc__send">
       <button class="btn btn--petal mc__go" type="button" data-brief-action="send">Get my free quote</button>
       <button class="btn btn--ghost" type="button" data-brief-action="print">Save as PDF</button>
