@@ -1,6 +1,6 @@
 /* "See it first. Pay later." — the logo draws itself, one step at a time.
    Steps 1–4: the camera is zoomed in and follows the pen as each quarter of the ring is drawn.
-   Step 5: it zooms out, the cursor glides in and clicks the logo complete ("It’s yours.").
+   Step 5 ("You pay"): it zooms out, the cursor glides into the open spot and clicks the logo complete ("It’s yours.").
    The five steps underneath light up in sync. Tap the logo to play it again. */
 (function () {
   "use strict";
@@ -11,28 +11,28 @@
   var q = function (s) { return svg.querySelector(s); };
   var reveal = q(".pm-reveal"), cut = q(".pm-cut"), nib = q(".pm-nib"), cursor = q(".pm-cursor"), ripple = q(".pm-ripple");
   var guide = q(".pm-guide"), ticks = q(".pm-ticks"), nums = svg.querySelectorAll(".pm-num");
-  var capN = fig.querySelector(".pmark__n"), capT = fig.querySelector(".pmark__t"), yours = fig.querySelector(".pmark__yours");
+  var capN = fig.querySelector(".pmark__n"), capT = fig.querySelector(".pmark__t"), yours = fig.querySelector(".pmark__yours"), pay = fig.querySelector(".pmark__pay");
   var items = steps.querySelectorAll("li"), bar = steps.querySelector(".steps__progress");
 
   var C = { x: 46.9, y: 46.1, r: 30.1 };           // centre line of the ring
+  var GAP = 141.37;                                 // where the cursor sits (degrees, clockwise from the top): the ring starts and ends here, so that spot stays open
   var FULL = { x: 47.5, y: 48.5, w: 92 };           // the whole logo in view
   var ZOOM_W = 46;                                  // zoomed-in view width
   var S = { p: 1, z: 0, cur: 1, click: 0 };          // drawn (0–1), zoom (0–1), cursor in (0–1), click (0–1)
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function render() {
-    var a = S.p * Math.PI * 2;
+    var a = (GAP + S.p * 360) * Math.PI / 180;
     var fx = C.x + C.r * .78 * Math.sin(a), fy = C.y - C.r * .78 * Math.cos(a);
     var w = lerp(FULL.w, ZOOM_W, S.z), cx = lerp(FULL.x, fx, S.z), cy = lerp(FULL.y, fy, S.z);
     svg.setAttribute("viewBox", (cx - w / 2).toFixed(2) + " " + (cy - w / 2).toFixed(2) + " " + w.toFixed(2) + " " + w.toFixed(2));
     reveal.setAttribute("stroke-dashoffset", (100 * (1 - S.p)).toFixed(3));
     reveal.setAttribute("stroke-dasharray", S.p >= 1 ? "none" : "100 100");
-    nib.setAttribute("transform", "rotate(" + (S.p * 360).toFixed(2) + " " + C.x + " " + C.y + ")");
+    nib.setAttribute("transform", "rotate(" + (GAP + S.p * 360).toFixed(2) + " " + C.x + " " + C.y + ")");
     // the cursor glides in from the lower right, then presses down on the click
     var off = (1 - S.cur) * 34, press = 1 - .12 * Math.sin(Math.min(S.click, 1) * Math.PI);
     cursor.setAttribute("transform", "translate(" + off.toFixed(2) + " " + off.toFixed(2) + ") translate(55.66 57.94) scale(" + press.toFixed(3) + ") translate(-55.66 -57.94)");
     cursor.style.opacity = S.cur;
-    cut.setAttribute("opacity", S.click > .45 ? 1 : 0);
     var rp = Math.max(0, Math.min(1, (S.click - .45) / .55));
     ripple.setAttribute("r", (3 + rp * 13).toFixed(2));
     ripple.style.opacity = rp > 0 && rp < 1 ? (1 - rp) * .9 : 0;
@@ -41,7 +41,7 @@
   function caption(k) {
     var done = k > 5;
     capN.textContent = done ? "" : "0" + k;
-    capT.textContent = done ? yours.textContent : (items[k - 1].querySelector("h3") || {}).textContent || "";
+    capT.textContent = done ? yours.textContent : k === 5 ? pay.textContent : (items[k - 1].querySelector("h3") || {}).textContent || "";
     fig.classList.toggle("is-yours", done);
   }
   function light(k) {           // k = current step (1–5), 6 = all done
