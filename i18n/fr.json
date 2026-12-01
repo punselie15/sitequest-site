@@ -836,5 +836,9 @@
  "You pay, it’s yours": "Vous payez, il est à vous",
  "When you approve the design.": "Quand vous validez le design.",
  "You only pay when you’re sure.": "Vous ne payez que lorsque vous êtes sûr.",
- "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Aucun abonnement chez nous : vous payez votre site une seule fois. Votre nom de domaine se renouvelle chaque année auprès de votre registraire, généralement 10 à 15 €."
+ "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Aucun abonnement chez nous : vous payez votre site une seule fois. Votre nom de domaine se renouvelle chaque année auprès de votre registraire, généralement 10 à 15 €.",
+ "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Une page standard est une page de contenu avec jusqu’à six sections, comme Accueil, À propos ou Contact. Les prix sont des prix de départ, hors TVA. Vous recevez une facture professionnelle : la TVA est généralement récupérable et le coût déductible.",
+ "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Facture professionnelle : TVA généralement récupérable, coût déductible.",
+ "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "En général, oui. Vous recevez une vraie facture au nom de votre entreprise. Si vous êtes assujetti à la TVA, vous pouvez normalement la récupérer, et le coût compte comme une charge professionnelle. Votre comptable vous dira comment cela s’applique à vous.",
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Puis-je le déduire de mon entreprise ?<i aria-hidden=\"true\"></i>"
 }

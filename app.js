@@ -1148,7 +1148,7 @@ function stepHTML(i) {
     ${sec("Extras", 3, extras.length ? `<ul>${extras.map(x => `<li><span>${x.l}</span><span>${x.inc ? "Included" : x.q ? "Quote" : eur(x.v)}</span></li>`).join("")}</ul>` : "<p>None</p>")}
     ${favs.size ? sec("Examples you liked", 1, `<p>${[...favs].map(siteById).filter(Boolean).map(s => esc(s.name)).join(" · ")}</p>`) : ""}
     ${sec("Your wishes", 4, `${(f.wants || []).length ? `<ul class="mc__wants">${f.wants.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}${f.bNotes ? `<p class="mc__note">“${esc(f.bNotes)}”</p>` : ""}${f.bSite ? `<p>Current site: ${esc(f.bSite)}</p>` : ""}${menuFiles.length ? `<div class="files files--sm">${menuFiles.map(x => `<figure class="file">${x.data ? `<img src="${x.data}" alt="">` : `<span class="file__doc">PDF</span>`}<figcaption>${esc(x.name)}</figcaption></figure>`).join("")}</div>` : ""}${!(f.wants || []).length && !f.bNotes && !f.bSite && !menuFiles.length ? "<p>Nothing added yet</p>" : ""}${f.call ? `<p class="mc__call">Would like a call · ${esc(f.callTime || "")}${f.bPhone ? ` · ${esc(f.bPhone)}` : ""}</p>` : ""}`)}
-    <div class="mc__total"><span>One-time price</span><b class="est__total" data-to="${t.one}">${eur(0)}</b><small>excl. VAT (${eur(t.one * 1.21)} incl.)</small></div>
+    <div class="mc__total"><span>One-time price</span><b class="est__total" data-to="${t.one}">${eur(0)}</b><small>excl. VAT (${eur(t.one * 1.21)} incl.)</small><small class="mc__tax">Business invoice: VAT usually reclaimable, cost tax-deductible.</small></div>
     <div class="est__split"><div><small>Today</small><b>€0</b><span>Free preview</span></div><div><small>After you approve</small><b>${eur(h1)}</b><span>Half to start</span></div><div><small>At launch</small><b>${eur(t.one - h1)}</b><span>About ${t.days} days later</span></div></div>
     <div class="mc__next">
       <p class="mc__next-h">What happens next</p>
@@ -1322,6 +1322,7 @@ function briefPayload() {
     ["Do I really pay nothing upfront?", "Yes. We design your homepage first and show it to you on a private link. You only pay once you approve it: half to start building, half when your site goes live. If you don’t like it, you owe nothing."],
     ["What happens if I don’t like the preview?", "Tell us what’s off and we’ll take another pass. If it still isn’t right, you walk away. No invoice, no hard feelings. We keep the design files."],
     ["Who owns my website?", "You do. Your domain, your content and the finished site are yours once it’s paid. If you ever leave, we hand everything over."],
+    ["Can I deduct it from my business?", "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you."],
     ["Are there monthly costs?", "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15."],
     ["How long does it take?", "Basic sites go live about 5 days after you approve the preview, Essential about 7, Business about 14, Signature about 21. It depends on how quickly we get your text and photos."],
     ["Do I need technical knowledge?", "No. We handle the technical side. With Business and Signature you can edit your own text and photos in a simple editor."],

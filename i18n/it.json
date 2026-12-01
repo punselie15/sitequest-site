@@ -836,5 +836,9 @@
  "You pay, it’s yours": "Paghi ed è tuo",
  "When you approve the design.": "Quando approvi il design.",
  "You only pay when you’re sure.": "Paghi solo quando sei sicuro.",
- "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Nessun canone mensile da parte nostra: paghi il sito una volta sola. Il tuo dominio si rinnova ogni anno presso il tuo registrar, di solito circa 10–15 €."
+ "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Nessun canone mensile da parte nostra: paghi il sito una volta sola. Il tuo dominio si rinnova ogni anno presso il tuo registrar, di solito circa 10–15 €.",
+ "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Una pagina standard è una pagina di contenuti con fino a sei sezioni, come Home, Chi siamo o Contatti. I prezzi sono prezzi di partenza, IVA esclusa. Ricevi una fattura aziendale: l’IVA di solito è detraibile e il costo deducibile.",
+ "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Fattura aziendale: IVA di solito detraibile, costo deducibile.",
+ "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Di solito sì. Ricevi una fattura regolare intestata alla tua attività. Se hai la partita IVA puoi normalmente detrarre l’IVA, e il costo conta come spesa aziendale. Il tuo commercialista ti dirà come funziona nel tuo caso.",
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Posso dedurlo dalla mia attività?<i aria-hidden=\"true\"></i>"
 }

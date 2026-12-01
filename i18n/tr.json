@@ -836,5 +836,9 @@
  "You pay, it’s yours": "Ödersin, site senindir",
  "When you approve the design.": "Tasarımı onayladığında.",
  "You only pay when you’re sure.": "Yalnızca emin olduğunda ödersin.",
- "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Bizden aylık ücret yok: siten için bir kez ödersin. Alan adın her yıl kayıt firmanda yenilenir, genellikle yaklaşık 10–15 €."
+ "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Bizden aylık ücret yok: siten için bir kez ödersin. Alan adın her yıl kayıt firmanda yenilenir, genellikle yaklaşık 10–15 €.",
+ "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Standart bir sayfa, Ana Sayfa, Hakkımızda ya da İletişim gibi en fazla altı bölümlü tek bir içerik sayfasıdır. Fiyatlar başlangıç fiyatlarıdır, KDV hariçtir. Kurumsal fatura alırsın; KDV genellikle geri alınabilir ve maliyet gider olarak düşülebilir.",
+ "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Kurumsal fatura: KDV genellikle geri alınabilir, maliyet vergiden düşülebilir.",
+ "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Genellikle evet. İşletmenin adına düzgün bir fatura alırsın. KDV mükellefiysen KDV’yi normalde geri alabilirsin ve maliyet işletme gideri sayılır. Muhasebecin senin durumunda nasıl işlediğini teyit eder.",
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Bunu işletmemden düşebilir miyim?<i aria-hidden=\"true\"></i>"
 }

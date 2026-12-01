@@ -836,5 +836,9 @@
  "You pay, it’s yours": "Płacisz, strona jest Twoja",
  "When you approve the design.": "Gdy zatwierdzisz projekt.",
  "You only pay when you’re sure.": "Płacisz dopiero, gdy masz pewność.",
- "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Żadnych opłat miesięcznych u nas: za stronę płacisz raz. Domenę odnawiasz co roku u swojego rejestratora, zwykle za około 10–15 €."
+ "No monthly fee from us: you pay once for your site. Your domain name renews yearly with your registrar, usually around €10–15.": "Żadnych opłat miesięcznych u nas: za stronę płacisz raz. Domenę odnawiasz co roku u swojego rejestratora, zwykle za około 10–15 €.",
+ "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Standardowa podstrona to jedna strona treści z maksymalnie sześcioma sekcjami, np. Start, O nas czy Kontakt. Ceny są cenami wyjściowymi, bez VAT. Otrzymujesz fakturę firmową, więc VAT zwykle można odliczyć, a koszt wliczyć w koszty firmy.",
+ "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Faktura firmowa: VAT zwykle do odliczenia, koszt do odliczenia od podatku.",
+ "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Zwykle tak. Otrzymujesz porządną fakturę na swoją firmę. Jeśli jesteś płatnikiem VAT, zwykle możesz go odliczyć, a koszt zalicza się do kosztów firmy. Twój księgowy potwierdzi, jak to wygląda w Twoim przypadku.",
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Czy mogę to odliczyć w firmie?<i aria-hidden=\"true\"></i>"
 }

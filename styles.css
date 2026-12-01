@@ -1618,3 +1618,4 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
   .mc__flow li { grid-template-columns: 27px 1fr; justify-items: start; column-gap: 14px; row-gap: 0; padding: 0; }
   .mc__flow li::before { grid-row: span 2; margin: 0; }
 }
+.mc__tax { font-size: .8rem; letter-spacing: .01em; color: var(--ink-2); opacity: .85; margin-top: 2px; }
