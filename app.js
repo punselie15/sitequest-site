@@ -142,7 +142,7 @@ if (window.gsap && !REDUCED) {
   gsap.to(".hero__canvas-wrap", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   $$(".reveal").forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-  gsap.to(".steps__progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 80%", end: "bottom 55%", scrub: true } });
+  // the progress line under the five steps is driven by promise-mark.js, in step with the logo being drawn
   gsap.from("#steps li", { opacity: 0, y: 30, stagger: .12, duration: .9, ease: "expo.out", scrollTrigger: { trigger: "#steps", start: "top 80%" } });
   // When the page changes height (filtering the portfolio, "Show all", late images), re-measure the scroll
   // animations. Without this, every heading below the portfolio stayed invisible after picking a filter.

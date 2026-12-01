@@ -1565,3 +1565,34 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
   .hero h1 .line:nth-child(2) > span { animation-delay: .09s; } .hero h1 .line:nth-child(3) > span { animation-delay: .18s; } .hero h1 .line:nth-child(4) > span { animation-delay: .27s; }
   .hero__sub > * { animation: heroUp .9s cubic-bezier(.16,1,.3,1) .45s both; }
 }
+
+/* ============ Promise: the logo draws itself, one step at a time (promise-mark.js) ============ */
+.promise__top.has-mark { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 360px); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.promise__text { display: grid; gap: 20px; align-content: center; }
+.pmark { margin: 0; display: grid; gap: 14px; justify-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pmark__svg { width: 100%; aspect-ratio: 1; display: block; overflow: hidden; -webkit-mask-image: radial-gradient(circle closest-corner, #000 66%, transparent 97%); mask-image: radial-gradient(circle closest-corner, #000 66%, transparent 97%);
+  background: radial-gradient(closest-side, rgba(238,231,219,.035), rgba(238,231,219,0) 72%); }
+.pm-ring { fill: var(--ink); }
+.pm-guide { stroke: var(--ink); stroke-opacity: .16; stroke-width: .35; stroke-dasharray: .5 1.4; }
+.pm-ticks line { stroke: var(--ink); stroke-opacity: .3; stroke-width: .35; stroke-linecap: round; }
+.pm-num { font-family: var(--f-display); font-size: 3.4px; letter-spacing: .04em; fill: var(--ink-2); opacity: .35; transition: fill .5s, opacity .5s; }
+.pm-num.is-on { fill: var(--ion, var(--pollen)); opacity: 1; }
+.pm-nib__dot { fill: var(--ion, var(--pollen)); }
+.pm-cursor path { fill: var(--ion, var(--pollen)); stroke: var(--ion, var(--pollen)); }
+.pm-ripple { stroke: var(--ion, var(--pollen)); stroke-width: .6; opacity: 0; }
+.pmark__cap { display: flex; align-items: baseline; gap: 12px; min-height: 1.6em; font-family: var(--f-display); font-size: var(--step-0); color: var(--ink); white-space: nowrap; }
+.pmark__n { font-family: var(--f-body); font-size: 11px; letter-spacing: .2em; color: var(--ion, var(--pollen)); }
+.pmark__n:empty { display: none; }
+.pmark.is-yours .pmark__t { color: var(--ion, var(--pollen)); font-style: italic; font-size: var(--step-1); }
+.pmark__cap .pmark__t { animation: pmCap .6s cubic-bezier(.2,.7,.2,1); }
+@keyframes pmCap { from { opacity: 0; transform: translateY(6px); } }
+/* the five steps light up in step with the drawing */
+.steps li h3, .steps li p { transition: opacity .6s ease; }
+.steps.is-live li:not(.is-on) h3, .steps.is-live li:not(.is-on) p { opacity: .38; }
+.steps li::before { transition: box-shadow .5s, color .5s, background-color .5s; }
+.steps li.is-now::before { box-shadow: inset 0 0 0 1px var(--ion, var(--pollen)); color: var(--ion, var(--pollen)); }
+.steps li.pay.is-on::before { background: var(--ion, var(--pollen)); color: var(--obs, var(--deep)); box-shadow: none; }
+@media (max-width: 960px) {
+  .promise__top.has-mark { grid-template-columns: 1fr; }
+  .pmark { width: min(300px, 78vw); justify-self: center; }
+}
