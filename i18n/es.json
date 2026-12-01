@@ -818,5 +818,8 @@
  "€{0} each, translation included": "{0} € por idioma, traducción incluida",
  "Yes. Extra pages are €{0} each and extra languages €{1} each, translation included. You check the text before it goes live.": "Sí. Las páginas extra cuestan {0} € cada una y los idiomas extra {1} € cada uno, traducción incluida. Tú revisas el texto antes de publicarlo.",
  "Sushi restaurant with 3D ordering": "Restaurante de sushi con pedidos en 3D",
- "Pick sushi off a 3D conveyor with chopsticks, roll your own maki with a live price, lift the lid on the omakase and book the counter.": "Coge sushi de una cinta en 3D con palillos, enrolla tu propio maki con precio en directo, levanta la tapa del omakase y reserva en la barra."
+ "Pick sushi off a 3D conveyor with chopsticks, roll your own maki with a live price, lift the lid on the omakase and book the counter.": "Coge sushi de una cinta en 3D con palillos, enrolla tu propio maki con precio en directo, levanta la tapa del omakase y reserva en la barra.",
+ "We’d like to use Google Analytics to see which pages help visitors most. Nothing is tracked unless you agree.": "Nos gustaría usar Google Analytics para ver qué páginas ayudan más a los visitantes. No se mide nada si no aceptas.",
+ "No thanks": "No, gracias",
+ "Accept": "Aceptar"
 }

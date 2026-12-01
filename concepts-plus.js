@@ -289,7 +289,7 @@
     const level = LEVEL[s.pk] ?? 1;
     const name = (opts.name || "").trim();
     const safe = name.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-    const ss = Object.assign({}, s, { _w: opts.thumb ? 700 : 1400, c: Object.assign({}, s.c, opts.override || {}) });
+    const ss = Object.assign({}, s, { _w: opts.thumb ? 560 : 1400, c: Object.assign({}, s.c, opts.override || {}) });
     const c = copy(s);
     let plan = PLAN[level].slice();
     // not every site tells its story in the same order

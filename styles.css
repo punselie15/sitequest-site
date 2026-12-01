@@ -1556,3 +1556,12 @@ html[data-theme="dark"] .bk em { color: var(--petal); }
 }
 /* indigo mode: every band is the exact main colour #0B1325, separated by fine celadon hairlines */
 html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-theme="dark"] #showroom, html[data-theme="dark"] .marquee { background: #0B1325; }
+
+/* Hero intro in pure CSS: runs on first paint, no waiting for scripts (good for page speed) */
+@keyframes heroLine { from { transform: translateY(110%); } }
+@keyframes heroUp { from { transform: translateY(20px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .line > span { animation: heroLine 1.1s cubic-bezier(.16,1,.3,1) both; }
+  .hero h1 .line:nth-child(2) > span { animation-delay: .09s; } .hero h1 .line:nth-child(3) > span { animation-delay: .18s; } .hero h1 .line:nth-child(4) > span { animation-delay: .27s; }
+  .hero__sub > * { animation: heroUp .9s cubic-bezier(.16,1,.3,1) .45s both; }
+}

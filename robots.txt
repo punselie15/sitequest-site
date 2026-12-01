@@ -1,0 +1,5 @@
+# sitequest.studio
+User-agent: *
+Allow: /
+
+Sitemap: https://sitequest.studio/sitemap.xml

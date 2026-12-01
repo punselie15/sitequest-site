@@ -134,10 +134,9 @@ class Bloom {
 /* ============ Hero intro: the one orchestrated moment ============ */
 if (window.gsap && !REDUCED) {
   const tl = gsap.timeline({ delay: .15 });
-  tl.from(".hero h1 .line > span", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: .09 })
-    .from(".hero__sub > *", { y: 20, opacity: 0, duration: .9, ease: "expo.out", stagger: .1 }, .55)
-    .from(".hero__note", { opacity: 0, duration: 1 }, 1.4)
-    .from(".nav", { yPercent: -100, duration: .9, ease: "expo.out", clearProps: "transform" }, .3);
+  // the headline and intro text animate in with CSS (see .hero-in in styles.css), so they show the moment the page
+  // paints instead of waiting for every script; only the menu bar slides in here
+  tl.from(".nav", { yPercent: -100, duration: .9, ease: "expo.out", clearProps: "transform" }, .3);
   // Safety net: the menu bar must always end up visible, even if the intro was interrupted (e.g. a background tab)
   setTimeout(() => gsap.set(".nav", { clearProps: "transform" }), 2500);
   gsap.to(".hero__canvas-wrap", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });

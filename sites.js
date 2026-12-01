@@ -345,7 +345,7 @@ function renderSite(s, opts = {}) {
   const c = Object.assign({}, s.c, { head: s.head, body: s.body, hw: s.hw, hls: s.hls, upper: s.upper, radius: s.radius ?? 10, shadow: s.shadow, pillButtons: s.pill }, opts.override || {});
   const name = (opts.name || "").trim();
   const safe = name.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-  const ss = Object.assign({}, s, { c, _w: opts.thumb ? 700 : 1400 }, safe ? { name: safe } : {});
+  const ss = Object.assign({}, s, { c, _w: opts.thumb ? 560 : 1400 }, safe ? { name: safe } : {});
   const sp = opts.spacing ?? 1;
   const mo = opts.motion ?? 1;
   const anim = (opts.anim ?? s.anim ?? "none").split(" ").map(a => "an-" + a).join(" ");
