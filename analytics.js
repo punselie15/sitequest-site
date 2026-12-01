@@ -3,7 +3,7 @@
    The choice is remembered; "Cookie settings" links (data-cookie-settings) open the banner again. */
 (function () {
   "use strict";
-  var GA_ID = "";
+  var GA_ID = "G-YVCLWBJW3E";
   if (!GA_ID) return;
   var KEY = "sq:analytics";
   var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
