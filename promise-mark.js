@@ -15,20 +15,46 @@
   var items = steps.querySelectorAll("li"), bar = steps.querySelector(".steps__progress");
 
   var C = { x: 46.9, y: 46.1, r: 30.1 };           // centre line of the ring
-  var GAP = 141.37;                                 // where the cursor sits (degrees, clockwise from the top): the ring starts and ends here, so that spot stays open
+  // The cursor's arrow head crosses the ring between about 126° and 152° (clockwise from the top). The ring is drawn
+  // from one side of that spot all the way round to the other, leaving a small clean break for the cursor.
+  var GAP_C = 139, GAP_W = 36;
+  var START = GAP_C + GAP_W / 2, SPAN = 360 - GAP_W, FRAC = SPAN / 360;
   var FULL = { x: 47.5, y: 48.5, w: 92 };           // the whole logo in view
   var ZOOM_W = 46;                                  // zoomed-in view width
   var S = { p: 1, z: 0, cur: 1, click: 0 };          // drawn (0–1), zoom (0–1), cursor in (0–1), click (0–1)
 
+
+  // set the geometry here (not in the HTML) so the drawing, the dot and the numbers always line up
+  reveal.setAttribute("transform", "rotate(" + (START - 90) + " " + C.x + " " + C.y + ")");
+  reveal.setAttribute("stroke-dasharray", "100 100");
+  var ringPath = q(".pm-ring"); if (ringPath) ringPath.removeAttribute("mask");
+  function pt(deg, rad) { var a = deg * Math.PI / 180; return [C.x + rad * Math.sin(a), C.y - rad * Math.cos(a)]; }
+  nums.forEach(function (n) {
+    var k = +n.getAttribute("data-k"), xy = pt(START + (k - .5) * SPAN / 4, 41);
+    n.setAttribute("x", xy[0].toFixed(2)); n.setAttribute("y", (xy[1] + 1.2).toFixed(2));
+  });
+  ticks.innerHTML = "";
+  for (var i = 0; i <= 4; i++) {
+    var a1 = pt(START + i * SPAN / 4, 35.5), a2 = pt(START + i * SPAN / 4, 38);
+    var l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", a1[0].toFixed(2)); l.setAttribute("y1", a1[1].toFixed(2)); l.setAttribute("x2", a2[0].toFixed(2)); l.setAttribute("y2", a2[1].toFixed(2));
+    ticks.appendChild(l);
+  }
+  // the faint dotted guide follows the same arc, so the break for the cursor shows from the start
+  var g0 = pt(START, C.r), g1 = pt(START + SPAN, C.r);
+  var arc = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  arc.setAttribute("class", "pm-guide"); arc.setAttribute("fill", "none");
+  arc.setAttribute("d", "M" + g0[0].toFixed(2) + " " + g0[1].toFixed(2) + " A" + C.r + " " + C.r + " 0 1 1 " + g1[0].toFixed(2) + " " + g1[1].toFixed(2));
+  guide.parentNode.replaceChild(arc, guide); guide = arc;
+
   function lerp(a, b, t) { return a + (b - a) * t; }
   function render() {
-    var a = (GAP + S.p * 360) * Math.PI / 180;
+    var deg = START + S.p * SPAN, a = deg * Math.PI / 180;
     var fx = C.x + C.r * .78 * Math.sin(a), fy = C.y - C.r * .78 * Math.cos(a);
     var w = lerp(FULL.w, ZOOM_W, S.z), cx = lerp(FULL.x, fx, S.z), cy = lerp(FULL.y, fy, S.z);
     svg.setAttribute("viewBox", (cx - w / 2).toFixed(2) + " " + (cy - w / 2).toFixed(2) + " " + w.toFixed(2) + " " + w.toFixed(2));
-    reveal.setAttribute("stroke-dashoffset", (100 * (1 - S.p)).toFixed(3));
-    reveal.setAttribute("stroke-dasharray", S.p >= 1 ? "none" : "100 100");
-    nib.setAttribute("transform", "rotate(" + (GAP + S.p * 360).toFixed(2) + " " + C.x + " " + C.y + ")");
+    reveal.setAttribute("stroke-dashoffset", (100 * (1 - S.p * FRAC)).toFixed(3));
+    nib.setAttribute("transform", "rotate(" + deg.toFixed(2) + " " + C.x + " " + C.y + ")");
     // the cursor glides in from the lower right, then presses down on the click
     var off = (1 - S.cur) * 34, press = 1 - .12 * Math.sin(Math.min(S.click, 1) * Math.PI);
     cursor.setAttribute("transform", "translate(" + off.toFixed(2) + " " + off.toFixed(2) + ") translate(55.66 57.94) scale(" + press.toFixed(3) + ") translate(-55.66 -57.94)");
