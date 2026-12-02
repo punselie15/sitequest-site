@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.setAttribute("data-theme","dark")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unsubscribe · SiteQuest Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Albert+Sans:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="palette-lacquer.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=4">
+  <style>
+    .unsub { max-width: 560px; margin: 0 auto; padding: 140px 24px 80px; }
+    .unsub h1 { font-size: var(--step-3); line-height: 1; letter-spacing: -.01em; }
+    .unsub p { color: var(--ink-2); line-height: 1.65; }
+    .unsub .who { color: var(--ink); font-weight: 600; word-break: break-all; }
+    .unsub .btn { margin-top: 18px; }
+    .unsub [hidden] { display: none; }
+  </style>
+</head>
+<body>
+<!--
+  Old SiteQuest emails link here (via the unsubscribe function, which only redirects on a GET).
+  Nothing happens until the person presses the button: mail security scanners open every link in an
+  email, so an unsubscribe that worked on simply opening the link blocked people who never clicked.
+-->
+<main class="unsub" data-i18n-skip>
+  <h1>Unsubscribe</h1>
+  <div id="ask">
+    <p>Stop all emails from SiteQuest Studio to <span class="who" id="who"></span>?</p>
+    <button class="btn" id="go" type="button">Yes, unsubscribe me</button>
+  </div>
+  <p id="done" hidden>Done. You won’t receive emails from SiteQuest Studio any more.</p>
+  <p id="bad" hidden>This link doesn’t work. Just reply to our email with “stop” and we’ll remove you straight away.</p>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), e = q.get('e') || '', t = q.get('t') || ''
+    var show = function (id) { ['ask', 'done', 'bad'].forEach(function (x) { document.getElementById(x).hidden = x !== id }) }
+    var email = ''
+    try { email = atob(e.replace(/-/g, '+').replace(/_/g, '/')) } catch (err) {}
+    if (!email || t.length !== 32) return show('bad')
+    document.getElementById('who').textContent = email
+    var btn = document.getElementById('go')
+    btn.onclick = function () {
+      btn.disabled = true
+      fetch('https://xrsqqbmxlyjkpqetdrck.supabase.co/functions/v1/unsubscribe?e=' + encodeURIComponent(e) + '&t=' + encodeURIComponent(t), { method: 'POST' })
+        .then(function (r) { show(r.ok ? 'done' : 'bad') })
+        .catch(function () { btn.disabled = false; alert('Something went wrong. Please try again, or reply “stop” to our email.') })
+    }
+  })()
+</script>
+</body>
+</html>
