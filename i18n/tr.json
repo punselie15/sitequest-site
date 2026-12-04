@@ -748,10 +748,10 @@
  "Yoga studio": "Yoga stüdyosu",
  "bakery": "fırın",
  "__slogan": [
-  "Çünkü ilk izlenim",
-  "yalnızca insanlar",
-  "için önemli",
-  "değildir."
+  "Önce ana sayfanı",
+  "biz tasarlarız.",
+  "Sadece beğenirsen",
+  "ödersin."
  ],
  "__title": "SiteQuest Studio · Web siteleri, uygulamalar ve marka tasarımı",
  "__desc": "SiteQuest Studio küçük işletmeler için web siteleri, online mağazalar, uygulamalar ve logolar tasarlar. Hiçbir şey ödemeden önce siteni gör.",
@@ -840,5 +840,17 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Standart bir sayfa, Ana Sayfa, Hakkımızda ya da İletişim gibi en fazla altı bölümlü tek bir içerik sayfasıdır. Fiyatlar başlangıç fiyatlarıdır, KDV hariçtir. Kurumsal fatura alırsın; KDV genellikle geri alınabilir ve maliyet gider olarak düşülebilir.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Kurumsal fatura: KDV genellikle geri alınabilir, maliyet vergiden düşülebilir.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Genellikle evet. İşletmenin adına düzgün bir fatura alırsın. KDV mükellefiysen KDV’yi normalde geri alabilirsin ve maliyet işletme gideri sayılır. Muhasebecin senin durumunda nasıl işlediğini teyit eder.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Bunu işletmemden düşebilir miyim?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Bunu işletmemden düşebilir miyim?<i aria-hidden=\"true\"></i>",
+ "Designs": "Tasarımlar",
+ "Design examples": "Örnek tasarımlar",
+ "Free homepage design": "Ücretsiz ana sayfa tasarımı",
+ "We design your homepage first. You only pay if you love it.": "Önce ana sayfanı biz tasarlarız. Sadece beğenirsen ödersin.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Küçük işletmeler için web siteleri, e-ticaret siteleri ve uygulamalar. Çünkü ilk izlenim sadece insanlar için önemli değil.",
+ "Get my free homepage design": "Ücretsiz tasarımım",
+ "See example designs": "Örnek tasarımları gör",
+ "Example designs": "Örnek tasarımlar",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Neler mümkün, göstermek için tasarladığımız konsept siteler: gezebileceğin tam siteler ve {1} tarzda <span id=\"showTotal\">{0}</span> tasarım daha. İşletmeler hayalî; gerçek müşteri işlerimiz <a href=\"reviews/\">yorumlar sayfasında</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Birkaç hızlı adım, yaklaşık iki dakika. Beğendiklerine dokun, fiyatı izle ve ücretsiz ana sayfa tasarımını al.",
+ "Design mine for free": "Benimkini ücretsiz tasarlayın",
+ "__cta": "Ücretsiz tasarım"
 }

@@ -748,10 +748,10 @@
  "Yoga studio": "Estúdio de ioga",
  "bakery": "padaria",
  "__slogan": [
-  "Porque a primeira",
-  "impressão não",
-  "importa só",
-  "para as pessoas."
+  "A tua página,",
+  "desenhada grátis.",
+  "Só pagas",
+  "se adorares."
  ],
  "__title": "SiteQuest Studio · Sites, apps e branding",
  "__desc": "A SiteQuest Studio cria sites, lojas online, apps e logótipos para pequenos negócios. Vê o teu site antes de pagares seja o que for.",
@@ -840,5 +840,17 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Uma página padrão é uma página de conteúdo com até seis secções, como Início, Sobre ou Contactos. Os preços são preços iniciais, sem IVA. Recebe uma fatura empresarial, por isso o IVA é normalmente recuperável e o custo dedutível.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Fatura empresarial: IVA normalmente recuperável, custo dedutível.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Normalmente, sim. Recebe uma fatura correta em nome da sua empresa. Se estiver registado para IVA, pode normalmente recuperá-lo, e o custo conta como despesa da empresa. O seu contabilista confirma como funciona no seu caso.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Posso deduzir na minha empresa?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Posso deduzir na minha empresa?<i aria-hidden=\"true\"></i>",
+ "Designs": "Designs",
+ "Design examples": "Exemplos de design",
+ "Free homepage design": "Design da página inicial grátis",
+ "We design your homepage first. You only pay if you love it.": "A tua página, desenhada grátis. Só pagas se adorares.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Sites, lojas online e apps para pequenos negócios. Porque a primeira impressão não importa só às pessoas.",
+ "Get my free homepage design": "O meu design grátis",
+ "See example designs": "Ver exemplos de design",
+ "Example designs": "Exemplos de design",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Sites conceito que desenhámos para mostrar o que é possível: sites completos para explorares e mais <span id=\"showTotal\">{0}</span> designs em {1} estilos. Os negócios são inventados; o nosso trabalho real para clientes está na <a href=\"reviews/\">página de avaliações</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Alguns passos rápidos, cerca de dois minutos. Toca no que gostas, vê o preço e recebe o design grátis da tua página inicial.",
+ "Design mine for free": "Desenhem o meu grátis",
+ "__cta": "Design grátis"
 }

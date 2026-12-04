@@ -124,7 +124,7 @@
  "Tap the heart to save one": "Dotknij serca, żeby zapisać",
  "Clear filters": "Wyczyść filtry",
  "Show every concept with my name": "Pokaż każdy koncept z moją nazwą",
- "Concept": "Koncept",
+ "Concept": "Koncepcja",
  "Show all {0} concepts": "Pokaż wszystkie {0} konceptów",
  "All example brands are made up, to show what’s possible.": "Wszystkie przykładowe marki są zmyślone, żeby pokazać, co jest możliwe.",
  "See it first. <em>Pay later.</em>": "Zobacz najpierw. <em>Zapłać później.</em>",
@@ -748,10 +748,10 @@
  "Yoga studio": "Studio jogi",
  "bakery": "piekarnia",
  "__slogan": [
-  "Bo pierwsze",
-  "wrażenie nie jest",
-  "ważne tylko",
-  "dla ludzi."
+  "Najpierw projekt,",
+  "za darmo. Płacisz",
+  "tylko, gdy Ci",
+  "się spodoba."
  ],
  "__title": "SiteQuest Studio · Strony, aplikacje i branding",
  "__desc": "SiteQuest Studio projektuje strony internetowe, sklepy online, aplikacje i logo dla małych firm. Zobacz swoją stronę, zanim zapłacisz cokolwiek.",
@@ -840,5 +840,17 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Standardowa podstrona to jedna strona treści z maksymalnie sześcioma sekcjami, np. Start, O nas czy Kontakt. Ceny są cenami wyjściowymi, bez VAT. Otrzymujesz fakturę firmową, więc VAT zwykle można odliczyć, a koszt wliczyć w koszty firmy.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Faktura firmowa: VAT zwykle do odliczenia, koszt do odliczenia od podatku.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Zwykle tak. Otrzymujesz porządną fakturę na swoją firmę. Jeśli jesteś płatnikiem VAT, zwykle możesz go odliczyć, a koszt zalicza się do kosztów firmy. Twój księgowy potwierdzi, jak to wygląda w Twoim przypadku.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Czy mogę to odliczyć w firmie?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Czy mogę to odliczyć w firmie?<i aria-hidden=\"true\"></i>",
+ "Designs": "Projekty",
+ "Design examples": "Przykładowe projekty",
+ "Free homepage design": "Darmowy projekt strony głównej",
+ "We design your homepage first. You only pay if you love it.": "Najpierw projekt, za darmo. Płacisz tylko, gdy Ci się spodoba.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Strony, sklepy internetowe i aplikacje dla małych firm. Bo pierwsze wrażenie liczy się nie tylko dla ludzi.",
+ "Get my free homepage design": "Chcę darmowy projekt",
+ "See example designs": "Zobacz przykładowe projekty",
+ "Example designs": "Przykładowe projekty",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Strony koncepcyjne, które zaprojektowaliśmy, by pokazać, co jest możliwe: pełne strony, po których możesz klikać, i jeszcze <span id=\"showTotal\">{0}</span> projektów w {1} stylach. Firmy są zmyślone; nasze prawdziwe realizacje dla klientów są na <a href=\"reviews/\">stronie z opiniami</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Kilka szybkich kroków, około dwóch minut. Wybierz, co lubisz, sprawdź cenę i odbierz darmowy projekt strony głównej.",
+ "Design mine for free": "Zaprojektujcie moją za darmo",
+ "__cta": "Darmowy projekt"
 }

@@ -748,10 +748,10 @@
  "Yoga studio": "Yogastudio",
  "bakery": "Bäckerei",
  "__slogan": [
-  "Denn der erste",
-  "Eindruck zählt",
-  "nicht nur",
-  "bei Menschen."
+  "Wir gestalten",
+  "zuerst gratis.",
+  "Du zahlst nur,",
+  "wenn du es liebst."
  ],
  "__title": "SiteQuest Studio · Websites, Apps und Branding",
  "__desc": "SiteQuest Studio gestaltet Websites, Onlineshops, Apps und Logos für kleine Unternehmen. Sieh deine Website, bevor du etwas zahlst.",
@@ -796,7 +796,7 @@
  "Dark mode": "Dunkler Modus",
  "Light mode": "Heller Modus",
  "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, <strong class=\"usp\">pay only when you love it.</strong>": "Für die meisten Kunden ist deine Website der erste Eindruck von dir. Wir gestalten Websites, Webshops und Apps für kleine Unternehmen: Du siehst zuerst eine kostenlose Vorschau und <strong class=\"usp\">zahlst erst, wenn sie dich begeistert.</strong>",
- "__cta": "Gratis Angebot",
+ "__cta": "Gratis Design",
  "Animated logo": "Animiertes Logo",
  "A short logo animation for your site and socials.": "Eine kurze Logo-Animation für Website und Social Media.",
  "Google reviews on your site": "Google-Bewertungen auf deiner Website",
@@ -841,5 +841,16 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Eine Standardseite ist eine Inhaltsseite mit bis zu sechs Abschnitten, etwa Startseite, Über uns oder Kontakt. Die Preise sind Startpreise, zzgl. MwSt. Du erhältst eine Geschäftsrechnung: Die Mehrwertsteuer ist meist erstattungsfähig und die Kosten sind absetzbar.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Geschäftsrechnung: MwSt. meist erstattungsfähig, Kosten absetzbar.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Meistens ja. Du erhältst eine ordentliche Rechnung auf deinen Firmennamen. Bist du umsatzsteuerpflichtig, kannst du die MwSt. in der Regel zurückfordern, und die Kosten zählen als Betriebsausgabe. Dein Steuerberater weiß genau, wie es für dich gilt.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Kann ich es von der Steuer absetzen?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Kann ich es von der Steuer absetzen?<i aria-hidden=\"true\"></i>",
+ "Designs": "Designs",
+ "Design examples": "Design­beispiele",
+ "Free homepage design": "Gratis Homepage-Design",
+ "We design your homepage first. You only pay if you love it.": "Wir gestalten zuerst gratis. Du zahlst nur, wenn du es liebst.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Websites, Webshops und Apps für kleine Unternehmen. Denn der erste Eindruck zählt nicht nur bei Menschen.",
+ "Get my free homepage design": "Mein gratis Design",
+ "See example designs": "Designbeispiele ansehen",
+ "Example designs": "Designbeispiele",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Konzept-Websites, die wir entworfen haben, um zu zeigen, was möglich ist: komplette Websites zum Durchklicken und <span id=\"showTotal\">{0}</span> weitere Designs in {1} Stilen. Die Unternehmen sind erfunden; unsere echten Kundenprojekte findest du auf der <a href=\"reviews/\">Bewertungsseite</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Ein paar schnelle Schritte, etwa zwei Minuten. Tippe an, was dir gefällt, sieh den Preis und erhalte dein gratis Homepage-Design.",
+ "Design mine for free": "Meine gratis gestalten"
 }

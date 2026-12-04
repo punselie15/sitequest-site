@@ -748,10 +748,10 @@
  "Yoga studio": "Studio de yoga",
  "bakery": "boulangerie",
  "__slogan": [
-  "Parce que la première",
-  "impression ne compte",
-  "pas seulement",
-  "pour les humains."
+  "La page d’accueil",
+  "d’abord, offerte.",
+  "Vous payez",
+  "si vous l’adorez."
  ],
  "__title": "SiteQuest Studio · Sites web, applis et branding",
  "__desc": "SiteQuest Studio conçoit des sites web, des boutiques en ligne, des applis et des logos pour les petites entreprises. Voyez votre site avant de payer quoi que ce soit.",
@@ -840,5 +840,17 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Une page standard est une page de contenu avec jusqu’à six sections, comme Accueil, À propos ou Contact. Les prix sont des prix de départ, hors TVA. Vous recevez une facture professionnelle : la TVA est généralement récupérable et le coût déductible.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Facture professionnelle : TVA généralement récupérable, coût déductible.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "En général, oui. Vous recevez une vraie facture au nom de votre entreprise. Si vous êtes assujetti à la TVA, vous pouvez normalement la récupérer, et le coût compte comme une charge professionnelle. Votre comptable vous dira comment cela s’applique à vous.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Puis-je le déduire de mon entreprise ?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Puis-je le déduire de mon entreprise ?<i aria-hidden=\"true\"></i>",
+ "Designs": "Créations",
+ "Design examples": "Exemples de design",
+ "Free homepage design": "Design de page d’accueil offert",
+ "We design your homepage first. You only pay if you love it.": "La page d’accueil d’abord, offerte. Vous payez si vous l’adorez.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Sites web, boutiques en ligne et applis pour les petites entreprises. Car la première impression ne compte pas que pour les humains.",
+ "Get my free homepage design": "Mon design offert",
+ "See example designs": "Voir des exemples",
+ "Example designs": "Exemples de design",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Des sites concepts créés pour montrer ce qui est possible : des sites complets à parcourir, et <span id=\"showTotal\">{0}</span> designs de plus dans {1} styles. Les entreprises sont inventées ; nos vrais projets clients sont sur la <a href=\"reviews/\">page des avis</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Quelques étapes rapides, environ deux minutes. Touchez ce qui vous plaît, suivez le prix et recevez votre design de page d’accueil offert.",
+ "Design mine for free": "Créez le mien gratuitement",
+ "__cta": "Design offert"
 }

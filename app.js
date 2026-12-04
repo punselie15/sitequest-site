@@ -176,7 +176,7 @@ const hero = (() => {
     $$(".chip", kinds).forEach(b => b.setAttribute("aria-pressed", own ? picked && b.dataset.id === me.kind : !!demo && b.dataset.id === kind));
     if (!name && !picked) {
       wrap.classList.remove("is-site"); shown = false; last = "";
-      note.textContent = noteText; cta.textContent = "Get a free quote"; return;
+      wrap.classList.remove("is-own"); note.textContent = noteText; cta.textContent = "Get my free homepage design"; return;
     }
     if (key !== last) {
       last = key;
@@ -190,7 +190,8 @@ const hero = (() => {
       ? `For example, ${name}. Type your own business name to see yours.`
       : me.name ? `A first sketch for ${name}. We design the real one around your business, and you only pay once you love it.`
       : "Now type your business name to see it on the page.";
-    cta.textContent = me.name ? "Make this real, free quote" : "Get a free quote";
+    wrap.classList.toggle("is-own", own);
+    cta.textContent = me.name ? "Design mine for free" : "Get my free homepage design";
   }
   function typeDemo(text) {
     clearInterval(typeT);
@@ -940,11 +941,11 @@ addEventListener("load", () => setTimeout(() => {
 }, 0));
 
 /* ============ Calculator ============ */
-const calc = Object.assign({ kind: "website", style: null, step: 0, pk: "essential", minPk: "basic", pagesSel: ["Home", "About us", "Services", "Contact"], pages: 0, langs: 0, addons: [], care: "none" }, store.get("calc", {}));
+const calc = Object.assign({ kind: "website", style: null, step: 0, pk: "essential", minPk: "basic", pagesSel: ["Home", "Services", "Contact"], pages: 0, langs: 0, addons: [], care: "none" }, store.get("calc", {}));
 calc.care = "none"; // no monthly payment option any more (1 Dec 2026)
 if (!PACKAGES[calc.pk]) calc.pk = "essential";
 calc.addons = calc.addons.filter(id => ALL_ADDONS.some(x => x.id === id && (!x.appOnly || calc.kind === "app")));
-if (!Array.isArray(calc.pagesSel)) calc.pagesSel = ["Home", "About us", "Services", "Contact"];
+if (!Array.isArray(calc.pagesSel)) calc.pagesSel = ["Home", "Services", "Contact"];
 
 /* What the client tells us in their own words */
 const brief = Object.assign({ f: {} }, store.get("brief", {}));

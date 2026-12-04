@@ -748,10 +748,10 @@
  "Yoga studio": "Yogastudio",
  "bakery": "bakkerij",
  "__slogan": [
-  "Want de eerste",
-  "indruk is niet",
-  "alleen belangrijk",
-  "voor mensen."
+  "Eerst ontwerpen",
+  "wij je homepage.",
+  "Je betaalt pas",
+  "als je blij bent."
  ],
  "__title": "SiteQuest Studio · Websites, apps en branding",
  "__desc": "SiteQuest Studio ontwerpt websites, webshops, apps en logo’s voor kleine bedrijven. Zie je website voordat je iets betaalt.",
@@ -796,7 +796,7 @@
  "Dark mode": "Donkere modus",
  "Light mode": "Lichte modus",
  "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, <strong class=\"usp\">pay only when you love it.</strong>": "Voor de meeste klanten is je website de eerste indruk van je bedrijf. Wij ontwerpen websites, webshops en apps voor kleine bedrijven: je ziet eerst een gratis voorbeeld en <strong class=\"usp\">betaalt pas als je het geweldig vindt.</strong>",
- "__cta": "Gratis offerte",
+ "__cta": "Gratis ontwerp",
  "Animated logo": "Geanimeerd logo",
  "A short logo animation for your site and socials.": "Een korte logo-animatie voor je site en socials.",
  "Google reviews on your site": "Google-reviews op je site",
@@ -841,5 +841,16 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Een standaardpagina is één pagina met inhoud en maximaal zes secties, zoals Home, Over ons of Contact. Prijzen zijn startprijzen, exclusief btw. Je krijgt een zakelijke factuur, dus de btw is meestal terug te vragen en de kosten zijn aftrekbaar.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Zakelijke factuur: btw meestal terug te vragen, kosten aftrekbaar.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Meestal wel. Je krijgt een nette factuur op naam van je bedrijf. Ben je btw-ondernemer, dan kun je de btw normaal gesproken terugvragen en telt het bedrag als zakelijke kosten. Je boekhouder weet precies hoe het voor jou werkt.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Kan ik het aftrekken van mijn zaak?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "Kan ik het aftrekken van mijn zaak?<i aria-hidden=\"true\"></i>",
+ "Designs": "Ontwerpen",
+ "Design examples": "Voorbeeld­ontwerpen",
+ "Free homepage design": "Gratis homepage-ontwerp",
+ "We design your homepage first. You only pay if you love it.": "Eerst ontwerpen wij je homepage. Je betaalt pas als je blij bent.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Websites, webshops en apps voor kleine bedrijven. Want een eerste indruk is er niet alleen voor mensen.",
+ "Get my free homepage design": "Mijn gratis ontwerp",
+ "See example designs": "Bekijk voorbeeldontwerpen",
+ "Example designs": "Voorbeeldontwerpen",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Conceptsites die we ontwierpen om te laten zien wat er kan: complete sites waar je doorheen kunt klikken, en nog <span id=\"showTotal\">{0}</span> ontwerpen in {1} stijlen. De bedrijven zijn verzonnen; ons echte klantwerk staat op de <a href=\"reviews/\">reviewpagina</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Een paar snelle stappen, ongeveer twee minuten. Tik wat je wilt, volg de prijs en ontvang je gratis homepage-ontwerp.",
+ "Design mine for free": "Ontwerp de mijne gratis"
 }

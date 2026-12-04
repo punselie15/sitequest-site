@@ -1619,3 +1619,17 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
   .mc__flow li::before { grid-row: span 2; margin: 0; }
 }
 .mc__tax { font-size: .8rem; letter-spacing: .01em; color: var(--ink-2); opacity: .85; margin-top: 2px; }
+
+/* ===== 2026-12-04 review fixes ===== */
+/* Made-up example sites carry a small "Concept" tag, so nobody mistakes them for client work */
+.concept-tag {
+  display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-2); border: 1px solid var(--line);
+}
+/* Desktop hero: the logo shows first; once the visitor types their own name (or picks a business),
+   the logo makes way for their live homepage preview, as the label promises */
+@media (min-width: 861px) {
+  .hero__canvas-wrap.is-own .hero__brand { display: none; }
+  .hero__canvas-wrap.is-own .hero__brand ~ .hero__site { display: grid; }
+}

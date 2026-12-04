@@ -748,10 +748,10 @@
  "Yoga studio": "Estudio de yoga",
  "bakery": "panadería",
  "__slogan": [
-  "Porque la primera",
-  "impresión no es",
-  "solo importante",
-  "para las personas."
+  "Tu portada,",
+  "diseñada gratis.",
+  "Solo pagas",
+  "si te encanta."
  ],
  "__title": "SiteQuest Studio · Sitios web, apps y branding",
  "__desc": "SiteQuest Studio diseña sitios web, tiendas online, apps y logotipos para pequeños negocios. Ve tu web antes de pagar nada.",
@@ -796,7 +796,7 @@
  "Dark mode": "Modo oscuro",
  "Light mode": "Modo claro",
  "For most customers, your website is their first impression of you. We design websites, webshops and apps for small businesses: see a free preview first, <strong class=\"usp\">pay only when you love it.</strong>": "Para la mayoría de tus clientes, tu web es la primera impresión que se llevan de ti. Diseñamos webs, tiendas online y apps para pequeños negocios: mira primero una vista previa gratis y <strong class=\"usp\">paga solo cuando te encante.</strong>",
- "__cta": "Presupuesto gratis",
+ "__cta": "Diseño gratis",
  "Animated logo": "Logo animado",
  "A short logo animation for your site and socials.": "Una breve animación de tu logo para la web y las redes.",
  "Google reviews on your site": "Reseñas de Google en tu web",
@@ -841,5 +841,16 @@
  "A standard page is one page of content with up to six sections, like Home, About or Contact. Prices are starting prices, excluding VAT. You get a business invoice, so the VAT is usually reclaimable and the cost deductible.": "Una página estándar es una página de contenido con hasta seis secciones, como Inicio, Sobre nosotros o Contacto. Los precios son precios de partida, sin IVA. Recibes una factura de empresa, así que el IVA suele ser recuperable y el coste deducible.",
  "Business invoice: VAT usually reclaimable, cost tax-deductible.": "Factura de empresa: IVA normalmente recuperable, coste deducible.",
  "Usually, yes. You get a proper invoice in your business name. If you’re VAT-registered you can normally reclaim the VAT, and the cost counts as a business expense. Your accountant can confirm how it works for you.": "Normalmente sí. Recibes una factura en regla a nombre de tu empresa. Si estás dado de alta en el IVA, normalmente puedes recuperarlo, y el coste cuenta como gasto de empresa. Tu asesor te confirmará cómo se aplica en tu caso.",
- "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "¿Puedo deducirlo de mi negocio?<i aria-hidden=\"true\"></i>"
+ "Can I deduct it from my business?<i aria-hidden=\"true\"></i>": "¿Puedo deducirlo de mi negocio?<i aria-hidden=\"true\"></i>",
+ "Designs": "Diseños",
+ "Design examples": "Ejemplos de diseño",
+ "Free homepage design": "Diseño de portada gratis",
+ "We design your homepage first. You only pay if you love it.": "Tu portada, diseñada gratis. Solo pagas si te encanta.",
+ "Websites, webshops and apps for small businesses. Because the first impression isn’t only important for people.": "Webs, tiendas online y apps para pequeños negocios. Porque la primera impresión no solo importa a las personas.",
+ "Get my free homepage design": "Mi diseño gratis",
+ "See example designs": "Ver ejemplos de diseño",
+ "Example designs": "Ejemplos de diseño",
+ "Concept sites we designed to show what’s possible: full sites you can click through, and <span id=\"showTotal\">{0}</span> more designs in {1} styles. The businesses are made up; our real client work is on the <a href=\"reviews/\">reviews page</a>.": "Webs de concepto que diseñamos para mostrar lo que es posible: webs completas para recorrer, y <span id=\"showTotal\">{0}</span> diseños más en {1} estilos. Los negocios son inventados; nuestro trabajo real para clientes está en la <a href=\"reviews/\">página de opiniones</a>.",
+ "A few quick steps, about two minutes. Tap what you like, watch the price, and get your free homepage design.": "Unos pasos rápidos, unos dos minutos. Toca lo que te guste, mira el precio y recibe tu diseño de portada gratis.",
+ "Design mine for free": "Diseña el mío gratis"
 }
