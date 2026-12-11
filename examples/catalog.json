@@ -323,6 +323,14 @@
    "thumb": "/img/work/sandwich.jpg"
   },
   {
+   "id": "pizzaplanet",
+   "cat": "takeaway",
+   "name": "Pizza Planet",
+   "path": "/examples/pizzaplanet/",
+   "kind": "Build-your-own pizza site",
+   "blurb": "Retro-space pizza: build your own and watch 19 hand-drawn toppings land, 18 pizzas drawn from their real toppings, a live price and a pizza-slice cursor."
+  },
+  {
    "id": "riseandcrumb",
    "cat": "bakery",
    "name": "Rise & Crumb",

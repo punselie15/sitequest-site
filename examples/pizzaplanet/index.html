@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizza Planet · Pizza from another planet</title>
+<meta name="description" content="Pizza Planet: build your own pizza and watch the toppings land, or pick one of 18 out-of-this-world pizzas for pickup or delivery. A concept site by SiteQuest Studio.">
+<meta name="theme-color" content="#0A0618">
+<meta property="og:title" content="Pizza Planet · Pizza from another planet">
+<meta property="og:description" content="Build your own pizza and watch the toppings land. A concept site by SiteQuest Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0618'/%3E%3Cg transform='rotate(-20 32 32)' fill='none'%3E%3Cellipse cx='32' cy='32' rx='29' ry='9' stroke='%2340E0E0' stroke-width='2' opacity='.6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFC857' stroke='%23C97B2E' stroke-width='4'/%3E%3Ccircle cx='26' cy='26' r='3.6' fill='%23D8452E'/%3E%3Ccircle cx='37' cy='25' r='3' fill='%23D8452E'/%3E%3Ccircle cx='29' cy='37' r='2.8' fill='%23D8452E'/%3E%3Cg transform='rotate(-20 32 32)' fill='none' stroke-linecap='round'%3E%3Cpath d='M3 32A29 9 0 0 0 61 32' stroke='%23FF3D8B' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Mr+Dafoe&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0618;--bg2:#120A2A;--panel:#160D31;--line:rgba(255,255,255,.11);
+  --txt:#F6F0FF;--mut:#B6AAD6;--hot:#FF3D8B;--hot2:#FF6FA8;--cheese:#FFC857;--orange:#FF7A3D;--basil:#40E0E0;--lilac:#8B5CF6;
+  --sun:linear-gradient(100deg,#FFC857,#FF7A3D 48%,#FF3D8B);
+  --f-d:"Syncopate","Arial Black",system-ui,sans-serif;--f-s:"Mr Dafoe","Brush Script MT",cursive;--f-b:"Space Grotesk",system-ui,sans-serif;
+  --slice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 29 11A30 30 0 0 1 11 29Z' fill='%23FFC93C' stroke='%237A3E12' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M28.5 11.5A29 29 0 0 1 11.5 28.5' fill='none' stroke='%23C9853A' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M28.5 11.5A29 29 0 0 1 11.5 28.5' fill='none' stroke='%23E9B36A' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='12' r='2.8' fill='%23D8452E'/%3E%3Ccircle cx='11.5' cy='19.5' r='2.4' fill='%23D8452E'/%3E%3Ccircle cx='20' cy='17' r='2.6' fill='%23D8452E'/%3E%3C/svg%3E") 2 2;
+  --slice-go:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 29 11A30 30 0 0 1 11 29Z' fill='%23FFDD6B' stroke='%237A3E12' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M28.5 11.5A29 29 0 0 1 11.5 28.5' fill='none' stroke='%23C9853A' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='12' r='2.8' fill='%23D8452E'/%3E%3Ccircle cx='11.5' cy='19.5' r='2.4' fill='%23D8452E'/%3E%3Ccircle cx='20' cy='17' r='2.6' fill='%23D8452E'/%3E%3Cpath d='M26 20l1.4 3.6L31 25l-3.6 1.4L26 30l-1.4-3.6L21 25l3.6-1.4z' fill='%23fff' stroke='%23FF3D8B' stroke-width='.8'/%3E%3C/svg%3E") 2 2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:400 16.5px/1.6 var(--f-b);overflow-x:hidden}
+/* the pizza-slice cursor: only where there is a real mouse */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:var(--slice),auto}
+  a,button,summary,label,[role=button]{cursor:var(--slice-go),pointer}
+  input[type=text],input[type=tel],textarea{cursor:text}
+}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--basil);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1220px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:84px;position:relative}
+h1,h2{font-family:var(--f-d);font-weight:700;text-transform:uppercase;line-height:1.14;letter-spacing:-.01em}
+h3{font-family:var(--f-b);font-weight:700;line-height:1.2}
+h2{font-size:clamp(21px,3.1vw,38px)}
+.eyebrow{font:400 clamp(24px,2.6vw,30px)/1 var(--f-s);color:var(--hot);margin-bottom:10px;transform:rotate(-3deg);transform-origin:left;text-shadow:0 0 18px rgba(255,61,139,.55);padding-left:2px}
+.lead{color:var(--mut);font-size:18px;max-width:60ch;margin-top:16px}
+
+/* night sky with a sunset haze and the faintest scanlines */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(900px 560px at 88% -8%,rgba(139,92,246,.26),transparent 62%),
+  radial-gradient(760px 560px at -12% 38%,rgba(255,61,139,.14),transparent 62%),
+  radial-gradient(760px 520px at 72% 112%,rgba(64,224,224,.10),transparent 60%),var(--bg)}
+.sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.sky i{position:absolute;inset:0;background-repeat:repeat}
+.sky i:nth-child(1){background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#d8c9ff,transparent),radial-gradient(1.4px 1.4px at 260px 210px,#fff,transparent),radial-gradient(1px 1px at 80px 250px,#ffd9ec,transparent),radial-gradient(1px 1px at 310px 40px,#fff,transparent);background-size:340px 300px;opacity:.6;animation:tw 6s ease-in-out infinite alternate}
+.sky i:nth-child(2){background-image:radial-gradient(1.6px 1.6px at 50px 160px,#fff,transparent),radial-gradient(1px 1px at 200px 40px,#bfeaf0,transparent),radial-gradient(1.2px 1.2px at 420px 280px,#fff,transparent),radial-gradient(1.8px 1.8px at 380px 120px,#ffd1e3,transparent);background-size:520px 420px;opacity:.45;animation:tw 8s ease-in-out -3s infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.7}}
+
+.concept{background:#F6F0FF;color:#1b1230;font-size:13px;font-weight:500;text-align:center;padding:8px 16px}
+.concept a{font-weight:700}
+
+.nav{position:sticky;top:0;z-index:40;background:rgba(10,6,24,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav__in{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:50px;height:50px;flex:none;overflow:visible}
+.brand span{display:flex;align-items:baseline;white-space:nowrap}
+.brand b{font:700 16px/1 var(--f-d);letter-spacing:.04em}
+.brand i{font:400 27px/1 var(--f-s);color:var(--hot);margin-left:-3px;transform:rotate(-7deg) translateY(3px);display:inline-block;text-shadow:0 0 14px rgba(255,61,139,.6);padding-right:6px}
+.nav__links{display:flex;gap:28px;margin-left:auto;list-style:none}
+.nav__links a{text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:10px 0;transition:color .2s}
+.nav__links a:hover{color:var(--basil)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:10px;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--sun);color:#190A2C;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 10px 30px -14px var(--hot)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 14px 34px -12px var(--hot)}
+.btn--ghost{background:rgba(64,224,224,.04);color:var(--txt);border:1px solid rgba(64,224,224,.5);box-shadow:none}
+.btn--ghost:hover{background:rgba(64,224,224,.12);box-shadow:0 0 24px -8px var(--basil);filter:none}
+.btn--sm{min-height:44px;padding:9px 18px;font-size:12.5px}
+.cartbtn b{background:#190A2C;color:var(--cheese);border-radius:6px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px;letter-spacing:0}
+.cartbtn.pop b{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.4)}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,84px) 0 clamp(70px,9vw,120px);overflow:hidden;isolation:isolate}
+.hero::after{content:"";position:absolute;z-index:-1;left:-40%;right:-40%;bottom:0;height:46%;background:
+  linear-gradient(transparent calc(100% - 1.5px),rgba(255,61,139,.7) 0) 0 0/100% 46px,
+  linear-gradient(90deg,transparent calc(100% - 1.5px),rgba(139,92,246,.75) 0) 50% 0/70px 100%;
+  transform:perspective(380px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent 8%,#000 80%);mask-image:linear-gradient(transparent 8%,#000 80%);opacity:.42;animation:grid 2.6s linear infinite}
+@keyframes grid{to{background-position:0 46px,50% 0}}
+.hero__in{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(25px,3.9vw,50px)}
+.hero h1 em{display:block;font:400 2.5em/.95 var(--f-s);text-transform:none;letter-spacing:0;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-5deg);transform-origin:0 60%;padding:.12em .3em .2em .06em;margin:-.02em 0 -.06em -.04em;width:max-content;filter:drop-shadow(0 0 22px rgba(255,61,139,.5))}
+.hero .lead{margin-top:18px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero__facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:38px;list-style:none;color:var(--mut);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.hero__facts b{color:var(--txt);font:700 19px/1.5 var(--f-d);letter-spacing:0;display:block}
+.open{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:26px}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--basil);box-shadow:0 0 0 0 var(--basil);animation:ping 2s infinite}
+.open.closed i{background:var(--hot);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.orbit{position:relative;aspect-ratio:1;width:min(500px,100%);margin-inline:auto}
+.orbit::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(255,122,61,.3),rgba(255,61,139,.14) 45%,transparent 68%)}
+.orbit .pz{position:absolute;inset:9%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.orbit .pz svg{width:100%;height:100%;overflow:visible}
+.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;max-width:none}
+.rings--back{opacity:.5}
+.rings--front{filter:drop-shadow(0 0 7px rgba(255,61,139,.65))}
+.spin{animation:spin 110s linear infinite;will-change:transform}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shoot{position:absolute;top:12%;left:-10%;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;animation:shoot 9s 2s infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}4%{opacity:.9}12%{transform:translate(70vw,22vw) rotate(18deg);opacity:0}100%{opacity:0}}
+
+.marq{border-block:1px solid var(--line);background:rgba(10,6,24,.6);overflow:hidden;padding:15px 0}
+.marq div{display:flex;gap:40px;width:max-content;animation:marq 46s linear infinite;font:700 11.5px/1 var(--f-d);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--mut)}
+.marq span:nth-child(even){color:var(--hot)}
+.marq span:nth-child(4n+1){color:var(--txt)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* builder */
+.sec{padding:clamp(56px,8vw,104px) 0}
+.build{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:38px}
+.stage{position:sticky;top:96px;text-align:center}
+.stage__pz{position:relative;width:min(540px,100%);aspect-ratio:1;margin-inline:auto}
+.stage__pz::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle,rgba(255,122,61,.24),rgba(255,61,139,.1) 48%,transparent 66%)}
+.stage__pz::after{content:"";position:absolute;z-index:0;inset:-1% -8%;border:2px solid rgba(64,224,224,.55);box-shadow:0 0 0 6px rgba(255,61,139,.85),0 0 0 8px rgba(255,200,87,.9);border-radius:50%;transform:rotate(-14deg) scaleY(.29);pointer-events:none}
+#pz{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+#pz[data-size=s]{transform:scale(.8)}#pz[data-size=m]{transform:scale(.9)}
+.float{animation:bob 7s ease-in-out infinite;position:absolute;z-index:1;inset:0;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+@keyframes bob{50%{translate:0 -7px;rotate:1.2deg}}
+.stage.bump .float{animation:bump .35s}
+@keyframes bump{40%{scale:1.03}}
+.tops>g{filter:drop-shadow(0 1.5px 1.2px rgba(50,15,0,.4))}
+.tops .p{transform-box:fill-box;transform-origin:center}
+.tops .new .p{animation:drop .75s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*38ms)}
+.tops .out .p{animation:fly .4s ease-in both;animation-delay:calc(var(--i)*8ms)}
+@keyframes drop{0%{transform:translateY(-300px) scale(1.6) rotate(-50deg);opacity:0}15%{opacity:1}64%{transform:translateY(0) scale(.96,1.04) rotate(0)}82%{transform:translateY(-5px) scale(1.02)}100%{transform:none;opacity:1}}
+@keyframes fly{to{transform:translateY(-140px) scale(.4) rotate(60deg);opacity:0}}
+.tops .drz path{stroke-dasharray:1;stroke-dashoffset:0}
+.tops .new.drz path{animation:draw 1s ease-out both}
+.tops .out.drz path{animation:fade .35s both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes fade{to{opacity:0}}
+.stage__name{margin-top:6px;min-height:4.2em;display:grid;place-items:center}
+.stage__name small{display:block;font:500 11.5px/1 var(--f-b);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+#pzName{display:block;font:400 clamp(30px,3.4vw,42px)/1.15 var(--f-s);background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-3deg);padding:.1em .4em .16em;filter:drop-shadow(0 0 16px rgba(255,61,139,.45))}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px;min-height:26px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 9px;border-radius:5px;border:1px solid var(--line);color:var(--mut)}
+.tag--v{color:var(--basil);border-color:rgba(64,224,224,.5)}.tag--s{color:var(--hot2);border-color:rgba(255,61,139,.55)}
+
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,30px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.opt{margin-bottom:22px}
+.opt h3{font:500 11.5px/1 var(--f-b);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:11px;display:flex;justify-content:space-between;gap:10px}
+.opt h3 span{color:var(--basil);letter-spacing:.16em}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 auto;min-height:46px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:500;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;transition:border-color .2s,background .2s,box-shadow .2s}
+.seg button:hover{border-color:rgba(255,255,255,.4)}
+.seg button[aria-pressed=true]{border-color:var(--basil);background:rgba(64,224,224,.1);color:#fff;font-weight:700;box-shadow:0 0 22px -10px var(--basil),inset 0 0 0 1px rgba(64,224,224,.35)}
+.seg button i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.4)}
+.seg small{color:var(--mut);font-weight:400}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:9px;min-height:54px;padding:6px 10px 6px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+.chip:hover{border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chip svg{width:40px;height:40px;flex:none;border-radius:9px;background:rgba(255,200,87,.1);overflow:visible;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.chip:hover svg{transform:rotate(-10deg) scale(1.08)}
+.chip span{font-size:14px;font-weight:500;line-height:1.15}
+.chip small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:2px}
+.chip[aria-pressed=true]{border-color:var(--hot);background:rgba(255,61,139,.1);box-shadow:0 0 22px -10px var(--hot),inset 0 0 0 1px rgba(255,61,139,.35)}
+.chip[aria-pressed=true] small{color:var(--hot2)}
+.total{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.total__p{font:700 28px/1 var(--f-d);color:var(--cheese);margin-right:auto}
+.total__p small{display:block;font:500 11.5px/1 var(--f-b);color:var(--mut);letter-spacing:.3em;text-transform:uppercase;margin-bottom:9px}
+.linkbtn{color:var(--mut);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.3);min-height:44px;padding:0 6px}
+.linkbtn:hover{color:#fff}
+
+/* menu */
+.menu__top{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-end;justify-content:space-between;margin:30px 0 26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button,.sizes button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;transition:all .2s}
+.filters button:hover,.sizes button:hover{border-color:rgba(255,255,255,.4)}
+.filters button[aria-pressed=true]{background:var(--txt);color:#14092B;border-color:var(--txt);font-weight:700}
+.sizes{display:flex;gap:6px;align-items:center;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.sizes button{letter-spacing:.06em;text-transform:none;font-size:14px}
+.sizes button[aria-pressed=true]{border-color:var(--basil);color:var(--basil);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;position:relative;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,61,139,.6);box-shadow:0 26px 54px -30px rgba(255,61,139,.75),0 0 0 1px rgba(255,61,139,.2)}
+.card__pz{width:74%;margin:-2px auto 12px;aspect-ratio:1;filter:drop-shadow(0 14px 16px rgba(0,0,0,.5));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card__pz{transform:rotate(24deg) scale(1.04)}
+.card__pz svg{width:100%;height:100%;overflow:visible}
+.card__no{position:absolute;top:16px;left:18px;font:700 9.5px/1 var(--f-d);color:var(--mut);letter-spacing:.12em}
+.card__tags{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.card__tags .tag{background:rgba(10,6,24,.75)}
+.card h3{font-size:19px;letter-spacing:-.01em}
+.card p{color:var(--mut);font-size:14.5px;line-height:1.5;margin:8px 0 16px;flex:1}
+.card__row{display:flex;align-items:center;gap:8px}
+.card__row b{font:700 21px/1 var(--f-b);color:var(--cheese);margin-right:auto}
+.card .btn{padding:9px 18px}
+.icbtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;transition:all .2s;flex:none}
+.icbtn:hover{border-color:var(--basil);color:var(--basil)}
+.card.hide{display:none}
+
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;margin-top:44px}
+.xcol h3{font:400 28px/1 var(--f-s);margin-bottom:8px;color:var(--hot);text-shadow:0 0 16px rgba(255,61,139,.5)}
+.xrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.xrow div{flex:1;min-width:0}.xrow b{font-weight:700;display:block;font-size:15.5px}.xrow small{color:var(--mut);font-size:13.5px;display:block;line-height:1.35}
+.xrow em{font-style:normal;font-weight:700;color:var(--cheese);white-space:nowrap}
+.plus{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:22px;line-height:1;display:grid;place-items:center;flex:none;transition:all .2s}
+.plus:hover{background:var(--hot);border-color:var(--hot);color:#190A2C}
+
+/* steps, reviews, faq, visit */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:16px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));counter-increment:s}
+.step::before{content:"0" counter(s);font:700 40px/1 var(--f-d);color:transparent;-webkit-text-stroke:1.2px var(--hot);display:block;margin-bottom:18px;filter:drop-shadow(0 0 10px rgba(255,61,139,.5))}
+.step h3{font-size:19px;margin-bottom:8px}.step p{color:var(--mut);font-size:15.5px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.rev{border-radius:16px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
+.rev .st{color:var(--cheese);letter-spacing:4px;font-size:15px}
+.rev p{margin:12px 0 16px;font-size:16px}
+.rev footer{color:var(--mut);font-size:13px;letter-spacing:.06em}.rev footer b{color:var(--txt)}
+.note{color:var(--mut);font-size:13.5px;margin-top:16px}
+.faq{max-width:820px;margin-top:30px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:17px;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--f-b);color:var(--basil);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 0 20px;max-width:64ch}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours li.today{color:var(--cheese);font-weight:700}
+.map{border-radius:18px;border:1px solid var(--line);overflow:hidden;min-height:340px;position:relative;background:#0D0722}
+.map svg{width:100%;height:100%;position:absolute;inset:0;max-width:none}
+.map__pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);background:var(--sun);color:#190A2C;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:8px;white-space:nowrap;box-shadow:0 10px 26px -8px var(--hot)}
+.map__pin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#FF7A3D}
+.cta{position:relative;overflow:hidden;text-align:center;border-radius:22px;padding:clamp(40px,6vw,76px) 20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
+.cta::before{content:"";position:absolute;left:50%;bottom:-210px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:linear-gradient(#FFC857,#FF7A3D 40%,#FF3D8B 75%);-webkit-mask-image:repeating-linear-gradient(#000 0 15px,transparent 15px 22px);mask-image:repeating-linear-gradient(#000 0 15px,transparent 15px 22px);opacity:.38}
+.cta>*{position:relative}
+footer.ft{border-top:1px solid var(--line);padding:44px 0 110px;color:var(--mut);font-size:15px}
+.ft__in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+.ft h4{color:var(--txt);font:500 11.5px/1 var(--f-b);letter-spacing:.3em;text-transform:uppercase;margin-bottom:14px}
+.ft a{text-decoration:none}.ft a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}
+.soc a:hover{border-color:var(--basil);color:var(--basil)}
+.soc svg{width:19px;height:19px}
+
+/* order */
+.scrim{position:fixed;inset:0;background:rgba(5,3,14,.7);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:61;background:#110A27;border-left:1px solid rgba(255,61,139,.35);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .4s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.cart.on{transform:none;visibility:visible}
+.cart__hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.cart__hd h2{font-size:16px}
+.cart__bd{flex:1;overflow:auto;padding:8px 20px 20px;overscroll-behavior:contain}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+.empty svg{width:120px;height:120px;margin:0 auto 14px;opacity:.9}
+.li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li svg.t{width:58px;height:58px;flex:none;overflow:visible}
+.li .x{width:58px;height:58px;flex:none;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;color:var(--hot)}
+.li .x svg{width:30px;height:30px}
+.li div.m{flex:1;min-width:0}.li b{display:block;font-size:15.5px;line-height:1.25}.li small{color:var(--mut);font-size:13px;display:block;line-height:1.35}
+.qty{display:flex;align-items:center;gap:2px;margin-top:6px}
+.qty button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);font-size:18px;line-height:1}
+.qty button:hover{border-color:#fff}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.li em{font-style:normal;font-weight:700;color:var(--cheese);white-space:nowrap}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.05);padding:5px;border-radius:12px;margin:18px 0 12px}
+.mode button{min-height:44px;border-radius:8px;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.mode button[aria-pressed=true]{background:var(--txt);color:#14092B}
+.sum{font-size:15px}.sum div{display:flex;justify-content:space-between;padding:5px 0;color:var(--mut)}
+.sum div.t{color:var(--txt);font:700 18px/1.3 var(--f-d);border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.sum .warn{color:var(--hot2);font-size:14px;display:block;padding-top:6px}
+.fld{display:block;margin-top:12px;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.fld input,.fld select{display:block;width:100%;margin-top:7px;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--txt)}
+.fld input:focus,.fld select:focus{border-color:var(--basil);outline:none;box-shadow:0 0 0 3px rgba(64,224,224,.2)}
+.fld select option{color:#111}
+.cart__ft{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cart__ft .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:#F6F0FF;color:#14092B;font-weight:700;padding:14px 22px;border-radius:10px;z-index:80;opacity:0;pointer-events:none;transition:all .35s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 20px 50px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,61,139,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:70;width:70px;height:70px;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.2,.7,1),opacity .7s}
+.bar{display:none}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.eyebrow.reveal{transform:translateY(22px) rotate(-3deg)}.eyebrow.reveal.in{transform:rotate(-3deg)}
+
+@media (max-width:940px){
+  .nav__links{display:none}.nav__in{gap:12px}.nav .cartbtn{margin-left:auto}
+  .hero__in{grid-template-columns:1fr}.hero__art{order:-1}.orbit{width:min(310px,72%);margin-bottom:26px}
+  .build{grid-template-columns:1fr}
+  .stage{top:70px;z-index:6;margin-inline:-16px;padding:6px 16px 22px;background:linear-gradient(180deg,rgba(10,6,24,.98) 86%,transparent)}
+  .stage__pz{width:min(230px,56vw)}
+  .stage__name{min-height:0;margin-top:0}.stage__name small{display:none}#pzName{font-size:26px}
+  .tags{display:none}
+  .extras,.steps,.revs,.visit,.ft__in{grid-template-columns:1fr}
+  .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,6,24,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .bar .btn{flex:1;min-height:50px;padding:10px}
+  .toast{bottom:86px}
+}
+@media (max-width:560px){
+  .brand svg{width:44px;height:44px}.brand b{font-size:14px}.brand i{font-size:24px}
+  .nav .cartbtn span{display:none}.nav .cartbtn{padding:10px 12px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px}.card h3{font-size:15.5px}.card p{font-size:13px;margin:6px 0 12px}
+  .card__row{flex-wrap:wrap}.card__row b{font-size:17px;width:100%;margin-bottom:6px}.card .btn{flex:1;padding:8px 10px}
+  .card__no{display:none}.card__tags{top:8px;right:8px}.card__tags .tag{font-size:9px;padding:3px 6px}
+  .chips{grid-template-columns:1fr 1fr}
+  .total__p{width:100%}.total .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.eyebrow.reveal{transform:rotate(-3deg)}
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept site by <a href="/">SiteQuest Studio</a> · <a href="/examples/#takeaway">More takeaway examples</a> · Names, prices and reviews are made up.</div>
+<div class="sky" aria-hidden="true"><i></i><i></i></div>
+
+<!-- shared drawing parts: gradients and every topping, drawn once and reused on all pizzas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-classic"><stop offset=".76" stop-color="#D9A050"/><stop offset=".86" stop-color="#F3CB84"/><stop offset=".94" stop-color="#DC9A44"/><stop offset="1" stop-color="#A9652A"/></radialGradient>
+    <radialGradient id="g-whole"><stop offset=".76" stop-color="#9C6A3A"/><stop offset=".86" stop-color="#C3905A"/><stop offset=".94" stop-color="#9A6534"/><stop offset="1" stop-color="#6E4320"/></radialGradient>
+    <radialGradient id="g-char"><stop offset=".76" stop-color="#2B2629"/><stop offset=".86" stop-color="#4A4347"/><stop offset=".94" stop-color="#2A2528"/><stop offset="1" stop-color="#151214"/></radialGradient>
+    <radialGradient id="g-tomato"><stop offset="0" stop-color="#E23D25"/><stop offset=".8" stop-color="#C92B17"/><stop offset="1" stop-color="#A31D0E"/></radialGradient>
+    <radialGradient id="g-white"><stop offset="0" stop-color="#FFF8E4"/><stop offset="1" stop-color="#EBDDB9"/></radialGradient>
+    <radialGradient id="g-pesto"><stop offset="0" stop-color="#8DB73A"/><stop offset="1" stop-color="#5C8423"/></radialGradient>
+    <radialGradient id="g-bbq"><stop offset="0" stop-color="#7A2E18"/><stop offset="1" stop-color="#4C1A0C"/></radialGradient>
+    <radialGradient id="g-mozz"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".7" stop-color="#FFDF8A"/><stop offset="1" stop-color="#F4C562"/></radialGradient>
+    <radialGradient id="g-vegan"><stop offset="0" stop-color="#FFF7DE"/><stop offset="1" stop-color="#F0DFAE"/></radialGradient>
+    <radialGradient id="g-pep" cx=".4" cy=".35"><stop offset="0" stop-color="#E4553A"/><stop offset=".7" stop-color="#C2301D"/><stop offset="1" stop-color="#9C1D10"/></radialGradient>
+    <radialGradient id="g-tom" cx=".4" cy=".35"><stop offset="0" stop-color="#FF7A55"/><stop offset="1" stop-color="#D32B1A"/></radialGradient>
+    <radialGradient id="g-yolk" cx=".38" cy=".32"><stop offset="0" stop-color="#FFE06A"/><stop offset=".7" stop-color="#FFB81F"/><stop offset="1" stop-color="#EE8E0A"/></radialGradient>
+    <linearGradient id="g-pine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE873"/><stop offset="1" stop-color="#F3B01E"/></linearGradient>
+    <linearGradient id="g-basil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CCB4E"/><stop offset="1" stop-color="#2C7A30"/></linearGradient>
+    <radialGradient id="g-buf" cx=".4" cy=".35"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F0E6CF"/></radialGradient>
+    <linearGradient id="g-ham" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7AEB3"/><stop offset="1" stop-color="#E27A88"/></linearGradient>
+    <linearGradient id="g-chick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E3B5"/><stop offset="1" stop-color="#DDAA5E"/></linearGradient>
+
+    <g id="t-pepperoni"><circle r="17" fill="url(#g-pep)" stroke="#8A190E" stroke-width="1.6"/><circle r="12.500" fill="none" stroke="#F08A6E" stroke-opacity=".3"/><g fill="#F29B84" opacity=".8"><circle cx="-6" cy="-5" r="2"/><circle cx="5" cy="-8" r="1.400"/><circle cx="7.500" cy="4" r="2.200"/><circle cx="-4" cy="7.500" r="1.600"/><circle cx="1" cy="0" r="1.200"/><circle cx="-10" cy="2" r="1.100"/></g><path d="M-12-7a14 14 0 0 1 11-7" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.200" stroke-linecap="round"/></g>
+    <g id="t-ham"><path d="M-15-6c2-7 9-9 15-8 7 0 14 2 15 9 1 6-2 12-8 13-5 2-9-1-13 1-6 2-12-8-9-15z" fill="url(#g-ham)" stroke="#FCE0DF" stroke-width="2.200"/><path d="M-8-2c4-3 9-3 14 0M-6 5c3-2 7-2 10 0" fill="none" stroke="#D2647A" stroke-width="1.300" stroke-linecap="round" opacity=".7"/></g>
+    <g id="t-bacon"><path d="M-17 0q4.250-6 8.500 0t8.500 0 8.500 0 8.500 0" fill="none" stroke="#A52F24" stroke-width="11" stroke-linecap="round"/><path d="M-17-2.500q4.250-6 8.500 0t8.500 0 8.500 0 8.500 0" fill="none" stroke="#F4CDB0" stroke-width="2.400" stroke-linecap="round"/><path d="M-17 2.800q4.250-6 8.500 0t8.500 0 8.500 0 8.500 0" fill="none" stroke="#D9654F" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="t-chicken"><path d="M-13-8c5-4 14-5 21-1 5 3 6 9 3 13-4 5-13 7-20 4-6-3-9-11-4-16z" fill="url(#g-chick)" stroke="#C48E45" stroke-width="1.300"/><path d="M-8-5l12 10M-1-8l11 9M-11 1l8 7" stroke="#8A4E1B" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+    <g id="t-mushroom"><path d="M-16 1c0-11 8-16 16-16s16 5 16 16c0 3.500-3 4.500-6 3.500-2.600-.9-4.200.3-4.500 3l.9 8.500c.3 3-2.300 5-6.400 5s-6.700-2-6.400-5l.9-8.500c-.3-2.700-1.900-3.900-4.500-3-3 1-6 0-6-3.500z" fill="#F3E8D2" stroke="#B4966C" stroke-width="1.400" stroke-linejoin="round"/><path d="M-11.500 0c2-7.500 6-10.500 11.500-10.500S9.500-7.500 11.500 0" fill="none" stroke="#C7AB82" stroke-width="1.300" stroke-linecap="round"/><path d="M-2 6.500v9.500M2.200 6.500v9.500" stroke="#D9C6A5" stroke-width="1.100" stroke-linecap="round"/></g>
+    <g id="t-onion"><circle r="13" fill="rgba(246,222,238,.28)" stroke="#A8477F" stroke-width="2.600"/><circle r="8.500" fill="none" stroke="#DBA0C4" stroke-width="1.700"/><circle r="4.500" fill="none" stroke="#B9619A" stroke-width="1.300"/></g>
+    <g id="t-pepper"><path id="pp" d="M0-14c7-3.500 13.500 1 13 7.500 3.500 6-1 12.500-7.500 11.500-4 4-10.500 3-12.500-1.500-6.500 0-9.500-6.500-6-11.500C-14.500-15-6-18 0-14z" fill="rgba(140,200,80,.16)" stroke="#3F8A26" stroke-width="5" stroke-linejoin="round"/><use href="#pp" fill="none" stroke="#9BDB63" stroke-width="1.400"/></g>
+    <g id="t-olive"><circle r="8" fill="none" stroke="#1E1620" stroke-width="6"/><path d="M-7.500-5.500a9.500 9.500 0 0 1 9-4" fill="none" stroke="#8A7892" stroke-width="1.500" stroke-linecap="round"/></g>
+    <g id="t-pineapple"><path d="M-12-7Q0-12 12-7L8.500 8Q0 11.500-8.500 8Z" fill="url(#g-pine)" stroke="#D2921A" stroke-width="1.300" stroke-linejoin="round"/><path d="M-6-6l2 12M0-7.500v15M6-6l-2 12" stroke="#E7A823" stroke-width="1" opacity=".8"/><path d="M-9-6q9-3 18 0" fill="none" stroke="#FFF6B0" stroke-width="1.400" stroke-linecap="round"/></g>
+    <g id="t-corn"><path d="M0-5.500c3.200 0 4.800 3 4.300 6.300S2.200 5.500 0 5.500s-3.800-1.400-4.300-4.700S-3.200-5.500 0-5.500z" fill="#FFD43F" stroke="#DB9C14" stroke-width=".9"/><ellipse cx="-1" cy="-2" rx="1.300" ry="1.800" fill="#FFF3A6"/></g>
+    <g id="t-tomato"><circle r="11.500" fill="url(#g-tom)" stroke="#A01C10" stroke-width="1.400"/><g fill="#FFA070"><ellipse cx="0" cy="-5.300" rx="3.300" ry="4"/><ellipse cx="-4.800" cy="3" rx="3.300" ry="4" transform="rotate(-60 -4.800 3)"/><ellipse cx="4.800" cy="3" rx="3.300" ry="4" transform="rotate(60 4.800 3)"/></g><g fill="#FFE39A"><circle cx="0" cy="-5.500" r="1"/><circle cx="-4.800" cy="3" r="1"/><circle cx="4.800" cy="3" r="1"/></g><path d="M-8.500-6a10 10 0 0 1 6-4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.600" stroke-linecap="round"/></g>
+    <g id="t-jalapeno"><circle r="9" fill="#B9E27C" stroke="#3E8420" stroke-width="3"/><circle r="3.200" fill="#E9F6C4"/><g fill="#FFF7D6" stroke="#A9C96A" stroke-width=".4"><ellipse cx="0" cy="-4.300" rx="1.100" ry="1.700"/><ellipse cx="-3.900" cy="2.300" rx="1.100" ry="1.700" transform="rotate(-60 -3.900 2.300)"/><ellipse cx="3.900" cy="2.300" rx="1.100" ry="1.700" transform="rotate(60 3.900 2.300)"/></g></g>
+    <g id="t-bufala"><path d="M-15-4c1-9.500 10.500-14.500 18.500-10.500 8.500 3 13.500 10.500 9.500 18.500-3 8.500-13.500 12.500-21.500 8.500-7.500-3.500-8.500-9.500-6.500-16.500z" fill="url(#g-buf)" stroke="#E0D2B0" stroke-width="1.200"/><path d="M-8-7c3-3 8-3.500 11-1" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><ellipse cx="6" cy="7" rx="4" ry="2.200" fill="#E9B45A" opacity=".28"/></g>
+    <g id="t-gorgonzola"><path d="M-8-4.500 1-8l7.500 3.500L7 5.500-2 8l-7-4z" fill="#F7F1DF" stroke="#D8CDAE" stroke-width="1" stroke-linejoin="round"/><path d="M-5-2q3 2 2 5M1-5q-1 3 3 4M3 3l2-1.500" fill="none" stroke="#4E8FA3" stroke-width="1.500" stroke-linecap="round"/></g>
+    <g id="t-egg"><path d="M-30-6c-2-16 14-27 30-24 13-3 30 6 30 22 4 16-8 30-24 30-11 6-25 4-31-6-9-4-9-14-5-22z" fill="#FFFDF5" stroke="#E7DCC0" stroke-width="1.500"/><path d="M-22-10c2-8 10-12 18-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="1" cy="-1" r="13" fill="url(#g-yolk)" stroke="#E28806" stroke-width="1"/><path d="M-6-7a9 9 0 0 1 7-4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.400" stroke-linecap="round"/></g>
+    <g id="t-basil"><path d="M0-21C13-13 15 5 0 21-15 5-13-13 0-21z" fill="url(#g-basil)" stroke="#256B2A" stroke-width="1.100"/><path d="M0-17V18M0-8l6-5M0-8l-6-5M0 0l8-5M0 0l-8-5M0 8l6-4M0 8l-6-4" fill="none" stroke="#1F5E26" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M-6-9c1-4 3-6 5-8" fill="none" stroke="#B9F09A" stroke-width="1.500" stroke-linecap="round" opacity=".6"/></g>
+    <g id="t-rocket"><path d="M0-24c3.500 3 2.500 6.500 5.500 8.500-3.500 1-2.500 4.500 2 6-4.500 1-3.500 4.500 0 7.500-3.500 0-4.500 3-3.500 8L1 24h-2l-3-18c1-5 0-8-3.500-8 3.500-3 4.500-6.500 0-7.500 4.500-1.500 5.500-5 2-6C-2.500-17.500-3.500-21 0-24z" fill="#3F9A3C" stroke="#236B28" stroke-width="1" stroke-linejoin="round"/><path d="M0-19V22" stroke="#A8E58C" stroke-width="1.200" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Pizza Planet, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)" fill="none"><ellipse cx="32" cy="32" rx="31" ry="10" stroke="#40E0E0" stroke-width="1.6" opacity=".55"/><ellipse cx="32" cy="32" rx="27" ry="7.5" stroke="#FF3D8B" stroke-width="2.6" opacity=".55"/></g><circle cx="32" cy="32" r="17" fill="#FFC857" stroke="#C97B2E" stroke-width="4"/><circle cx="32" cy="32" r="14.6" fill="none" stroke="#E8502F" stroke-width="1.1" opacity=".75"/><circle cx="25.5" cy="25.5" r="3.6" fill="#D8452E"/><circle cx="37" cy="24" r="3" fill="#D8452E"/><circle cx="29" cy="36.5" r="2.6" fill="#D8452E"/><circle cx="39.5" cy="32" r="2.1" fill="#2F8F3A"/><g transform="rotate(-20 32 32)" fill="none" stroke-linecap="round"><path d="M1 32A31 10 0 0 0 63 32" stroke="#40E0E0" stroke-width="1.6"/><path d="M5 32A27 7.5 0 0 0 59 32" stroke="#FF3D8B" stroke-width="2.6"/></g></svg>
+      <span><b>PIZZA</b><i>Planet</i></span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#build">Build yours</a></li>
+      <li><a href="#menu">The menu</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#visit">Find us</a></li>
+    </ul>
+    <button class="btn btn--sm cartbtn" type="button" data-cart aria-label="Open your order"><span>Your order</span><b id="count">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <i class="shoot" aria-hidden="true"></i>
+  <div class="wrap hero__in">
+    <div>
+      <p class="open" id="open"><i></i><span>Checking the ovens…</span></p>
+      <h1>Pizza from another <em>planet.</em></h1>
+      <p class="lead">Slow-proved dough, a 450° stone oven and 18 out-of-this-world pizzas. Or build your own and watch every topping land. Hot at your door in about 30 minutes.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#build">Build your pizza</a>
+        <a class="btn btn--ghost" href="#menu">See all 18 pizzas</a>
+      </div>
+      <ul class="hero__facts">
+        <li><b>48 h</b>dough proving</li>
+        <li><b>19</b>toppings to choose</li>
+        <li><b>~30 min</b>to your door</li>
+      </ul>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="orbit">
+        <svg class="rings rings--back" viewBox="0 0 520 520"><g transform="rotate(-16 260 260)" fill="none"><ellipse cx="260" cy="260" rx="292" ry="80" stroke="#40E0E0" stroke-width="2.5"/><ellipse cx="260" cy="260" rx="274" ry="71" stroke="#FF3D8B" stroke-width="6"/><ellipse cx="260" cy="260" rx="254" ry="62" stroke="#FFC857" stroke-width="2"/></g></svg>
+        <div class="pz"><svg id="heroPz" class="spin" viewBox="-200 -200 400 400"></svg></div>
+        <svg class="rings rings--front" viewBox="0 0 520 520"><g transform="rotate(-16 260 260)" fill="none" stroke-linecap="round"><path d="M-32 260A292 80 0 0 0 552 260" stroke="#40E0E0" stroke-width="2.5"/><path d="M-14 260A274 71 0 0 0 534 260" stroke="#FF3D8B" stroke-width="6"/><path d="M6 260A254 62 0 0 0 514 260" stroke="#FFC857" stroke-width="2"/></g></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Martian Margherita</span><span>✦</span><span>Pepperoni Pulsar</span><span>✦</span><span>Saturn’s Rings</span><span>✦</span><span>Solar Flare</span><span>✦</span><span>Milky Whey</span><span>✦</span><span>Rocket Launch</span><span>✦</span><span>Big Bang BBQ</span><span>✦</span><span>Black Hole</span><span>✦</span>
+  <span>Martian Margherita</span><span>✦</span><span>Pepperoni Pulsar</span><span>✦</span><span>Saturn’s Rings</span><span>✦</span><span>Solar Flare</span><span>✦</span><span>Milky Whey</span><span>✦</span><span>Rocket Launch</span><span>✦</span><span>Big Bang BBQ</span><span>✦</span><span>Black Hole</span><span>✦</span>
+</div></div>
+
+<section class="sec" id="build">
+  <div class="wrap">
+    <p class="eyebrow reveal">Mission control</p>
+    <h2 class="reveal">Build your own pizza</h2>
+    <p class="lead reveal">Pick a base, then tap toppings and watch them land. Tap again to take one off. The price keeps up with you.</p>
+    <div class="build">
+      <div class="stage" id="stage">
+        <div class="stage__pz">
+          <div class="float"><svg id="pz" data-size="m" viewBox="-200 -200 400 400" role="img" aria-labelledby="pzName"><g id="pzBase"></g><g id="pzTops" class="tops"></g></svg></div>
+        </div>
+        <p class="stage__name" aria-live="polite"><span><small>Your creation</small><span id="pzName">Martian Margherita</span></span></p>
+        <div class="tags" id="pzTags"></div>
+      </div>
+      <div class="panel">
+        <div class="opt"><h3>Size</h3><div class="seg" id="oSize"></div></div>
+        <div class="opt"><h3>Crust</h3><div class="seg" id="oCrust"></div></div>
+        <div class="opt"><h3>Sauce</h3><div class="seg" id="oSauce"></div></div>
+        <div class="opt"><h3>Cheese</h3><div class="seg" id="oCheese"></div></div>
+        <div class="opt"><h3>Toppings <span id="topCount">none yet</span></h3><div class="chips" id="oTops"></div></div>
+        <div class="total">
+          <p class="total__p"><small>Your pizza</small><span id="pzPrice">€0.00</span></p>
+          <button class="linkbtn" type="button" id="bRandom">Surprise me</button>
+          <button class="linkbtn" type="button" id="bClear">Clear toppings</button>
+          <button class="btn btn--y" type="button" id="bAdd">Add to order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu" style="background:linear-gradient(180deg,transparent,rgba(18,10,42,.8) 12%,rgba(18,10,42,.8) 88%,transparent)">
+  <div class="wrap">
+    <p class="eyebrow reveal">The star chart</p>
+    <h2 class="reveal">18 pizzas, ready for launch</h2>
+    <p class="lead reveal">Every one is drawn from its real toppings. Add it as it is, or tap the pencil to open it in the builder and make it yours.</p>
+    <div class="menu__top">
+      <div class="filters" id="filters" role="group" aria-label="Filter pizzas">
+        <button type="button" aria-pressed="true" data-f="all">All</button>
+        <button type="button" aria-pressed="false" data-f="veg">Veggie</button>
+        <button type="button" aria-pressed="false" data-f="vegan">Vegan</button>
+        <button type="button" aria-pressed="false" data-f="meat">Meaty</button>
+        <button type="button" aria-pressed="false" data-f="spicy">Spicy</button>
+      </div>
+      <div class="sizes" id="mSizes" role="group" aria-label="Pizza size">Size</div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="extras" id="extras"></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">Flight plan</p>
+    <h2 class="reveal">From our oven to your orbit</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Pick or build</h3><p>Choose one of our 18 pizzas or design your own, topping by topping. You see exactly what you get.</p></div>
+      <div class="step reveal"><h3>We fire it up</h3><p>Dough that has rested for 48 hours, stretched by hand and baked for 90 seconds on a 450° stone.</p></div>
+      <div class="step reveal"><h3>Touchdown</h3><p>Pick it up at the counter in 15 minutes, or we bring it to your door in about 30. Still crackling.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Crew reports</p>
+    <h2 class="reveal">What earthlings say</h2>
+    <div class="revs">
+      <blockquote class="rev reveal"><div class="st" aria-label="5 out of 5 stars">★★★★★</div><p>“My kids built a pizza with corn, pineapple and an egg in the middle. They ate all of it. I am still confused and very grateful.”</p><footer><b>Marit V.</b> · sample review</footer></blockquote>
+      <blockquote class="rev reveal"><div class="st" aria-label="5 out of 5 stars">★★★★★</div><p>“Solar Flare with hot honey is the best thing I have ordered this year. Arrived in 26 minutes and the crust was still crisp.”</p><footer><b>Jonas K.</b> · sample review</footer></blockquote>
+      <blockquote class="rev reveal"><div class="st" aria-label="5 out of 5 stars">★★★★★</div><p>“Finally a vegan pizza that is not an afterthought. The Black Hole on charcoal crust looks wild and tastes even better.”</p><footer><b>Priya S.</b> · sample review</footer></blockquote>
+    </div>
+    <p class="note">These are sample reviews for a made-up pizza place.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Questions</p>
+    <h2 class="reveal">Good to know</h2>
+    <div class="faq reveal">
+      <details><summary>Where do you deliver?</summary><p>Within about 5 km of the shop. Delivery is €2.50 and free from €30. The minimum for delivery is €15; pickup has no minimum.</p></details>
+      <details><summary>What is the charcoal crust?</summary><p>Our Black-hole crust has a little food-grade vegetable charcoal in the dough. It bakes jet black, tastes like our classic crust and looks like nothing on Earth.</p></details>
+      <details><summary>Do you have vegan and gluten-free options?</summary><p>Yes. Choose vegan cheese in the builder, or filter the menu on Vegan. A gluten-free base is available for the 25 cm size; ask us when you order, as it is baked in the same oven.</p></details>
+      <details><summary>Can I order for a group or a party?</summary><p>From ten pizzas we give 10% off and deliver at the time you choose. Call us a day ahead so we have enough dough resting.</p></details>
+      <details><summary>How do I pay?</summary><p>Online when you order, or by card at the door or the counter.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Landing site</p>
+    <h2 class="reveal">Find us</h2>
+    <div class="visit">
+      <div class="panel reveal">
+        <h3 style="font-size:18px;margin-bottom:10px">Opening hours</h3>
+        <ul class="hours" id="hours"></ul>
+        <p style="margin-top:20px"><b>Pizza Planet</b><br>12 Orbit Lane, Harbourfield<br><a href="tel:+31205550142">020 555 0142</a> · <a href="mailto:hello@pizzaplanet.example">hello@pizzaplanet.example</a></p>
+        <div class="hero__cta"><a class="btn btn--sm" href="tel:+31205550142">Call the shop</a><button class="btn btn--sm btn--ghost" type="button" data-cart>Open your order</button></div>
+      </div>
+      <div class="map reveal" role="img" aria-label="Map sketch: Pizza Planet at 12 Orbit Lane, between Station Square and the harbour">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2a2a66" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-20 120 620 60M-20 300 620 250M120-20 170 420M420-20 380 420"/></g><g stroke="#23235a" stroke-width="7" fill="none"><path d="M-20 210 620 160M260-20 290 420M520-20 500 420M40-20 60 420"/></g><path d="M0 360q150-40 300-10t300-30v80H0z" fill="#143a5c" opacity=".7"/><g fill="#8f8fd0" font-family="Space Grotesk,sans-serif" font-size="13"><text x="24" y="104">Station Square</text><text x="430" y="238">Orbit Lane</text><text x="250" y="384">Harbour</text></g><circle cx="300" cy="190" r="34" fill="none" stroke="#FF3D8B" stroke-opacity=".5" stroke-width="2"><animate attributeName="r" values="12;46" dur="2.400s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".7;0" dur="2.400s" repeatCount="indefinite"/></circle><circle cx="300" cy="190" r="7" fill="#FF3D8B"/></svg>
+        <span class="map__pin">Pizza Planet</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Hungry? Ground control is ready.</h2>
+      <p class="lead" style="margin-inline:auto">Build it, order it, eat it. In that order.</p>
+      <div class="hero__cta" style="justify-content:center"><a class="btn" href="#build">Build your pizza</a><a class="btn btn--ghost" href="#menu">Order from the menu</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div>
+      <a class="brand" href="#top" aria-label="Pizza Planet, home"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 32 32)" fill="none"><ellipse cx="32" cy="32" rx="31" ry="10" stroke="#40E0E0" stroke-width="1.6" opacity=".55"/><ellipse cx="32" cy="32" rx="27" ry="7.5" stroke="#FF3D8B" stroke-width="2.6" opacity=".55"/></g><circle cx="32" cy="32" r="17" fill="#FFC857" stroke="#C97B2E" stroke-width="4"/><circle cx="32" cy="32" r="14.6" fill="none" stroke="#E8502F" stroke-width="1.1" opacity=".75"/><circle cx="25.5" cy="25.5" r="3.6" fill="#D8452E"/><circle cx="37" cy="24" r="3" fill="#D8452E"/><circle cx="29" cy="36.5" r="2.6" fill="#D8452E"/><circle cx="39.5" cy="32" r="2.1" fill="#2F8F3A"/><g transform="rotate(-20 32 32)" fill="none" stroke-linecap="round"><path d="M1 32A31 10 0 0 0 63 32" stroke="#40E0E0" stroke-width="1.6"/><path d="M5 32A27 7.5 0 0 0 59 32" stroke="#FF3D8B" stroke-width="2.6"/></g></svg><span><b>PIZZA</b><i>Planet</i></span></a>
+      <p style="margin-top:14px;max-width:34ch">Pizza from another planet, baked just around the corner.</p>
+      <div class="soc">
+        <a href="#top" aria-label="Instagram (demo link, back to top)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg></a>
+        <a href="#top" aria-label="Facebook (demo link, back to top)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.500c0-.8.300-1.500 1.500-1.500H17V2h-2.500C11.500 2 10 3.800 10 6.300V8H7.500v3H10v11h4V11h2.700l.5-3z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Hours</h4><p>Tue – Thu · 16:00 – 22:30<br>Fri – Sat · 16:00 – 00:00<br>Sun · 15:00 – 22:00<br>Mon · closed</p></div>
+    <div><h4>Contact</h4><p>12 Orbit Lane, Harbourfield<br><a href="tel:+31205550142">020 555 0142</a><br><a href="mailto:hello@pizzaplanet.example">hello@pizzaplanet.example</a></p><p style="margin-top:12px;font-size:13.500px">Concept site by <a href="/" style="text-decoration:underline">SiteQuest Studio</a>.</p></div>
+  </div>
+</footer>
+
+<div class="bar"><a class="btn btn--ghost" href="#build">Build yours</a><button class="btn" type="button" data-cart>Order · <span id="barTotal">€0.00</span></button></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT" aria-hidden="true">
+  <div class="cart__hd"><h2 id="cartT">Your order</h2><button class="icbtn" type="button" id="cartX" aria-label="Close your order">✕</button></div>
+  <div class="cart__bd" id="cartBd"></div>
+  <div class="cart__ft"><button class="btn" type="button" id="launch">Launch order</button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var eur=function(n){return "€"+n.toFixed(2)};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){var h=7;for(var i=0;i<s.length;i++)h=Math.imul(h,31)+s.charCodeAt(i)|0;return h}
+var f1=function(n){return Math.round(n*10)/10};
+
+/* ---------- data ---------- */
+var SIZES=[{id:"s",name:"Moon",cm:25,base:8.5,k:.8},{id:"m",name:"Planet",cm:32,base:10.5,k:1},{id:"l",name:"Gas Giant",cm:40,base:14.5,k:1.3}];
+var CRUSTS=[{id:"classic",name:"Classic",add:0,c:"#E3A957"},{id:"whole",name:"Wholegrain",add:.5,c:"#9A6534"},{id:"char",name:"Black-hole charcoal",add:1,c:"#2A2528"}];
+var SAUCES=[{id:"tomato",name:"Tomato",c:"#D2331C"},{id:"white",name:"Garlic cream",c:"#F6ECCB",dairy:1},{id:"pesto",name:"Basil pesto",c:"#7BA530"},{id:"bbq",name:"Smoky BBQ",c:"#63240F"}];
+var CHEESES=[{id:"mozz",name:"Mozzarella",add:0,dairy:1},{id:"extra",name:"Extra cheesy",add:1.5,dairy:1},{id:"vegan",name:"Vegan",add:1},{id:"none",name:"No cheese",add:-1}];
+/* z = stacking order on the pizza, n = pieces, s = drawn scale */
+var TOPS=[
+ {id:"bufala",name:"Buffalo mozzarella",p:2,n:7,s:1.15,dairy:1},
+ {id:"gorgonzola",name:"Gorgonzola",p:1.5,n:15,s:1.25,dairy:1},
+ {id:"ham",name:"Ham",p:1.5,n:11,s:1.05,meat:1},
+ {id:"pepperoni",name:"Pepperoni",p:1.5,n:14,s:1,meat:1},
+ {id:"bacon",name:"Smoked bacon",p:1.5,n:11,s:.95,meat:1},
+ {id:"chicken",name:"Grilled chicken",p:2,n:10,s:1,meat:1},
+ {id:"mushroom",name:"Mushrooms",p:1,n:12,s:.95},
+ {id:"onion",name:"Red onion",p:1,n:9,s:1.05},
+ {id:"pepper",name:"Green pepper",p:1,n:8,s:1.1},
+ {id:"olive",name:"Black olives",p:1,n:17,s:1},
+ {id:"pineapple",name:"Pineapple",p:1,n:11,s:1},
+ {id:"corn",name:"Sweetcorn",p:1,n:26,s:1.15},
+ {id:"tomato",name:"Cherry tomatoes",p:1,n:9,s:1.05},
+ {id:"jalapeno",name:"Jalapeños",p:1,n:12,s:1,spicy:1},
+ {id:"egg",name:"Sunny-side egg",p:1.5,n:1,s:1.05,dairy:1},
+ {id:"honey",name:"Hot honey",p:1,drz:1,spicy:1,dairy:1},
+ {id:"swirl",name:"Garlic cream swirl",p:1,drz:1,dairy:1},
+ {id:"basil",name:"Fresh basil",p:.5,n:6,s:1},
+ {id:"rocket",name:"Rocket",p:1,n:12,s:1}
+];
+var T={};TOPS.forEach(function(t,i){t.z=i;T[t.id]=t});
+function P(name,d,crust,sauce,cheese,tops){return {name:name,d:d,cfg:{crust:crust,sauce:sauce,cheese:cheese,tops:tops}}}
+var MENU=[
+ P("Martian Margherita","The red planet: tomato, mozzarella, buffalo mozzarella and fresh basil.","classic","tomato","mozz",["bufala","basil"]),
+ P("Pepperoni Pulsar","Pepperoni in steady, glowing beats from the middle to the crust.","classic","tomato","mozz",["pepperoni"]),
+ P("Solar Flare","Pepperoni, jalapeños and a drizzle of hot honey. It burns nicely.","classic","tomato","mozz",["pepperoni","jalapeno","honey"]),
+ P("Saturn’s Rings","Nothing but rings: red onion, green pepper and black olive.","classic","tomato","mozz",["onion","pepper","olive"]),
+ P("Rocket Launch","Cherry tomatoes and buffalo mozzarella under a pile of fresh rocket.","classic","tomato","mozz",["bufala","tomato","rocket"]),
+ P("Milky Whey","A galaxy of cheese: garlic cream, extra mozzarella, buffalo and gorgonzola.","classic","white","extra",["bufala","gorgonzola"]),
+ P("Pineapple Eclipse","Ham and pineapple. It divides the galaxy, and we stand by it.","classic","tomato","mozz",["ham","pineapple"]),
+ P("Sunny Side Star","A sunny egg at the centre, with bacon and mushrooms in orbit.","classic","tomato","mozz",["bacon","mushroom","egg"]),
+ P("Big Bang BBQ","Smoky BBQ sauce, grilled chicken, bacon, red onion and sweetcorn.","classic","bbq","mozz",["bacon","chicken","onion","corn"]),
+ P("Meteor Shower","A hail of meat: pepperoni, ham, bacon and grilled chicken.","classic","tomato","extra",["ham","pepperoni","bacon","chicken"]),
+ P("Fungi Nebula","A cloud of mushrooms on basil pesto, with buffalo mozzarella and tomatoes.","classic","pesto","mozz",["bufala","mushroom","tomato"]),
+ P("Black Hole","Charcoal crust, olives, red onion and jalapeños with vegan cheese. Nothing escapes.","char","tomato","vegan",["onion","olive","jalapeno"]),
+ P("Green Planet","Fully plant-powered: pesto, peppers, mushrooms, sweetcorn, tomatoes and rocket.","whole","pesto","vegan",["mushroom","pepper","corn","tomato","rocket"]),
+ P("Apollo Pollo","Grilled chicken on pesto with cherry tomatoes and rocket. One small bite for man.","classic","pesto","mozz",["chicken","tomato","rocket"]),
+ P("Blue Moon","Gorgonzola and mushrooms on garlic cream, finished with hot honey.","classic","white","mozz",["gorgonzola","mushroom","honey"]),
+ P("Supernova","It explodes with everything: pepperoni, mushrooms, pepper, onion and olives.","classic","tomato","mozz",["pepperoni","mushroom","onion","pepper","olive"]),
+ P("Golden Comet","Chicken and sweetcorn with a garlic cream swirl for a tail.","classic","tomato","mozz",["chicken","corn","swirl"]),
+ P("Dark Side of the Shroom","Charcoal crust, garlic cream, mushrooms, gorgonzola and rocket.","char","white","mozz",["gorgonzola","mushroom","rocket"])
+];
+var EXTRAS=[
+ ["Space snacks",[["Asteroid dough balls","Eight, with garlic butter",5],["Saturn’s onion rings","Crisp, with smoky dip",4.5],["Moon dust fries","Parmesan and truffle salt",4.5],["Galaxy salad","Rocket, tomatoes, buffalo mozzarella",6]]],
+ ["Fuel & dips",[["Comet cola","330 ml, ice cold",2.8],["Lunar lemonade","Home-made, with mint",3.2],["Stardust sparkling water","500 ml",2.5],["Crust dip","Garlic, chilli or pesto",1]]],
+ ["Sweet landing",[["Tiramisu-naut","Our own tiramisu, in a jar",5.5],["Dwarf planet","Small chocolate-hazelnut calzone",6],["Frozen comet","Two scoops of lemon sorbet",4.5]]]
+];
+
+/* ---------- drawing ---------- */
+function smooth(pts,closed){var n=pts.length,d="",i,a,b;
+  if(closed){a=pts[n-1];b=pts[0];d="M"+f1((a[0]+b[0])/2)+" "+f1((a[1]+b[1])/2);for(i=0;i<n;i++){a=pts[i];b=pts[(i+1)%n];d+="Q"+f1(a[0])+" "+f1(a[1])+" "+f1((a[0]+b[0])/2)+" "+f1((a[1]+b[1])/2)}return d+"Z"}
+  d="M"+f1(pts[0][0])+" "+f1(pts[0][1]);for(i=1;i<n-1;i++){a=pts[i];b=pts[i+1];d+="Q"+f1(a[0])+" "+f1(a[1])+" "+f1((a[0]+b[0])/2)+" "+f1((a[1]+b[1])/2)}
+  return d+"L"+f1(pts[n-1][0])+" "+f1(pts[n-1][1])}
+function blob(r,wob,n,seed,cx,cy){var R=rng(seed),pts=[];for(var i=0;i<n;i++){var a=i/n*6.2832,rr=r*(1+(R()-.5)*2*wob);pts.push([(cx||0)+Math.cos(a)*rr,(cy||0)+Math.sin(a)*rr])}return smooth(pts,true)}
+var SHAPE={crust:blob(190,.018,36,11),sauce:blob(162,.02,30,23),cheese:blob(153,.05,34,37),cheeseX:blob(158,.035,34,41)};
+function ringSpots(seed,n,r0,r1,s0,s1){var R=rng(seed),o=[];for(var i=0;i<n;i++){var a=R()*6.2832,r=r0+R()*(r1-r0);o.push([Math.cos(a)*r,Math.sin(a)*r,s0+R()*(s1-s0),R()*180,R()])}return o}
+var BLISTER=ringSpots(5,26,170,187,3,8),FLOUR=ringSpots(8,34,166,188,.6,1.5),BROWN=ringSpots(13,16,20,140,9,20),PEEK=ringSpots(17,7,128,150,5,10),HERB=ringSpots(19,46,10,150,.8,1.7),SEEDS=ringSpots(29,40,168,186,1.2,2.2);
+function base(cfg){
+  var cr=cfg.crust,sa=cfg.sauce,ch=cfg.cheese,o="";
+  o+='<path d="'+SHAPE.crust+'" fill="url(#g-'+cr+')"/>';
+  var bl=cr==="char"?"#8f878c":"#6E3A12";
+  o+='<g fill="'+bl+'">'+BLISTER.map(function(b){return '<ellipse cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" rx="'+f1(b[2])+'" ry="'+f1(b[2]*.6)+'" transform="rotate('+f1(b[3])+" "+f1(b[0])+" "+f1(b[1])+')" opacity="'+f1(.18+b[4]*.4)+'"/>'}).join("")+"</g>";
+  if(cr==="whole")o+='<g fill="#F1D9A6">'+SEEDS.map(function(b){return '<ellipse cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" rx="'+f1(b[2])+'" ry="'+f1(b[2]*.55)+'" transform="rotate('+f1(b[3])+" "+f1(b[0])+" "+f1(b[1])+')"/>'}).join("")+"</g>";
+  else o+='<g fill="#fff" opacity="'+(cr==="char"?.35:.6)+'">'+FLOUR.map(function(b){return '<circle cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" r="'+f1(b[2])+'"/>'}).join("")+"</g>";
+  o+='<path d="M-139-108A176 176 0 0 1 54-167" fill="none" stroke="#fff" stroke-opacity="'+(cr==="char"?.1:.22)+'" stroke-width="5" stroke-linecap="round"/>';
+  o+='<path d="'+SHAPE.sauce+'" fill="rgba(60,20,0,.35)" transform="scale(1.025)"/><path d="'+SHAPE.sauce+'" fill="url(#g-'+sa+')"/>';
+  var sp=sa==="tomato"?"#7E1408":sa==="white"?"#8A9A4A":sa==="pesto"?"#34590F":"#2B0D05";
+  o+='<g fill="'+sp+'" opacity=".5">'+HERB.slice(0,22).map(function(b){return '<circle cx="'+f1(b[0]*1.02)+'" cy="'+f1(b[1]*1.02)+'" r="'+f1(b[2])+'"/>'}).join("")+"</g>";
+  if(ch!=="none"){
+    var g=ch==="vegan"?"g-vegan":"g-mozz",sh=ch==="extra"?SHAPE.cheeseX:SHAPE.cheese;
+    o+='<path d="'+sh+'" fill="rgba(80,30,0,.25)" transform="translate(0 2)"/><path d="'+sh+'" fill="url(#'+g+')"/>';
+    o+='<g fill="url(#g-'+sa+')" opacity=".8">'+PEEK.slice(0,ch==="extra"?3:7).map(function(b,i){return '<path d="'+blob(b[2]*1.3,.3,9,60+i,b[0],b[1])+'"/>'}).join("")+"</g>";
+    o+='<g fill="'+(ch==="vegan"?"#E3C98A":"#E0902E")+'" opacity="'+(ch==="vegan"?.3:.33)+'">'+BROWN.map(function(b,i){return '<path d="'+blob(b[2],.28,9,80+i,b[0],b[1])+'"/>'}).join("")+"</g>";
+    o+='<g fill="#FFFBE6" opacity=".55">'+BROWN.slice(0,10).map(function(b,i){return '<path d="'+blob(b[2]*.55,.3,8,120+i,-b[1]*.9,b[0]*.9)+'"/>'}).join("")+"</g>";
+    if(ch==="extra")o+='<g fill="#FFF6CF" opacity=".7">'+BROWN.slice(4,12).map(function(b,i){return '<path d="'+blob(b[2]*.9,.25,9,150+i,-b[0]*.95,-b[1]*.95)+'"/>'}).join("")+"</g>";
+    o+='<g fill="#3E6B1E" opacity=".55">'+HERB.slice(22).map(function(b){return '<ellipse cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" rx="'+f1(b[2]*1.3)+'" ry="'+f1(b[2]*.6)+'" transform="rotate('+f1(b[3])+" "+f1(b[0])+" "+f1(b[1])+')"/>'}).join("")+"</g>";
+  }
+  return o;
+}
+var SPOT={};
+function spots(t){
+  if(SPOT[t.id])return SPOT[t.id];
+  var R=rng(hash(t.id)),o=[],off=R()*6.2832,n=t.n;
+  for(var i=0;i<n;i++){
+    if(n===1){o.push([4,2,-12,1]);break}
+    var r=132*Math.sqrt((i+.6)/n)+(R()-.5)*14,a=i*2.39996+off+(R()-.5)*.5;
+    o.push([f1(Math.cos(a)*r),f1(Math.sin(a)*r),Math.round(R()*360),f1(.88+R()*.26)]);
+  }
+  return SPOT[t.id]=o;
+}
+var DRZ={};
+function drizzle(id){
+  if(DRZ[id])return DRZ[id];
+  var pts=[],i;
+  if(id==="honey"){for(i=0;i<=12;i++){var y=-126+i*21,w=Math.sqrt(Math.max(0,146*146-y*y))*.86;pts.push([(i%2?1:-1)*w,y+(i%2?6:-6)])}}
+  else{for(i=0;i<=64;i++){var a=i*.31,r=10+i*2.05;pts.push([Math.cos(a)*r,Math.sin(a)*r])}}
+  return DRZ[id]=smooth(pts,false);
+}
+function topG(t,cls){
+  if(t.drz){
+    var d=drizzle(t.id),c=t.id==="honey"?["#E8900C","#FFC95A",6]:["#FFF8E6","#fff",6.5];
+    return '<g data-t="'+t.id+'" class="drz '+(cls||"")+'"><path pathLength="1" d="'+d+'" fill="none" stroke="'+c[0]+'" stroke-width="'+c[2]+'" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/><path pathLength="1" d="'+d+'" fill="none" stroke="'+c[1]+'" stroke-width="1.8" stroke-linecap="round" opacity=".8" transform="translate(-1 -1.2)"/></g>';
+  }
+  return '<g data-t="'+t.id+'" class="'+(cls||"")+'">'+spots(t).map(function(s,i){return '<g transform="translate('+s[0]+" "+s[1]+')"><g class="p" style="--i:'+i+'"><use href="#t-'+t.id+'" transform="rotate('+s[2]+") scale("+f1(s[3]*t.s*10)/10+')"/></g></g>'}).join("")+"</g>";
+}
+function sortTops(ids){return ids.slice().sort(function(a,b){return T[a].z-T[b].z})}
+function pizzaSVG(cfg,cls){return base(cfg)+'<g class="tops">'+sortTops(cfg.tops).map(function(id){return topG(T[id],cls)}).join("")+"</g>"}
+function thumb(cfg,cls){return '<svg class="'+(cls||"")+'" viewBox="-200 -200 400 400" aria-hidden="true">'+pizzaSVG(cfg)+"</svg>"}
+
+/* ---------- pricing, names, diet ---------- */
+var by=function(arr,id){return arr.filter(function(x){return x.id===id})[0]};
+function price(cfg,size){var s=by(SIZES,size),p=s.base+by(CRUSTS,cfg.crust).add+by(CHEESES,cfg.cheese).add;cfg.tops.forEach(function(id){p+=T[id].p*s.k});return Math.round(p*10)/10}
+function diet(cfg){var m=cfg.tops.some(function(id){return T[id].meat}),d=cfg.tops.some(function(id){return T[id].dairy})||by(SAUCES,cfg.sauce).dairy||by(CHEESES,cfg.cheese).dairy;
+  return {meat:m,veg:!m,vegan:!m&&!d,spicy:cfg.tops.some(function(id){return T[id].spicy})}}
+function same(a,b){return a.crust===b.crust&&a.sauce===b.sauce&&a.cheese===b.cheese&&sortTops(a.tops).join()===sortTops(b.tops).join()}
+var ADJ={bufala:"Creamy",gorgonzola:"Blue",ham:"Classic",pepperoni:"Pepperoni",bacon:"Smoky",chicken:"Grilled",mushroom:"Fungi",onion:"Ringed",pepper:"Emerald",olive:"Midnight",pineapple:"Tropical",corn:"Golden",tomato:"Ruby",jalapeno:"Fiery",egg:"Sunrise",honey:"Honeyed",swirl:"Velvet",basil:"Basil",rocket:"Rocket"};
+var NOUN=["Nebula","Comet","Quasar","Orbit","Meteor","Galaxy","Eclipse","Asteroid","Starship","Moonshot"];
+function nameOf(cfg){
+  for(var i=0;i<MENU.length;i++)if(same(MENU[i].cfg,cfg))return MENU[i].name;
+  if(!cfg.tops.length)return cfg.cheese==="none"?"Bare Moon":cfg.crust==="char"?"Empty Space":"Plain Planet";
+  var ids=sortTops(cfg.tops),pick=[ids[ids.length-1]];if(ids.length>1)pick.unshift(ids[0]);
+  return pick.map(function(id){return ADJ[id]}).join(" ")+" "+NOUN[Math.abs(hash(ids.join()+cfg.sauce))%NOUN.length];
+}
+function describe(cfg){var s=[by(CRUSTS,cfg.crust).name+" crust",by(SAUCES,cfg.sauce).name.toLowerCase()];if(cfg.cheese!=="none")s.push(by(CHEESES,cfg.cheese).name.toLowerCase()+(cfg.cheese==="mozz"?"":" cheese"));
+  return s.concat(sortTops(cfg.tops).map(function(id){return T[id].name.toLowerCase()})).join(", ")}
+function tagHTML(d){return (d.vegan?'<span class="tag tag--v">Vegan</span>':d.veg?'<span class="tag tag--v">Veggie</span>':"")+(d.spicy?'<span class="tag tag--s">Spicy</span>':"")}
+
+/* ---------- builder ---------- */
+var cfg={size:"m",crust:"classic",sauce:"tomato",cheese:"mozz",tops:[]};
+var pzBase=$("#pzBase"),pzTops=$("#pzTops"),stage=$("#stage");
+function seg(el,list,key,label){
+  el.innerHTML=list.map(function(o){return '<button type="button" aria-pressed="false" data-v="'+o.id+'">'+label(o)+"</button>"}).join("");
+  el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cfg[key]=b.dataset.v;if(key!=="size")drawBase();sync()});
+}
+var plus=function(n){return n?" <small>"+(n>0?"+":"−")+eur(Math.abs(n)).slice(0)+"</small>":""};
+seg($("#oSize"),SIZES,"size",function(o){return o.name+" <small>"+o.cm+" cm</small>"});
+seg($("#oCrust"),CRUSTS,"crust",function(o){return '<i style="background:'+o.c+'"></i>'+o.name+plus(o.add)});
+seg($("#oSauce"),SAUCES,"sauce",function(o){return '<i style="background:'+o.c+'"></i>'+o.name});
+seg($("#oCheese"),CHEESES,"cheese",function(o){return o.name+plus(o.add)});
+$("#oTops").innerHTML=TOPS.map(function(t){
+  var ic=t.drz?'<path d="M-13-8q7-9 13 0t13 0M-13 2q7-9 13 0t13 0M-13 12q7-9 13 0t13 0" fill="none" stroke="'+(t.id==="honey"?"#F5A623":"#FFF8E6")+'" stroke-width="3.5" stroke-linecap="round"/>':'<use href="#t-'+t.id+'" transform="scale('+(t.id==="egg"?.5:t.id==="corn"?2.2:t.id==="gorgonzola"?1.7:t.id==="olive"||t.id==="jalapeno"?1.35:.82)+')"/>';
+  return '<button class="chip" type="button" aria-pressed="false" data-t="'+t.id+'"><svg viewBox="-22 -22 44 44" aria-hidden="true">'+ic+"</svg><span>"+t.name+"<small>+"+eur(t.p)+"</small></span></button>"}).join("");
+function drawBase(){pzBase.innerHTML=base(cfg)}
+function addTop(id,quiet){
+  if(cfg.tops.indexOf(id)>-1)return;cfg.tops.push(id);
+  var old=pzTops.querySelector('[data-t="'+id+'"]');if(old)old.remove();
+  var tmp=document.createElementNS("http://www.w3.org/2000/svg","g");tmp.innerHTML=topG(T[id],"new");var g=tmp.firstChild;
+  var next=$$("g[data-t]",pzTops).filter(function(x){return !x.classList.contains("out")&&T[x.dataset.t].z>T[id].z})[0];
+  pzTops.insertBefore(g,next||null);
+  if(!quiet&&!REDUCED){clearTimeout(stage._b);stage._b=setTimeout(function(){stage.classList.remove("bump");void stage.offsetWidth;stage.classList.add("bump")},420)}
+}
+function removeTop(id){
+  var i=cfg.tops.indexOf(id);if(i<0)return;cfg.tops.splice(i,1);
+  var g=pzTops.querySelector('[data-t="'+id+'"]:not(.out)');if(!g)return;
+  if(REDUCED){g.remove();return}
+  g.classList.remove("new");g.classList.add("out");setTimeout(function(){g.remove()},600);
+}
+$("#oTops").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var id=b.dataset.t;cfg.tops.indexOf(id)>-1?removeTop(id):addTop(id);sync()});
+function sync(){
+  [["#oSize","size"],["#oCrust","crust"],["#oSauce","sauce"],["#oCheese","cheese"]].forEach(function(p){$$("button",$(p[0])).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===cfg[p[1]])})});
+  var k=by(SIZES,cfg.size).k;
+  $$(".chip",$("#oTops")).forEach(function(b){var t=T[b.dataset.t],on=cfg.tops.indexOf(t.id)>-1;b.setAttribute("aria-pressed",on);$("small",b).textContent=(on?"✓ on · ":"+")+eur(t.p*k)});
+  $("#pz").dataset.size=cfg.size;
+  $("#pzName").textContent=nameOf(cfg);
+  $("#pzTags").innerHTML=tagHTML(diet(cfg));
+  $("#topCount").textContent=cfg.tops.length?cfg.tops.length+" on board":"none yet";
+  $("#pzPrice").textContent=eur(price(cfg,cfg.size));
+}
+function load(c,size){
+  $$("g[data-t]",pzTops).forEach(function(g){g.remove()});
+  cfg={size:size||cfg.size,crust:c.crust,sauce:c.sauce,cheese:c.cheese,tops:[]};drawBase();
+  sortTops(c.tops).forEach(function(id,i){setTimeout(function(){addTop(id,true);sync()},REDUCED?0:160+i*260)});
+  sync();
+}
+$("#bClear").addEventListener("click",function(){cfg.tops.slice().forEach(removeTop);sync()});
+$("#bRandom").addEventListener("click",function(){
+  var pick=function(a){return a[Math.floor(Math.random()*a.length)]},n=3+Math.floor(Math.random()*3),pool=TOPS.map(function(t){return t.id}),tops=[];
+  while(tops.length<n){var id=pool.splice(Math.floor(Math.random()*pool.length),1)[0];tops.push(id)}
+  load({crust:pick(CRUSTS).id,sauce:pick(SAUCES).id,cheese:pick(["mozz","mozz","extra","vegan"]),tops:tops});
+});
+$("#bAdd").addEventListener("click",function(e){
+  addCart({name:nameOf(cfg),sub:by(SIZES,cfg.size).cm+" cm · "+describe(cfg),price:price(cfg,cfg.size),cfg:JSON.parse(JSON.stringify(cfg))},e.currentTarget);
+});
+
+/* ---------- menu ---------- */
+var mSize="m";
+$("#mSizes").insertAdjacentHTML("beforeend",SIZES.map(function(s){return '<button type="button" data-v="'+s.id+'" aria-pressed="'+(s.id===mSize)+'">'+s.cm+" cm</button>"}).join(""));
+$("#grid").innerHTML=MENU.map(function(m,i){var d=diet(m.cfg);
+  return '<article class="card reveal" data-i="'+i+'" data-d="'+(d.meat?"meat ":"veg ")+(d.vegan?"vegan ":"")+(d.spicy?"spicy":"")+'"><span class="card__no">N°'+(i<9?"0":"")+(i+1)+'</span><div class="card__tags">'+tagHTML(d)+'</div><div class="card__pz">'+thumb(m.cfg)+"</div><h3>"+m.name+"</h3><p>"+m.d+'</p><div class="card__row"><b></b><button class="icbtn" type="button" data-edit aria-label="Customise '+m.name+' in the builder" title="Customise in the builder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg></button><button class="btn btn--sm" type="button" data-add>Add</button></div></article>'}).join("");
+function menuPrices(){$$(".card",$("#grid")).forEach(function(c){$(".card__row b",c).textContent=eur(price(MENU[c.dataset.i].cfg,mSize))});$$("button",$("#mSizes")).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===mSize)})}
+menuPrices();
+$("#mSizes").addEventListener("click",function(e){var b=e.target.closest("button");if(b){mSize=b.dataset.v;menuPrices()}});
+$("#filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var f=b.dataset.f;
+  $$("button",this).forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  $$(".card",$("#grid")).forEach(function(c){c.classList.toggle("hide",f!=="all"&&(" "+c.dataset.d+" ").indexOf(" "+f+" ")<0);c.classList.add("in")})});
+$("#grid").addEventListener("click",function(e){
+  var c=e.target.closest(".card");if(!c)return;var m=MENU[c.dataset.i];
+  if(e.target.closest("[data-add]")){var cc=JSON.parse(JSON.stringify(m.cfg));cc.size=mSize;addCart({name:m.name,sub:by(SIZES,mSize).cm+" cm · "+describe(m.cfg),price:price(m.cfg,mSize),cfg:cc},e.target.closest("[data-add]"),$(".card__pz",c))}
+  else if(e.target.closest("[data-edit]")){$("#build").scrollIntoView({behavior:REDUCED?"auto":"smooth"});setTimeout(function(){load(m.cfg,mSize)},REDUCED?0:500);toast(m.name+" is in the builder. Make it yours.")}
+});
+$("#extras").innerHTML=EXTRAS.map(function(g,gi){return '<div class="xcol reveal"><h3>'+g[0]+"</h3>"+g[1].map(function(x,xi){return '<div class="xrow"><div><b>'+x[0]+"</b><small>"+x[1]+"</small></div><em>"+eur(x[2])+'</em><button class="plus" type="button" data-x="'+gi+"-"+xi+'" aria-label="Add '+x[0]+' to your order">+</button></div>'}).join("")+"</div>"}).join("");
+$("#extras").addEventListener("click",function(e){var b=e.target.closest("[data-x]");if(!b)return;var k=b.dataset.x.split("-"),x=EXTRAS[k[0]][1][k[1]];addCart({name:x[0],sub:x[1],price:x[2],icon:1},b)});
+
+/* ---------- order ---------- */
+var GLYPH='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="7"/><ellipse cx="16" cy="16" rx="14" ry="4.5" transform="rotate(-20 16 16)"/></svg>',cart=[],mode="pickup",FEE=2.5,FREE=30,MIN=15,form={name:"",phone:"",addr:"",when:"As soon as possible"};
+function addCart(it,from,art){
+  var key=it.name+"|"+it.sub,ex=cart.filter(function(x){return x.key===key})[0];
+  if(ex)ex.q++;else{it.key=key;it.q=1;cart.push(it)}
+  drawCart();toast(it.name+" added to your order");
+  var cb=$(".cartbtn");cb.classList.remove("pop");void cb.offsetWidth;cb.classList.add("pop");
+  if(!REDUCED&&from&&it.cfg){ /* a little pizza flies to the order button */
+    var src=(art||$("#pz")).getBoundingClientRect(),dst=(innerWidth<=940?$(".bar .btn:last-child"):cb).getBoundingClientRect(),f=document.createElement("div");
+    f.className="fly";f.innerHTML=thumb(it.cfg);f.style.left=src.left+src.width/2-35+"px";f.style.top=src.top+src.height/2-35+"px";document.body.appendChild(f);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.transform="translate("+(dst.left+dst.width/2-src.left-src.width/2)+"px,"+(dst.top+dst.height/2-src.top-src.height/2)+"px) scale(.25) rotate(300deg)";f.style.opacity=".3"})});
+    setTimeout(function(){f.remove()},760);
+  }
+}
+function totals(){var sub=cart.reduce(function(s,x){return s+x.price*x.q},0),fee=mode==="delivery"&&sub>0&&sub<FREE?FEE:0;return {sub:sub,fee:fee,total:sub+fee,n:cart.reduce(function(s,x){return s+x.q},0)}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function slots(){var o=["As soon as possible"],d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+25)/15)*15,0,0);for(var i=0;i<8;i++){o.push(("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2));d.setMinutes(d.getMinutes()+15)}return o}
+function drawCart(){
+  var t=totals(),bd=$("#cartBd");
+  $("#count").textContent=t.n;$("#barTotal").textContent=eur(t.total);
+  if(!cart.length){bd.innerHTML='<div class="empty">'+thumb({crust:"classic",sauce:"tomato",cheese:"none",tops:[]})+"<p><b>Your order is empty.</b><br>Nothing in orbit yet. Build a pizza or pick one from the menu.</p></div>";$("#launch").textContent="Go to the menu";return}
+  bd.innerHTML=cart.map(function(x,i){return '<div class="li">'+(x.cfg?thumb(x.cfg,"t"):'<span class="x" aria-hidden="true">'+GLYPH+"</span>")+'<div class="m"><b>'+esc(x.name)+"</b><small>"+esc(x.sub)+'</small><div class="qty"><button type="button" data-q="-1" data-i="'+i+'" aria-label="One less '+esc(x.name)+'">−</button><span>'+x.q+'</span><button type="button" data-q="1" data-i="'+i+'" aria-label="One more '+esc(x.name)+'">+</button></div></div><em>'+eur(x.price*x.q)+"</em></div>"}).join("")+
+    '<div class="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-m="pickup" aria-pressed="'+(mode==="pickup")+'">Pickup · 15 min</button><button type="button" data-m="delivery" aria-pressed="'+(mode==="delivery")+'">Delivery · 30 min</button></div>'+
+    '<div class="sum"><div><span>Subtotal</span><span>'+eur(t.sub)+"</span></div>"+(mode==="delivery"?"<div><span>Delivery"+(t.fee?"":" (free from "+eur(FREE)+")")+"</span><span>"+(t.fee?eur(t.fee):"Free")+"</span></div>":"")+'<div class="t"><span>Total</span><span>'+eur(t.total)+"</span></div>"+(mode==="delivery"&&t.sub<MIN?'<span class="warn">Add '+eur(MIN-t.sub)+" more for delivery (minimum "+eur(MIN)+").</span>":"")+"</div>"+
+    '<label class="fld">Your name<input type="text" id="fName" autocomplete="name" value="'+esc(form.name)+'"></label><label class="fld">Phone number<input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" value="'+esc(form.phone)+'"></label>'+
+    (mode==="delivery"?'<label class="fld">Street, house number and postcode<input type="text" id="fAddr" autocomplete="street-address" value="'+esc(form.addr)+'"></label>':"")+
+    '<label class="fld">'+(mode==="delivery"?"Delivery":"Pickup")+' time<select id="fWhen">'+slots().map(function(s){return "<option"+(s===form.when?" selected":"")+">"+s+"</option>"}).join("")+"</select></label>";
+  $("#launch").textContent="Launch order · "+eur(t.total);
+}
+$("#cartBd").addEventListener("click",function(e){
+  var q=e.target.closest("[data-q]"),m=e.target.closest("[data-m]");
+  if(q){var x=cart[q.dataset.i];x.q+=+q.dataset.q;if(x.q<1)cart.splice(q.dataset.i,1);drawCart()}
+  if(m){mode=m.dataset.m;drawCart()}
+});
+$("#cartBd").addEventListener("input",function(e){var k={fName:"name",fPhone:"phone",fAddr:"addr",fWhen:"when"}[e.target.id];if(k)form[k]=e.target.value});
+var cartEl=$("#cart"),scrim=$("#scrim"),lastFocus;
+function openCart(){lastFocus=document.activeElement;drawCart();cartEl.classList.add("on");scrim.classList.add("on");cartEl.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(function(){$("#cartX").focus()},60)}
+function closeCart(){cartEl.classList.remove("on");scrim.classList.remove("on");cartEl.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+$$("[data-cart]").forEach(function(b){b.addEventListener("click",openCart)});
+$("#cartX").addEventListener("click",closeCart);scrim.addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cartEl.classList.contains("on"))closeCart()});
+$("#launch").addEventListener("click",function(){
+  if(!cart.length){closeCart();$("#menu").scrollIntoView({behavior:REDUCED?"auto":"smooth"});return}
+  var t=totals();
+  if(mode==="delivery"&&t.sub<MIN){toast("Add "+eur(MIN-t.sub)+" more for delivery, or switch to pickup.");return}
+  if(!form.name.trim()||form.phone.replace(/\D/g,"").length<6){toast("Please fill in your name and phone number.");($(form.name.trim()?"#fPhone":"#fName")||{focus:function(){}}).focus();return}
+  if(mode==="delivery"&&!form.addr.trim()){toast("Where should we land? Please add your address.");$("#fAddr").focus();return}
+  cart=[];drawCart();closeCart();toast("Lift-off! Demo only: nothing was sent or paid.");
+});
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2800)}
+
+/* ---------- hours ---------- */
+var HRS=[[15,22],null,[16,22.5],[16,22.5],[16,22.5],[16,24],[16,24]],DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var hh=function(h){return h===24?"00:00":("0"+Math.floor(h)).slice(-2)+":"+(h%1?"30":"00")};
+(function(){var now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60,t=HRS[d],on=t&&h>=t[0]&&h<t[1],el=$("#open"),msg;
+  if(on)msg="Ovens are hot · open until "+hh(t[1]);
+  else{var k=d,i=0;if(t&&h<t[0])msg="Opens today at "+hh(t[0]);else{do{k=(k+1)%7;i++}while(!HRS[k]);msg="Closed now · opens "+(i===1?"tomorrow":DAYS[k])+" at "+hh(HRS[k][0])}el.classList.add("closed")}
+  $("span",el).textContent=msg;
+  $("#hours").innerHTML=[1,2,3,4,5,6,0].map(function(k){return '<li class="'+(k===d?"today":"")+'"><span>'+DAYS[k]+"</span><span>"+(HRS[k]?hh(HRS[k][0])+" – "+hh(HRS[k][1]):"Closed")+"</span></li>"}).join("");
+})();
+
+/* ---------- start ---------- */
+$("#heroPz").innerHTML=pizzaSVG(MENU[15].cfg,"new");
+drawBase();sync();drawCart();
+var started=false;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+  if(e.target===stage){if(!started){started=true;load(MENU[0].cfg)}}else e.target.classList.add("in");io.unobserve(e.target)})},{rootMargin:"0px 0px -6% 0px"});
+$$(".reveal").forEach(function(el){io.observe(el)});io.observe(stage);
+})();
+</script>
+</body>
+</html>
