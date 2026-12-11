@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crosta &amp; Co. · Corner pizzeria, pickup and delivery</title>
+<meta name="description" content="Crosta & Co.: 48-hour dough, stone-baked in 90 seconds. Order online for pickup in 15 minutes or delivery across Eastside. A concept site by SiteQuest Studio.">
+<meta name="theme-color" content="#D4301C">
+<meta property="og:title" content="Crosta &amp; Co. · Corner pizzeria">
+<meta property="og:description" content="Proper pizza, round the corner. A concept site by SiteQuest Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D4301C'/%3E%3Cpath d='M32 32 52.8 20A24 24 0 1 0 52.8 44z' fill='%23F4B740'/%3E%3Cpath d='M32 32 47.6 23A18 18 0 1 0 47.6 41z' fill='%23FBF3E0'/%3E%3Ccircle cx='24' cy='26' r='3.4' fill='%23D4301C'/%3E%3Ccircle cx='23' cy='40' r='3.4' fill='%23D4301C'/%3E%3Cellipse cx='50' cy='32' rx='6' ry='3.4' fill='%231B6E3C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;500;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+<style>
+:root{
+  --cream:#FBF3E0;--paper:#F5E6C4;--white:#FFFBF1;--ink:#2A1A12;--ink-2:#5C4638;--red:#D4301C;--red-2:#A9230F;--green:#1B6E3C;--green-2:#12502B;--must:#F4B740;--crust:#D99A45;
+  --f-d:"Bowlby One",Impact,"Arial Black",sans-serif;--f-s:"Yellowtail",cursive;--f-b:"Karla",system-ui,sans-serif;
+  --bd:2.5px solid var(--ink);--sh:5px 5px 0 var(--ink);--r:18px;
+  --ging:repeating-linear-gradient(0deg,rgba(212,48,28,.5) 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,rgba(212,48,28,.5) 0 12px,transparent 12px 24px),#FFFBF1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream) radial-gradient(rgba(42,26,18,.06) 1px,transparent 1.3px) 0 0/18px 18px;color:var(--ink);font:500 17px/1.55 var(--f-b);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:76px}
+[hidden]{display:none!important}
+
+.concept{background:var(--ink);color:var(--cream);font-size:13px;text-align:center;padding:8px 16px}
+.concept a{color:var(--must);font-weight:700}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:var(--bd)}
+.nav__in{display:flex;align-items:center;gap:22px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{display:block;font:400 22px/1 var(--f-d);letter-spacing:.01em;white-space:nowrap}
+.brand b i{font-style:normal;color:var(--red);margin:0 4px;font-size:.82em}
+.brand small{display:block;font:800 10px/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-top:5px}
+.nav__links{display:flex;gap:22px;margin-left:auto}
+.nav__links a{text-decoration:none;font-weight:800;font-size:15px;padding:12px 0;border-bottom:3px solid transparent;transition:border-color .2s,color .2s}
+.nav__links a:hover{color:var(--red);border-color:var(--red)}
+.burger{display:none;flex:none;width:46px;height:46px;border:var(--bd);border-radius:12px;background:var(--white);place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px;position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:11px 22px;border:var(--bd);border-radius:14px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn--red{background:var(--red);color:#fff}
+.btn--green{background:var(--green);color:#fff}
+.btn--must{background:var(--must);color:var(--ink)}
+.btn--line{background:var(--white);color:var(--ink)}
+.btn--full{width:100%}
+.btn .n{background:var(--ink);color:#fff;border-radius:99px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.08) rotate(-2deg)}}
+
+.hrsnow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;white-space:nowrap}
+.hrsnow i{width:11px;height:11px;border-radius:50%;background:#B9A88F;flex:none}
+.hrsnow.on i{background:#2FA45A;box-shadow:0 0 0 0 rgba(47,164,90,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,164,90,0)}}
+
+/* hero */
+.hero{position:relative;padding:54px 0 0;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-bottom:64px}
+.script{font:400 clamp(26px,3vw,36px)/1 var(--f-s);color:var(--red);display:inline-block;transform:rotate(-3deg)}
+.hero h1{font:400 clamp(44px,7vw,98px)/.95 var(--f-d);letter-spacing:-.01em;margin:10px 0 20px;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--red);display:inline-block;position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.1em;background:var(--must);border-radius:99px;transform:rotate(-1deg)}
+.hero h1 .g{color:var(--green)}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:46ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 24px}
+.hero__cta .btn--red{min-height:58px;font-size:18px;padding-inline:26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-weight:700;font-size:15px}
+.facts span{display:inline-flex;gap:7px;align-items:center}
+.facts svg{width:20px;height:20px;flex:none}
+.hero__pic{position:relative;margin:10px 16px 0 6px}
+.hero__pic figure{border:3px solid var(--ink);border-radius:26px;overflow:hidden;transform:rotate(2.5deg);box-shadow:12px 12px 0 var(--red);background:var(--paper)}
+.hero__pic img{width:100%;aspect-ratio:5/4.4;object-fit:cover}
+.ring{position:absolute;left:-34px;top:-34px;width:136px;height:136px;z-index:2}
+.ring svg{width:100%;height:100%;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stick{position:absolute;right:-14px;bottom:-22px;z-index:2;background:var(--must);border:var(--bd);border-radius:16px;padding:10px 16px;transform:rotate(-6deg);box-shadow:var(--sh);font-weight:800;line-height:1.15;text-align:center;animation:wob 5s ease-in-out infinite}
+.stick b{display:block;font:400 28px/1 var(--f-d);color:var(--red)}
+@keyframes wob{50%{transform:rotate(-2deg) translateY(-5px)}}
+.ging{height:38px;background:var(--ging);border-block:var(--bd)}
+
+.mq{background:var(--red);color:#fff;border-bottom:var(--bd);overflow:hidden;font:400 19px/1 var(--f-d);text-transform:uppercase;letter-spacing:.04em}
+.mq__t{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq__t span{padding:15px 0;white-space:nowrap}
+.mq__t span::after{content:"✦";margin:0 22px;color:var(--must)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:84px 0}
+.head{margin-bottom:38px;max-width:760px}
+.head h2,.h2{font:400 clamp(32px,4.6vw,58px)/1 var(--f-d);text-transform:uppercase;margin-top:6px}
+.head h2 em,.h2 em{font-style:normal;color:var(--red)}
+.head p.sub{margin-top:14px;color:var(--ink-2)}
+
+/* deals */
+.deals{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px}
+.cpn{position:relative;border:3px dashed var(--ink);border-radius:22px;padding:26px 24px 24px;background:var(--white);display:flex;flex-direction:column;gap:10px}
+.cpn::before{content:"✂";position:absolute;top:-17px;left:26px;background:var(--cream);padding:0 6px;font-size:20px;line-height:30px}
+.cpn .k{font:800 12px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase}
+.cpn h3{font:400 clamp(24px,2.4vw,32px)/1.05 var(--f-d);text-transform:uppercase}
+.cpn p{color:var(--ink-2);font-size:16px}
+.cpn .pr{font:400 40px/1 var(--f-d);margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:10px}
+.cpn .pr s{font:700 17px/1 var(--f-b);opacity:.7}
+.cpn--red{background:var(--red);color:#fff;border-color:#fff;outline:3px solid var(--red)}
+.cpn--red p{color:#FFE3D6}.cpn--red .k{color:var(--must)}
+.cpn--red::before{background:var(--red);color:#fff}
+.cpn--green{background:var(--green);color:#fff;border-color:#fff;outline:3px solid var(--green)}
+.cpn--green p{color:#D5EBDC}.cpn--green .k{color:var(--must)}
+.cpn--green::before{background:var(--green)}
+.cpn .live{display:inline-flex;align-self:flex-start;background:var(--must);color:var(--ink);border-radius:99px;padding:5px 12px;font:800 12px/1 var(--f-b);letter-spacing:.08em;text-transform:uppercase}
+
+/* order */
+.order{background:var(--paper);border-block:var(--bd)}
+.order__grid{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:34px;align-items:start}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:46px;padding:8px 18px;border:var(--bd);border-radius:99px;background:var(--white);font-weight:800;transition:background .2s,color .2s,transform .15s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.tabs small{font-weight:700;opacity:.6;margin-left:4px}
+.sizenote{font-size:15px;color:var(--ink-2);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pz{background:var(--white);border:var(--bd);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;grid-template-rows:1fr auto;animation:pop .35s both;transition:transform .2s,box-shadow .2s}
+.pz:hover{transform:translate(-2px,-2px);box-shadow:var(--sh)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.pz__art{width:84px;height:84px;transition:transform .5s}
+.pz:hover .pz__art{transform:rotate(25deg)}
+.pz__art.emo{display:grid;place-items:center;font-size:38px;background:var(--paper);border:var(--bd);border-radius:50%}
+.pz:hover .pz__art.emo{transform:rotate(-8deg) scale(1.06)}
+.pz h3{font:400 20px/1.1 var(--f-d);text-transform:uppercase}
+.pz p{font-size:15px;line-height:1.4;color:var(--ink-2);margin-top:5px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{font:800 10.5px/1 var(--f-b);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:#DDEBD9;color:var(--green-2)}
+.tag.hot{background:#FBD9CF;color:var(--red-2)}.tag.house{background:var(--must);color:var(--ink)}
+.pz__f{grid-column:1/-1;display:flex;gap:8px;align-items:stretch;margin-top:10px}
+.sizes{display:flex;flex:1;border:var(--bd);border-radius:12px;overflow:hidden;background:var(--cream)}
+.sizes button{flex:1;min-height:46px;padding:4px 2px;font-weight:800;font-size:13.5px;line-height:1.15;border-right:2px solid var(--ink)}
+.sizes button:last-child{border-right:0}
+.sizes button small{display:block;font-weight:700;font-size:12px;opacity:.75}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.one{flex:1;display:flex;align-items:center;font:400 22px/1 var(--f-d)}
+.one small{font:700 13px/1.2 var(--f-b);color:var(--ink-2);margin-left:8px}
+.add{flex:none;min-width:84px;min-height:46px;padding:6px 14px;border:var(--bd);border-radius:12px;background:var(--red);color:#fff;font-weight:800;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.add:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.add:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.add.ok{background:var(--green)}
+
+/* cart */
+.cart{position:sticky;top:90px;background:var(--white);border:var(--bd);border-radius:22px;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;max-height:calc(100vh - 106px);overflow:hidden}
+.cart.flash{animation:bump .5s}
+.cart__top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--red);color:#fff;border-bottom:var(--bd)}
+.cart__top h3{font:400 21px/1 var(--f-d);text-transform:uppercase}
+.cart__top h3 span{font:800 14px/1 var(--f-b);text-transform:none;opacity:.9;margin-left:6px}
+.cart__x{display:none;width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.2);color:#fff;font-size:26px;line-height:1}
+.cart__scroll{overflow-y:auto;padding:16px 18px 18px;overscroll-behavior:contain}
+.empty{text-align:center;padding:16px 6px 8px}
+.empty svg{width:120px;margin:0 auto 12px}
+.empty b{display:block;font:400 19px/1.2 var(--f-d);text-transform:uppercase}
+.empty p{color:var(--ink-2);font-size:15px;margin:6px 0 16px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:2px dashed rgba(42,26,18,.2)}
+.lines b{font-weight:800;line-height:1.25}
+.lines small{display:block;color:var(--ink-2);font-size:13.5px}
+.lines .lp{font-weight:800;text-align:right}
+.qty{display:inline-flex;justify-self:start;align-items:center;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--cream)}
+.qty button{width:44px;height:40px;font-weight:800;font-size:19px;line-height:1}
+.qty button:hover{background:var(--must)}
+.qty span{min-width:26px;text-align:center;font-weight:800}
+.rm{justify-self:end;align-self:center;min-height:40px;padding:0 6px;font-size:13.5px;font-weight:700;color:var(--red-2);text-decoration:underline}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:var(--bd);border-radius:14px;overflow:hidden;margin:16px 0 12px;background:var(--cream)}
+.seg button{min-height:54px;padding:6px;font-weight:800;line-height:1.2}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg small{display:block;font-size:12.5px;font-weight:700;opacity:.75}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+label,.lab{display:block;font:800 12.5px/1 var(--f-b);letter-spacing:.1em;text-transform:uppercase;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:var(--bd);border-radius:12px;background:var(--cream);font-weight:700;font-size:16px}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--must);outline-offset:0;background:#fff}
+::placeholder{color:#9C8875;font-weight:500}
+.hint{font-size:14px;font-weight:700;margin-top:6px;color:var(--ink-2)}
+.hint.good{color:var(--green)}.hint.bad{color:var(--red-2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tot{margin:16px 0 4px;border-top:var(--bd);padding-top:10px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0;font-weight:700}
+.tot .tot__t{font:400 24px/1.3 var(--f-d);margin-top:4px}
+.warn{background:#FBD9CF;border:2px solid var(--red);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;margin-top:8px}
+#place{margin-top:16px;min-height:56px;font-size:18px}
+.fine{font-size:13px;color:var(--ink-2);text-align:center;margin-top:12px}
+.shade{position:fixed;inset:0;z-index:60;background:rgba(42,26,18,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+
+/* delivery */
+.del{background:var(--green);color:var(--cream)}
+.del .script{color:var(--must)}
+.del .head h2 em{color:var(--must)}
+.del .head p.sub{color:#D5EBDC}
+.del__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.chk{display:flex;gap:10px;margin-top:22px;max-width:420px}
+.chk input{color:var(--ink);flex:1;min-width:0;min-height:54px;font-size:18px}
+.chk .btn{flex:none}
+.del #pc2Msg{min-height:24px;color:var(--cream);font-size:16px;margin-top:10px}
+.del #pc2Msg a{color:var(--must)}
+.zones{display:grid;gap:10px;margin-top:22px}
+.zones li{display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.18);border:2px solid rgba(251,243,224,.35);border-radius:14px;padding:12px 16px}
+.zones i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 19px/1 var(--f-d);font-style:normal;color:var(--ink);border:var(--bd)}
+.zones b{display:block}
+.zones span{font-size:15px;color:#D5EBDC}
+.map{position:relative;border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);background:#EFE2C2;aspect-ratio:6/4.3}
+.map>svg{width:100%;height:100%}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin b{background:var(--red);color:#fff;border:var(--bd);border-radius:10px;padding:5px 10px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.pin i{width:14px;height:14px;background:var(--red);border:var(--bd);border-top:0;border-left:0;transform:rotate(45deg);margin-top:-8px}
+.zr{transform-box:fill-box;transform-origin:center;animation:zr 4s ease-in-out infinite}
+@keyframes zr{50%{transform:scale(1.03)}}
+
+/* story */
+.story__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.story__pic{position:relative;margin-right:18px}
+.story__pic img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border:3px solid var(--ink);border-radius:24px;transform:rotate(-2deg);box-shadow:-10px 10px 0 var(--green)}
+.story__pic .tape{position:absolute;right:-18px;top:26px;background:var(--must);border:var(--bd);padding:8px 14px;border-radius:10px;transform:rotate(7deg);font:400 26px/1 var(--f-s);box-shadow:var(--sh)}
+.story p{color:var(--ink-2);margin-top:14px;max-width:56ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.duo div{background:var(--white);border:var(--bd);border-radius:16px;padding:16px;display:grid;grid-template-columns:54px 1fr;gap:4px 12px;align-items:center}
+.duo i{grid-row:span 2;width:54px;height:54px;border-radius:50%;border:var(--bd);display:grid;place-items:center;font:400 24px/1 var(--f-d);font-style:normal;color:#fff}
+.duo b{font-weight:800;line-height:1.2;align-self:end}
+.duo span{font-size:14.5px;color:var(--ink-2);line-height:1.3;align-self:start}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.nums div{border-top:4px solid var(--red);padding-top:10px}
+.nums b{display:block;font:400 clamp(26px,3vw,38px)/1 var(--f-d)}
+.nums div>span{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.25;display:block;margin-top:4px}
+
+.pols{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:70px}
+.pol{background:#fff;border:var(--bd);padding:10px 10px 12px;border-radius:6px;box-shadow:var(--sh);transition:transform .3s}
+.pol:nth-child(odd){transform:rotate(-2.5deg)}.pol:nth-child(even){transform:rotate(2deg) translateY(14px)}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+.pol img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:3px}
+.pol figcaption{font:400 21px/1.1 var(--f-s);text-align:center;margin-top:10px}
+
+/* reviews */
+.revs{background:var(--red);color:#fff;border-block:var(--bd)}
+.revs .script{color:var(--must)}
+.revs .head h2 em{color:var(--must)}
+.revs .head p.sub{color:#FFE3D6}
+.revs__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rcpt{background:var(--white);color:var(--ink);padding:24px 22px 34px;font-size:16.5px;position:relative;filter:drop-shadow(6px 6px 0 rgba(42,26,18,.55));clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.rcpt:nth-child(2){transform:rotate(1.2deg)}.rcpt:nth-child(1){transform:rotate(-1deg)}
+.rcpt .no{display:flex;justify-content:space-between;font:800 12px/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:2px dashed rgba(42,26,18,.3);padding-bottom:10px;margin-bottom:14px}
+.rcpt .st{color:var(--red);font-size:20px;letter-spacing:3px}
+.rcpt blockquote{margin:8px 0 16px}
+.rcpt footer{border-top:2px dashed rgba(42,26,18,.3);padding-top:10px;font-weight:800}
+.rcpt footer span{display:block;font-weight:500;font-size:14px;color:var(--ink-2)}
+
+/* faq */
+.faq__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.qa{border:var(--bd);border-radius:16px;background:var(--white);margin-bottom:12px;overflow:hidden;transition:box-shadow .2s}
+.qa.open{box-shadow:var(--sh)}
+.qa button{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:12px 18px;font-weight:800;font-size:17.5px}
+.qa button::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--must);border:2px solid var(--ink);display:grid;place-items:center;font:400 20px/1 var(--f-d);transition:transform .3s,background .2s}
+.qa.open button::after{transform:rotate(45deg);background:var(--red);color:#fff}
+.qa__p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.qa.open .qa__p{grid-template-rows:1fr}
+.qa__p>div{overflow:hidden;visibility:hidden;transition:visibility 0s .35s}
+.qa.open .qa__p>div{visibility:visible;transition-delay:0s}
+.qa__p p{padding:0 18px 18px;color:var(--ink-2)}
+.box{background:var(--must);border:var(--bd);border-radius:20px;padding:22px;margin-top:26px;box-shadow:var(--sh);transform:rotate(-1.5deg)}
+.box b{font:400 20px/1.15 var(--f-d);text-transform:uppercase;display:block;margin-bottom:6px}
+
+/* visit */
+.visit{background:var(--paper);border-top:var(--bd)}
+.visit__grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch}
+.card{background:var(--white);border:var(--bd);border-radius:22px;padding:26px}
+.card h3{font:400 24px/1.1 var(--f-d);text-transform:uppercase;margin-bottom:12px}
+.hrs li{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:2px dashed rgba(42,26,18,.18);font-weight:700}
+.hrs li.today{background:var(--must);border-radius:10px;border-bottom-color:transparent;font-weight:800}
+.visit .map{box-shadow:var(--sh);aspect-ratio:auto;min-height:300px;height:100%}
+.map__card{position:absolute;left:14px;right:14px;bottom:14px;background:var(--white);border:var(--bd);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.map__card b{display:block;line-height:1.2}.map__card span{font-size:14px;color:var(--ink-2)}
+.visit__row{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:34px}
+.addr{font-size:19px;font-weight:700;line-height:1.4}
+.addr a{color:var(--red-2);font-weight:800}
+.visit .tag{font-size:12px;padding:6px 9px}
+
+/* footer */
+.foot{background:var(--ink);color:var(--cream);padding:0 0 30px}
+.foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding:54px 0 40px}
+.foot .brand b{color:var(--cream)}.foot .brand small{color:var(--must)}
+.foot h4{font:800 12.5px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--must);margin-bottom:14px}
+.foot li{padding:3px 0;color:#E2D3B8;font-size:16px}
+.foot a{color:inherit}
+.foot p{color:#C9B899;margin-top:14px;max-width:34ch;font-size:16px}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc button{width:46px;height:46px;border:2px solid rgba(251,243,224,.4);border-radius:12px;display:grid;place-items:center;color:var(--cream);transition:background .2s,transform .2s}
+.soc button:hover{background:var(--red);transform:translateY(-3px)}
+.soc svg{width:22px;height:22px}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(251,243,224,.2);padding-top:22px;font-size:14px;color:#C9B899}
+.foot__base a{color:var(--must)}
+
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:90;width:max-content;max-width:calc(100vw - 28px);background:var(--ink);color:#fff;border:2.5px solid var(--must);padding:14px 20px;border-radius:16px;font-weight:800;text-align:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translate(-50%,180%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.now{transition:none}
+
+@media (max-width:1020px){
+  .nav__in{gap:12px}
+  .nav__links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:var(--bd);flex-direction:column;gap:0;padding:6px 16px 14px}
+  .nav.menu .nav__links{display:flex}
+  .nav__links a{padding:13px 4px;border-bottom:2px dashed rgba(42,26,18,.18)}
+  .nav .hrsnow{margin-left:auto}
+  .burger{display:grid}
+  .nav #navOrder{display:none}
+  .hero__grid,.del__grid,.story__grid,.faq__grid{grid-template-columns:1fr;gap:40px}
+  .hero__pic{max-width:560px;margin:14px 22px 0 26px}
+  .deals{grid-template-columns:1fr 1fr}
+  .deals .cpn:first-child{grid-column:1/-1}
+  .order__grid{grid-template-columns:minmax(0,1fr)}
+  .cart{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;max-height:88dvh;border-radius:22px 22px 0 0;border-bottom:0;box-shadow:none;transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+  .cart.show{transform:none;visibility:visible;transition-delay:0s}
+  .cart__x{display:block}
+  .cart__scroll{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .shade.on{opacity:1;visibility:visible;transition-delay:0s}
+  .lock{overflow:hidden}
+  .story__pic{max-width:440px;margin:0 18px 0 12px}
+  .pols{grid-template-columns:repeat(5,200px);overflow-x:auto;padding:12px 16px 30px;margin:54px -16px 0;scroll-snap-type:x mandatory}
+  .pol{scroll-snap-align:center}
+  .revs__grid{grid-template-columns:1fr;max-width:560px}
+  .foot__grid{grid-template-columns:1fr 1fr}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .mbar{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--cream);border-top:var(--bd)}
+  .mbar .btn{min-height:52px;box-shadow:3px 3px 0 var(--ink)}
+  .mbar #barOrder{justify-content:space-between;padding-inline:16px}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom));z-index:95}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .concept{font-size:12px;padding:7px 12px}
+  .nav__in{height:62px}
+  .brand svg{width:38px;height:38px}.brand b{font-size:18px}.brand small{font-size:8.5px;letter-spacing:.18em}
+  .nav .hrsnow b{font-size:12.5px}
+  .hero{padding-top:34px}
+  .hero__grid{padding-bottom:54px}
+  .hero__cta .btn{width:100%}
+  .hero__pic{margin:20px 14px 0 24px}
+  .ring{width:104px;height:104px;left:-26px;top:-30px}
+  .stick{right:-8px}
+  .stick b{font-size:22px}
+  .mq{font-size:16px}
+  .sec{padding:60px 0}
+  .deals,.grid,.visit__grid,.visit__row,.duo{grid-template-columns:1fr}
+  .deals .cpn:first-child{grid-column:auto}
+  .nums{grid-template-columns:1fr 1fr;gap:16px 12px}
+  .visit .map{min-height:320px}
+  .foot__grid{grid-template-columns:1fr;gap:26px;padding-top:44px}
+  .map__card .btn{padding-inline:14px}
+}
+@media (max-width:430px){
+  .nav .hrsnow{display:none}
+  .burger{margin-left:auto}
+  .two{grid-template-columns:1fr}
+  .chk{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+<div class="concept">Concept site by <a href="/">SiteQuest Studio</a> · <a href="/examples/#takeaway">More takeaway examples</a> · Names, prices and reviews are made up.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M32 32 57 17.5A29 29 0 1 0 57 46.500z" fill="#D99A45" stroke="#2A1A12" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M32 32 50.6 21.200A21.5 21.5 0 1 0 50.6 42.800z" fill="#D4301C"/>
+    <circle cx="22" cy="24" r="4" fill="#FFF6E0"/><circle cx="20" cy="38" r="3.6" fill="#FFF6E0"/><circle cx="32" cy="46" r="3.8" fill="#FFF6E0"/><circle cx="33" cy="18" r="3" fill="#FFF6E0"/>
+    <path d="M44 32c6-7 13-7 18-2-5 6-12 7-18 2z" fill="#1B6E3C" stroke="#2A1A12" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="map" viewBox="0 0 600 400">
+    <rect width="600" height="400" fill="#EFE2C2"/>
+    <path d="M-10 60C120 90 180 40 300 70S520 20 610 60V-10H-10z" fill="#BFD9E2"/>
+    <g fill="#E2D1A8"><rect x="30" y="120" width="120" height="70" rx="10"/><rect x="180" y="110" width="90" height="70" rx="10"/><rect x="330" y="112" width="110" height="68" rx="10"/><rect x="470" y="100" width="110" height="80" rx="10"/><rect x="30" y="230" width="120" height="60" rx="10"/><rect x="180" y="225" width="90" height="70" rx="10"/><rect x="470" y="225" width="110" height="70" rx="10"/><rect x="30" y="325" width="240" height="60" rx="10"/><rect x="330" y="330" width="250" height="56" rx="10"/></g>
+    <rect x="330" y="222" width="110" height="74" rx="12" fill="#BFD8B5"/>
+    <g stroke="#FFFBF1" stroke-width="18" fill="none" stroke-linecap="round"><path d="M-10 205H610"/><path d="M300 80V410"/><path d="M-10 310H610"/><path d="M164 100V410"/><path d="M455 90V410"/><path d="M-10 96C150 120 420 84 610 96"/></g>
+    <path d="M-10 205H610" stroke="#2A1A12" stroke-width="2" stroke-dasharray="10 8" fill="none" opacity=".45"/>
+    <g font-family="Karla,sans-serif" font-weight="700" font-size="12" fill="#8A7458"><text x="40" y="200">Tram Lane</text><text x="306" y="335" transform="rotate(90 306 335)">Mill Street</text><text x="352" y="264" fill="#4F7A4A">Linden Park</text><text x="486" y="48" fill="#5B8795">River Wren</text><text x="40" y="306">Station Road</text></g>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Crosta and Co., home">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>Crosta<i>&amp;</i>Co.</b><small>Corner pizzeria · est. 2011</small></span>
+    </a>
+    <nav aria-label="Main"><ul class="nav__links" id="links">
+      <li><a href="#menu">Menu</a></li><li><a href="#deals">Deals</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#story">Our story</a></li><li><a href="#visit">Find us</a></li>
+    </ul></nav>
+    <span class="hrsnow" data-open><i></i><b>Open daily</b></span>
+    <button class="btn btn--red" id="navOrder" type="button">Order now</button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="script rv">Hot, fast &amp; round the corner</span>
+      <h1 class="rv">Proper <em>pizza.</em><br>No <span class="g">fuss.</span></h1>
+      <p class="lead rv">48-hour dough, stone-baked in 90 seconds at the corner of Tram Lane. Order online, grab it in 15 minutes or let us ride it over.</p>
+      <div class="hero__cta rv">
+        <a class="btn btn--red" href="#menu">Order for pickup or delivery <span aria-hidden="true">→</span></a>
+        <a class="btn btn--line" href="#deals">Today's deal</a>
+      </div>
+      <div class="facts rv">
+        <span class="hrsnow" data-open><i></i><b>Open daily from 11:30</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pickup in 15 min</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9 8 6H6"/></svg>Free delivery over €30</span>
+      </div>
+    </div>
+    <div class="hero__pic rv">
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="68" fill="#1B6E3C" stroke="#2A1A12" stroke-width="3"/><defs><path id="rp" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Bowlby One,Impact,sans-serif" font-size="12.5" fill="#FBF3E0"><textPath href="#rp" textLength="306" lengthAdjust="spacing">STONE BAKED ✦ 48H DOUGH ✦ EST. 2011 ✦</textPath></text><use href="#logo" x="42" y="42" width="56" height="56"/></svg></div>
+      <figure><img id="heroImg" src="https://images.unsplash.com/photo-1763478279936-4d8f6e86b42c?w=1200&q=70&auto=format&fit=crop" alt="Blistered pizza with tomato, mozzarella and peppers on a red checkered tablecloth" width="1200" height="1056" fetchpriority="high"></figure>
+      <div class="stick">Margherita from<b>€7.50</b></div>
+    </div>
+  </div>
+  <div class="ging" aria-hidden="true"></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq__t">
+  <span>48-hour dough</span><span>Stone baked at 430°</span><span>Pickup in 15 minutes</span><span>Free delivery over €30</span><span>Lunch deal €9.50</span><span>Open 7 days</span>
+  <span>48-hour dough</span><span>Stone baked at 430°</span><span>Pickup in 15 minutes</span><span>Free delivery over €30</span><span>Lunch deal €9.50</span><span>Open 7 days</span>
+</div></div>
+
+<section class="sec" id="deals">
+  <div class="wrap">
+    <div class="head rv"><span class="script">Cut along the dotted line</span><h2>Deals worth <em>the walk</em></h2></div>
+    <div class="deals">
+      <article class="cpn cpn--red rv" id="dealToday"></article>
+      <article class="cpn cpn--green rv">
+        <span class="k">Lunch deal · Mon to Fri, 11:30 to 15:00</span>
+        <h3>Pizza + drink</h3>
+        <p>Any 25 cm classic pizza and a soft drink. Tell us which in the order note.</p>
+        <span class="live" id="lunchLive">Weekday lunch</span>
+        <div class="pr">€9.50 <s>€11.70</s></div>
+        <button class="btn btn--must" type="button" data-add="lunch" data-label="Add lunch deal">Add lunch deal</button>
+      </article>
+      <article class="cpn rv">
+        <span class="k">Every day</span>
+        <h3>Free delivery over €30</h3>
+        <p>Under that it's €2 or €3.50 depending on your postcode. Pickup is always free, and the box is still too hot to hold.</p>
+        <div class="pr" style="font-size:30px">Min. order €15</div>
+        <a class="btn btn--line" href="#delivery">Check my postcode</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec order" id="menu">
+  <div class="wrap">
+    <div class="head rv"><span class="script">Order online</span><h2>The <em>menu</em></h2><p class="sub">Pick a size, hit Add, choose pickup or delivery. Pay when you get it. That's the whole system.</p></div>
+    <div class="order__grid">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+        <p class="sizenote" id="sizeNote"></p>
+        <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
+      </div>
+      <aside class="cart" id="cart" aria-labelledby="cartH">
+        <div class="cart__top"><h3 id="cartH" tabindex="-1">Your order<span id="cartN"></span></h3><button class="cart__x" id="cartX" type="button" aria-label="Close order">×</button></div>
+        <div class="cart__scroll">
+          <div class="empty" id="cartEmpty">
+            <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 44 60 30l46 14v34H14z" fill="#F5E6C4" stroke="#2A1A12" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 44 8 14l48-8 4 24z" fill="#FFFBF1" stroke="#2A1A12" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 44h92" stroke="#2A1A12" stroke-width="2.5"/><circle cx="33" cy="24" r="9" fill="none" stroke="#D4301C" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M52 58h16" stroke="#D4301C" stroke-width="3" stroke-linecap="round"/></svg>
+            <b>Your box is empty</b>
+            <p>Pick a pizza and it lands here. Checkout takes about 20 seconds.</p>
+            <a class="btn btn--line" href="#menu" data-close>Browse the menu</a>
+          </div>
+          <form id="checkout" novalidate hidden>
+            <ul class="lines" id="lines"></ul>
+            <div class="seg" role="group" aria-label="Pickup or delivery">
+              <button type="button" data-mode="pickup" aria-pressed="true">Pickup<small>ready in ~15 min</small></button>
+              <button type="button" data-mode="delivery" aria-pressed="false">Delivery<small>from €2 · min. €15</small></button>
+            </div>
+            <div id="delF" hidden>
+              <label for="pc">Postcode</label>
+              <input id="pc" inputmode="numeric" maxlength="4" placeholder="e.g. 2103" autocomplete="postal-code">
+              <p class="hint" id="pcMsg">We deliver to 2101 to 2105.</p>
+              <label for="addr">Street and number</label>
+              <input id="addr" autocomplete="street-address" placeholder="12 Linden Road">
+            </div>
+            <label for="slot" id="slotL">Pickup time</label>
+            <select id="slot"></select>
+            <p class="hint" id="closedNote" hidden></p>
+            <label for="note">Note for the kitchen <span style="opacity:.6;text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="note" rows="2" placeholder="Deal choices, allergies, doorbell tips"></textarea>
+            <dl class="tot">
+              <div><dt>Subtotal</dt><dd id="tSub"></dd></div>
+              <div id="feeRow"><dt>Delivery</dt><dd id="tFee"></dd></div>
+              <div class="tot__t"><dt>Total</dt><dd id="tTot"></dd></div>
+            </dl>
+            <p class="warn" id="minNote" hidden></p>
+            <div class="two">
+              <div><label for="on">Name</label><input id="on" autocomplete="name" placeholder="Your name"></div>
+              <div><label for="op">Phone</label><input id="op" type="tel" autocomplete="tel" placeholder="Your number"></div>
+            </div>
+            <button class="btn btn--red btn--full" type="submit" id="place">Place order</button>
+            <p class="fine">Demo checkout. Pay by card or cash when you get your pizza. Nothing is sent or charged.</p>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec del" id="delivery">
+  <div class="wrap del__grid">
+    <div class="rv">
+      <div class="head" style="margin-bottom:0"><span class="script">On two wheels</span><h2>Do we <em>deliver</em> to you?</h2><p class="sub">Our own riders, our own bikes, insulated bags. If we can't get it to you hot, we don't take the order.</p></div>
+      <form class="chk" id="pcForm" novalidate>
+        <label class="sr" for="pc2">Your postcode</label>
+        <input id="pc2" inputmode="numeric" maxlength="4" placeholder="Postcode, e.g. 2103" autocomplete="postal-code">
+        <button class="btn btn--must" type="submit">Check</button>
+      </form>
+      <p class="hint" id="pc2Msg" role="status">Try 2101, 2104 or anything else.</p>
+      <ul class="zones">
+        <li><i style="background:var(--must)">A</i><div><b>Eastside &amp; Old Quay · 2101, 2102</b><span>€2 delivery · about 25 minutes</span></div></li>
+        <li><i style="background:var(--cream)">B</i><div><b>Linden, Station &amp; Northbank · 2103 to 2105</b><span>€3.50 delivery · about 35 minutes</span></div></li>
+      </ul>
+    </div>
+    <div class="map rv" role="img" aria-label="Map of the delivery area: zone A around the shop on Tram Lane, zone B around it">
+      <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <use href="#map" y="15" width="600" height="400"/>
+        <circle class="zr" cx="300" cy="215" r="196" fill="rgba(27,110,60,.16)" stroke="#1B6E3C" stroke-width="3" stroke-dasharray="10 8"/>
+        <circle class="zr" cx="300" cy="215" r="104" fill="rgba(244,183,64,.36)" stroke="#2A1A12" stroke-width="3" stroke-dasharray="10 8"/>
+        <g font-family="Bowlby One,Impact,sans-serif" font-size="15" fill="#2A1A12"><text x="268" y="306">ZONE A</text><text x="442" y="336" fill="#12502B">ZONE B</text></g>
+      </svg>
+      <div class="pin"><b>Crosta &amp; Co.</b><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec story" id="story">
+  <div class="wrap">
+    <div class="story__grid">
+      <div class="story__pic rv">
+        <img src="https://images.unsplash.com/photo-1644573123255-9f9efffef733?w=900&q=70&auto=format&fit=crop" alt="Guests at a small table in front of the tiled, domed pizza oven" width="900" height="1035" loading="lazy">
+        <span class="tape">since 2011!</span>
+      </div>
+      <div class="rv">
+        <span class="script">Two friends, one oven</span>
+        <h2 class="h2">A baker and a <em>bike courier</em> walk into a shop</h2>
+        <p>Rosa Bellandi grew up above her aunt's bakery and has been feeding the same sourdough starter since she was nineteen. Dev Okonjo spent six years delivering other people's lukewarm pizza across town and swore he could do it better.</p>
+        <p>In 2011 they took over the old key cutter's on the corner of Tram Lane, squeezed in an oven that weighs more than a small car, and never left. Rosa still makes the dough. Dev still does the Friday night rides.</p>
+        <div class="duo">
+          <div><i style="background:var(--red)">R</i><b>Rosa Bellandi</b><span>Dough, oven, final say on toppings</span></div>
+          <div><i style="background:var(--green)">D</i><b>Dev Okonjo</b><span>Counter, riders, terrible playlists</span></div>
+        </div>
+        <div class="nums">
+          <div><b><span data-count="48">48</span>h</b><span>slow-proved dough</span></div>
+          <div><b><span data-count="430">430</span>°</b><span>on the oven floor</span></div>
+          <div><b><span data-count="90">90</span>s</b><span>bake, start to finish</span></div>
+          <div><b><span data-count="15">15</span>′</b><span>order to pickup</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pols rv" aria-label="Photos from the oven">
+      <figure class="pol"><img src="https://images.unsplash.com/photo-1627626775846-122b778965ae?w=500&q=70&auto=format&fit=crop" alt="Margherita pizza with basil seen from above on a wooden table" width="500" height="575" loading="lazy"><figcaption>The Margherita</figcaption></figure>
+      <figure class="pol"><img src="https://images.unsplash.com/photo-1652538647618-e64e538f348b?w=500&q=70&auto=format&fit=crop" alt="Salami pizza on a floured metal peel" width="500" height="575" loading="lazy"><figcaption>Straight off the peel</figcaption></figure>
+      <figure class="pol"><img src="https://images.unsplash.com/photo-1773944052252-a0053c2d1f7a?w=500&q=70&auto=format&fit=crop" alt="Folded calzone on a white plate" width="500" height="575" loading="lazy"><figcaption>Calzone Classico</figcaption></figure>
+      <figure class="pol"><img src="https://images.unsplash.com/photo-1788518449842-fc0fe582fcb0?w=500&q=70&auto=format&fit=crop" alt="Hands pulling slices from a pizza" width="500" height="575" loading="lazy"><figcaption>First slice wins</figcaption></figure>
+      <figure class="pol"><img src="https://images.unsplash.com/photo-1780159574949-7cacbbde6043?w=500&q=70&auto=format&fit=crop" alt="Freshly baked pizza with charred crust in front of a pizza oven" width="500" height="575" loading="lazy"><figcaption>90 seconds later</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec revs" id="reviews">
+  <div class="wrap">
+    <div class="head rv"><span class="script">Word on the street</span><h2>The neighbours <em>have spoken</em></h2><p class="sub">Sample reviews with made-up names, like everything on this concept site.</p></div>
+    <div class="revs__grid">
+      <article class="rcpt rv"><div class="no"><span>Order #4127</span><span>Pickup</span></div><div class="st" aria-label="5 out of 5">★★★★★</div><blockquote>“Ordered on the tram, picked it up on the walk home, still too hot to eat on the doorstep. The Crosta with hot honey is a problem for my budget.”</blockquote><footer>Hanna V.<span>Eastside · regular since 2019</span></footer></article>
+      <article class="rcpt rv"><div class="no"><span>Order #4388</span><span>Delivery</span></div><div class="st" aria-label="5 out of 5">★★★★★</div><blockquote>“Family size actually feeds the family. Rider was at the door in 24 minutes and the kids now recognise his bell.”</blockquote><footer>Marcus T.<span>Linden · Friday box devotee</span></footer></article>
+      <article class="rcpt rv"><div class="no"><span>Order #4502</span><span>Pickup</span></div><div class="st" aria-label="5 out of 5">★★★★★</div><blockquote>“The vegan Marinara is not an afterthought. Crust like a proper bakery loaf, and the lunch deal is cheaper than a sad sandwich.”</blockquote><footer>Priya &amp; Joel<span>Old Quay · lunch deal twice a week</span></footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq__grid">
+    <div class="rv">
+      <span class="script">Before you ask</span>
+      <h2 class="h2">Quick <em>answers</em></h2>
+      <div class="box"><b>Feeding a crowd?</b>Ten pizzas or more: call a day ahead and we'll have them boxed, labelled and ready on the minute. <a href="tel:+10123456733" style="font-weight:800;white-space:nowrap">012 345 6733</a></div>
+    </div>
+    <div class="rv" id="faqList">
+      <div class="qa"><button type="button" aria-expanded="false">How long does an order take?</button><div class="qa__p"><div><p>Pickup is ready about 15 minutes after you order, a little longer on Friday and Saturday evenings. Delivery takes 25 to 35 minutes depending on your zone. You can also pick a later time slot at checkout.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Where do you deliver, and what does it cost?</button><div class="qa__p"><div><p>Postcodes 2101 to 2105. Delivery is €2 in zone A and €3.50 in zone B, free on orders over €30. The minimum for delivery is €15. There is no minimum for pickup.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Do you have vegan or gluten-free pizza?</button><div class="qa__p"><div><p>The Marinara is vegan as it comes, and any pizza can be made with plant-based mozzarella at no extra cost. We offer a gluten-free base in 25 cm for €2 extra. It is baked in the same oven, so it is not suitable for coeliacs.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">How do I pay?</button><div class="qa__p"><div><p>Card, phone or cash at the counter or at your door. Our riders carry a card reader. Online payment is something a real version of this site could add.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">What about allergens?</button><div class="qa__p"><div><p>Every pizza contains gluten, and most contain milk. A full allergen chart hangs by the counter. Add a note to your order or call us, and Rosa will tell you exactly what is in what.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Best way to reheat a slice?</button><div class="qa__p"><div><p>Dry frying pan, medium heat, lid on, four minutes. Never the microwave. We will know.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <div class="head rv"><span class="script">Come say ciao</span><h2>Find us on <em>the corner</em></h2></div>
+    <div class="visit__grid">
+      <div class="card rv">
+        <h3>Opening hours</h3>
+        <p class="hrsnow" data-open style="margin-bottom:12px"><i></i><b>Open daily from 11:30</b></p>
+        <ul class="hrs" id="hrs"></ul>
+        <p class="hint" style="margin-top:12px">Last orders 20 minutes before closing.</p>
+      </div>
+      <div class="map rv" role="img" aria-label="Map showing Crosta and Co. at 31 Tram Lane, on the corner with Mill Street">
+        <svg viewBox="70 70 460 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map" width="600" height="400"/></svg>
+        <div class="pin" style="top:44%"><b>Crosta &amp; Co.</b><i></i></div>
+        <div class="map__card"><div><b>31 Tram Lane</b><span>Corner of Mill Street · tram stop Linden Park</span></div><button class="btn btn--green" type="button" data-toast="Demo only: on a real site this opens directions in your maps app.">Directions</button></div>
+      </div>
+    </div>
+    <div class="visit__row">
+      <div class="card rv">
+        <h3>The shop</h3>
+        <p class="addr">31 Tram Lane, Eastside 2101<br><a href="tel:+10123456733">012 345 6733</a><br>ciao@crostaandco.example</p>
+        <p style="margin-top:12px;color:var(--ink-2)">Twelve stools at the window if you can't wait to get home, and a water bowl outside for the dog.</p>
+        <div class="tags" style="margin:14px 0 18px"><span class="tag house">Card &amp; cash</span><span class="tag">Step-free door</span><span class="tag">Bike racks</span><span class="tag hot">Dogs welcome</span><span class="tag">Tram stop 1 min</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn--red" href="tel:+10123456733">Call the shop</a><a class="btn btn--line" href="#menu">Order online</a></div>
+      </div>
+      <form class="card rv" id="party" novalidate>
+        <h3>Party &amp; office orders</h3>
+        <p style="color:var(--ink-2)">Ten pizzas or more? Leave your details and we'll call you back with a price.</p>
+        <div class="two">
+          <div><label for="pn">Name</label><input id="pn" autocomplete="name"></div>
+          <div><label for="pp">Phone</label><input id="pp" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="two">
+          <div><label for="pd">Date</label><input id="pd" type="date"></div>
+          <div><label for="pq">How many pizzas</label><select id="pq"><option>10 to 15</option><option>16 to 30</option><option>More than 30</option></select></div>
+        </div>
+        <button class="btn btn--green btn--full" type="submit" style="margin-top:16px">Ask for a call back</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="ging" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Crosta and Co., back to top"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Crosta<i>&amp;</i>Co.</b><small>Corner pizzeria · est. 2011</small></span></a>
+        <p>Proper pizza, no fuss. Stone-baked on the corner of Tram Lane since 2011.</p>
+        <div class="soc">
+          <button type="button" aria-label="Instagram" data-toast="Demo only: this would open our Instagram."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></button>
+          <button type="button" aria-label="Facebook" data-toast="Demo only: this would open our Facebook page."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.500h2.600l.400-3h-3V8.600c0-.900.3-1.5 1.6-1.500h1.500V4.400c-.300 0-1.2-.100-2.2-.100-2.3 0-3.8 1.4-3.8 3.900v2.300H8v3h2.600V21z"/></svg></button>
+          <button type="button" aria-label="TikTok" data-toast="Demo only: this would open our TikTok."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 3c.300 2.2 1.6 3.6 3.7 3.800v2.800c-1.3.100-2.5-.300-3.7-1v5.800c0 4.3-4.6 6.6-7.9 4.3-2.9-2-2.7-6.7.900-8.1.900-.300 1.8-.400 2.6-.200v3c-.400-.100-.900-.200-1.3-.100-1.2.200-2 1.2-1.8 2.4.300 1.7 2.4 2.3 3.6 1.1.500-.500.6-1.1.600-1.900V3z"/></svg></button>
+        </div>
+      </div>
+      <div><h4>Order</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#deals">Deals</a></li><li><a href="#delivery">Delivery area</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Hours</h4><ul><li>Mon to Thu 11:30 to 22:00</li><li>Fri &amp; Sat 11:30 to 23:00</li><li>Sunday 12:00 to 22:00</li></ul></div>
+      <div><h4>Find us</h4><ul><li>31 Tram Lane, Eastside</li><li><a href="tel:+10123456733">012 345 6733</a></li><li>ciao@crostaandco.example</li></ul></div>
+    </div>
+    <div class="foot__base"><span>© Crosta &amp; Co. A fictional pizzeria, designed as a concept by <a href="/">SiteQuest Studio</a>.</span><span>Want a site like this? <a href="/">Talk to SiteQuest Studio</a></span></div>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<nav class="mbar" aria-label="Quick actions"><a class="btn btn--line" href="tel:+10123456733" aria-label="Call 012 345 6733"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a><button class="btn btn--red" id="barOrder" type="button">Start your order</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOBILE=matchMedia("(max-width:1020px)");
+const eur=n=>"€"+n.toFixed(2);
+let tT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),4200)}
+function bump(el){if(!el)return;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+
+/* ---------- opening hours ---------- */
+const HOURS=[[720,1320],[690,1320],[690,1320],[690,1320],[690,1320],[690,1380],[690,1380]];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const now=new Date(),dow=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+const fmt=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const [oT,cT]=HOURS[dow],isOpen=mins>=oT&&mins<cT,nd=(dow+1)%7;
+{const txt=isOpen?`Open now <span>· until ${fmt(cT)}</span>`:mins<oT?`Closed <span>· opens ${fmt(oT)}</span>`:`Closed <span>· opens ${DAYS[nd].slice(0,3)} ${fmt(HOURS[nd][0])}</span>`;
+ $$("[data-open]").forEach(el=>{el.classList.toggle("on",isOpen);el.querySelector("b").innerHTML=txt});
+ $("#hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===dow?"today":""}"><span>${DAYS[d]}${d===dow?" (today)":""}</span><span>${fmt(HOURS[d][0])} to ${fmt(HOURS[d][1])}</span></li>`).join("");}
+
+/* ---------- menu data ---------- */
+const SIZES=[["25 cm","solo",0],["32 cm","classic",3.5],["40 cm","family",9]];
+const R="#D4301C",W="#F3E3B5",G="#5E9E4F",MOZ="#FFF6E0",BAS="#1B6E3C",SAL="#9E1F12",OLV="#2A1A12",MUS="#C9B08A",HAM="#F0A6A0";
+const MENU=[
+ {id:"marg",c:"pizza",n:"Margherita",d:"San Marzano tomato, fior di latte, fresh basil, good olive oil.",p:7.5,t:["v"],a:[R,[[MOZ,7,5],[BAS,"leaf",4]]]},
+ {id:"mari",c:"pizza",n:"Marinara",d:"Tomato, slivered garlic, oregano, olive oil. No cheese, no regrets.",p:6.5,t:["vg"],a:[R,[["#F6E7B4",2.5,9],[BAS,"leaf",3]]]},
+ {id:"diav",c:"pizza",n:"Diavola",d:"Spicy salami, fior di latte, fresh chilli, a drizzle of chilli oil.",p:9.5,t:["hot"],a:[R,[[MOZ,6,4],[SAL,6.5,7]]]},
+ {id:"form",c:"pizza",n:"Quattro Formaggi",d:"White base with mozzarella, gorgonzola, taleggio and aged parmesan.",p:10,t:["v"],a:[W,[[MOZ,8,5],["#E9C65A",5,5],["#B9C7B0",3,4]]]},
+ {id:"capr",c:"pizza",n:"Capricciosa",d:"Cooked ham, mushrooms, artichokes, black olives, mozzarella.",p:10.5,t:[],a:[R,[[MOZ,6,3],[HAM,6,4],[MUS,4.5,4],[OLV,3,5]]]},
+ {id:"fung",c:"pizza",n:"Prosciutto e Funghi",d:"Cooked ham and roasted chestnut mushrooms on tomato and mozzarella.",p:9.5,t:[],a:[R,[[MOZ,6,4],[HAM,6.5,5],[MUS,4.5,6]]]},
+ {id:"napo",c:"pizza",n:"Napoli",d:"Anchovies, capers, black olives, oregano, tomato, mozzarella.",p:9,t:[],a:[R,[[MOZ,6.5,4],[OLV,3,6],["#7B8F4A",2.2,7]]]},
+ {id:"orto",c:"pizza",n:"Ortolana",d:"Grilled courgette, aubergine and peppers, mozzarella, basil oil.",p:9.5,t:["v"],a:[R,[[MOZ,6,3],["#7DA854",5,5],["#5B3A5E",4.5,4],["#F4B740",4,4]]]},
+ {id:"calz",c:"pizza",n:"Calzone Classico",d:"Folded and baked: ham, ricotta, mozzarella, tomato on top. One size, 30 cm.",p:10.5,t:[],one:"30 cm folded",fold:1},
+ {id:"cros",c:"pizza",n:"The Crosta",d:"'Nduja, creamy burrata, hot honey, basil. The one people cross town for.",p:12.5,t:["house","hot"],a:[R,[[MOZ,10,3],["#B8300F",4.5,7],[BAS,"leaf",4]]]},
+ {id:"tram",c:"pizza",n:"Green Tram",d:"Basil pesto base, courgette ribbons, stracciatella, toasted pistachio.",p:11.5,t:["house","v"],a:[G,[[MOZ,7,5],["#B7D98A",5,5],["#E9D9A0",2.2,8]]]},
+ {id:"sugo",c:"pizza",n:"Sunday Sugo",d:"Rosa's six-hour beef ragù, parmesan, parsley. On the menu all week.",p:12,t:["house"],a:["#A9230F",[["#6B2A14",5.5,7],["#F6E7B4",3,7],[BAS,"leaf",3]]]},
+ {id:"knots",c:"sides",n:"Garlic dough knots",d:"Six knots, garlic butter, parsley, parmesan.",p:4.5,e:"🥨",one:"6 pieces"},
+ {id:"aran",c:"sides",n:"Arancini",d:"Three crisp rice balls with mozzarella and a tomato dip.",p:5.5,e:"🧆",one:"3 pieces"},
+ {id:"stix",c:"sides",n:"Mozzarella sticks",d:"Breadcrumbed, fried, stretchy. Comes with marinara.",p:5.5,e:"🧀",one:"5 pieces"},
+ {id:"fries",c:"sides",n:"Rosemary fries",d:"Skin-on fries, rosemary salt.",p:3.8,e:"🍟",one:"regular"},
+ {id:"salad",c:"sides",n:"Rocket & parmesan",d:"Rocket, cherry tomatoes, shaved parmesan, balsamic.",p:5,e:"🥗",one:"bowl"},
+ {id:"dgar",c:"dips",n:"Garlic & herb",d:"The classic crust dip.",p:1,e:"🧄",one:"pot"},
+ {id:"dhon",c:"dips",n:"Hot honey",d:"Sweet, sticky, properly spicy.",p:1.2,e:"🍯",one:"pot"},
+ {id:"dnduja",c:"dips",n:"'Nduja mayo",d:"Smoky, creamy, a bit dangerous.",p:1.2,e:"🌶️",one:"pot"},
+ {id:"dpesto",c:"dips",n:"Basil pesto",d:"Made in-house every morning.",p:1.5,e:"🌿",one:"pot"},
+ {id:"cola",c:"drinks",n:"Cola",d:"Regular or zero, ice cold.",p:2.2,e:"🥤",one:"33 cl"},
+ {id:"lemon",c:"drinks",n:"Sicilian lemon soda",d:"Cloudy, sharp, not too sweet.",p:2.5,e:"🍋",one:"33 cl"},
+ {id:"orange",c:"drinks",n:"Blood orange soda",d:"The one in the nice glass bottle.",p:2.5,e:"🍊",one:"27 cl"},
+ {id:"water",c:"drinks",n:"Sparkling water",d:"Big bubbles.",p:2,e:"💧",one:"50 cl"},
+ {id:"beer",c:"drinks",n:"Italian lager",d:"Cold, crisp, made for pizza. ID on delivery.",p:3.8,e:"🍺",one:"33 cl"},
+ {id:"tira",c:"desserts",n:"Tiramisu pot",d:"Rosa's recipe, made every morning.",p:4.8,e:"🍮",one:"pot"},
+ {id:"choc",c:"desserts",n:"Chocolate calzone",d:"Mini folded dough with hazelnut chocolate and icing sugar.",p:5.5,e:"🍫",one:"to share"},
+ {id:"cann",c:"desserts",n:"Cannoli",d:"Two crisp shells, sweet ricotta, pistachio.",p:4.5,e:"🥮",one:"2 pieces"},
+ {id:"sorb",c:"desserts",n:"Lemon sorbet",d:"A small tub, straight from the freezer.",p:3.8,e:"🍧",one:"tub"},
+ {id:"lunch",c:"deal",n:"Lunch deal",d:"",p:9.5,one:"25 cm classic pizza + soft drink"},
+ {id:"d0",c:"deal",n:"Sunday Sugo supper",d:"A 32 cm Sunday Sugo and two tiramisu pots. Sofa not included.",p:21,was:25.1,one:"32 cm Sunday Sugo + 2 tiramisu"},
+ {id:"d1",c:"deal",n:"Margherita Monday",d:"Any 32 cm Margherita for the price of the small one. Mondays fixed.",p:7.5,was:11,one:"32 cm Margherita"},
+ {id:"d2",c:"deal",n:"Two-for-Tuesday",d:"Two 32 cm classic pizzas of your choice. Say which in the order note.",p:19,was:25,one:"2 × 32 cm classic pizzas"},
+ {id:"d3",c:"deal",n:"Family Wednesday",d:"One 40 cm family pizza, garlic dough knots and two soft drinks.",p:22,was:27.9,one:"40 cm pizza + knots + 2 drinks"},
+ {id:"d4",c:"deal",n:"Thursday Thirty-Two",d:"Any 32 cm classic with a dip and a soft drink. Nearly the weekend.",p:12.5,was:15.7,one:"32 cm classic + dip + drink"},
+ {id:"d5",c:"deal",n:"The Friday Box",d:"Two 32 cm pizzas, two dips and a tiramisu pot. Friday, sorted.",p:27,was:33.2,one:"2 × 32 cm + 2 dips + tiramisu"},
+ {id:"d6",c:"deal",n:"Match-night bundle",d:"One 40 cm family pizza, rosemary fries and four cold lagers.",p:33,was:38.5,one:"40 cm pizza + fries + 4 lagers"}
+];
+const BY=Object.fromEntries(MENU.map(i=>[i.id,i]));
+const CATS=[["pizza","Pizza"],["sides","Sides"],["dips","Dips"],["drinks","Drinks"],["desserts","Desserts"]];
+const TAGS={v:["Veggie",""],vg:["Vegan",""],hot:["Spicy","hot"],house:["House special","house"]};
+const price=(it,s)=>it.a?it.p+SIZES[s][2]:it.p;
+
+function art(it,k){
+ if(it.fold)return`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 62a44 44 0 0 1 88 0q-44 26-88 0z" fill="#D99A45" stroke="#B87420" stroke-width="2"/><path d="M12 60q38 20 76 0" fill="none" stroke="#B87420" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M34 40q16-14 32 0" fill="none" stroke="#D4301C" stroke-width="6" stroke-linecap="round"/><ellipse cx="50" cy="30" rx="7" ry="3.6" fill="#1B6E3C"/></svg>`;
+ const[s,tops]=it.a;let o=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#D99A45"/><circle cx="50" cy="50" r="44" fill="none" stroke="#B87420" stroke-width="3" stroke-dasharray="4 10" opacity=".55"/><circle cx="50" cy="50" r="39" fill="${s}"/>`,i=k;
+ tops.forEach(([col,r,n])=>{for(let j=0;j<n;j++,i++){const ang=i*2.4+k,rad=7+(i*37%24),x=(50+Math.cos(ang)*rad).toFixed(1),y=(50+Math.sin(ang)*rad).toFixed(1);
+  o+=r==="leaf"?`<ellipse cx="${x}" cy="${y}" rx="7" ry="3.6" fill="${col}" transform="rotate(${i*53%180} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`}});
+ return o+"</svg>"}
+
+let cat="pizza";const sel={};
+function card(it,i){
+ const s=sel[it.id]??1,tags=(it.t||[]).map(t=>`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`).join("");
+ const pick=it.a?`<div class="sizes" role="group" aria-label="Size for ${it.n}">${SIZES.map((z,j)=>`<button type="button" data-s="${j}" aria-pressed="${j===s}">${z[0]}<small>${eur(price(it,j))}</small></button>`).join("")}</div>`:`<div class="one">${eur(it.p)}<small>${it.one}</small></div>`;
+ return`<article class="pz" data-id="${it.id}" style="animation-delay:${i*35}ms"><div class="pz__art ${it.e?"emo":""}">${it.e?`<span aria-hidden="true">${it.e}</span>`:art(it,i+1)}</div><div><h3>${it.n}</h3><p>${it.d}</p>${tags?`<div class="tags">${tags}</div>`:""}</div><div class="pz__f">${pick}<button class="add" type="button" data-add="${it.id}" aria-label="Add ${it.n} to order">Add</button></div></article>`}
+function renderMenu(){
+ $("#grid").innerHTML=MENU.filter(i=>i.c===cat).map(card).join("");
+ $("#sizeNote").textContent=cat==="pizza"?"Sizes: 25 cm solo, 32 cm classic, 40 cm family (feeds three to four). Plant-based mozzarella on any pizza, free.":"";
+ $$("#tabs button").forEach(b=>{const on=b.dataset.c===cat;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1})}
+$("#tabs").innerHTML=CATS.map(([c,l])=>`<button type="button" role="tab" data-c="${c}">${l}<small>${MENU.filter(i=>i.c===c).length}</small></button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderMenu()};
+$("#tabs").onkeydown=e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=CATS.findIndex(c=>c[0]===cat),n=(i+(e.key==="ArrowRight"?1:CATS.length-1))%CATS.length;cat=CATS[n][0];renderMenu();$$("#tabs button")[n].focus()};
+$("#grid").onclick=e=>{const z=e.target.closest("[data-s]");if(!z)return;const c=z.closest(".pz");sel[c.dataset.id]=+z.dataset.s;$$("[data-s]",c).forEach(b=>b.setAttribute("aria-pressed",b===z))};
+renderMenu();
+
+/* ---------- deals ---------- */
+{const d=BY["d"+dow];
+ $("#dealToday").innerHTML=`<span class="k">Today's deal · ${DAYS[dow]}</span><h3>${d.n}</h3><p>${d.d}</p><span class="live">Today only</span><div class="pr">${eur(d.p)} <s>${eur(d.was)}</s></div><button class="btn btn--must" type="button" data-add="${d.id}" data-label="Add today's deal">Add today's deal</button>`;
+ const wk=dow>0&&dow<6,on=wk&&mins>=690&&mins<900;
+ $("#lunchLive").textContent=on?"On right now":wk&&mins<690?"Starts 11:30 today":"Pre-order for next weekday lunch";}
+
+/* ---------- cart ---------- */
+const cart=new Map();let mode="pickup",zone=null;
+const ZONES={2101:["A",2,25],2102:["A",2,25],2103:["B",3.5,35],2104:["B",3.5,35],2105:["B",3.5,35]},MIN=15,FREE=30;
+const cartEl=$("#cart"),form=$("#checkout");
+function totals(){let n=0,sub=0;cart.forEach(l=>{n+=l.q;sub+=l.q*price(BY[l.id],l.s)});const fee=mode==="delivery"&&zone&&sub<FREE?zone[1]:0;return{n,sub,fee,tot:sub+fee}}
+function renderCart(){
+ const{n,sub,fee,tot}=totals();
+ $("#lines").innerHTML=[...cart].map(([k,l])=>{const it=BY[l.id];return`<li><div><b>${it.n}</b><small>${it.a?SIZES[l.s][0]+" · "+SIZES[l.s][1]:it.one}</small></div><span class="lp">${eur(l.q*price(it,l.s))}</span><div class="qty"><button type="button" data-act="dec" data-k="${k}" aria-label="One less ${it.n}">−</button><span aria-label="Quantity">${l.q}</span><button type="button" data-act="inc" data-k="${k}" aria-label="One more ${it.n}">+</button></div><button type="button" class="rm" data-act="rm" data-k="${k}" aria-label="Remove ${it.n}">Remove</button></li>`}).join("");
+ $("#cartEmpty").hidden=n>0;form.hidden=n===0;
+ $("#cartN").textContent=n?` · ${n} item${n>1?"s":""}`:"";
+ $("#tSub").textContent=eur(sub);
+ $("#feeRow").hidden=mode!=="delivery";
+ $("#tFee").textContent=!zone?"Add postcode":fee?eur(fee):"Free";
+ $("#tTot").textContent=eur(tot);
+ const short=mode==="delivery"&&sub<MIN;
+ $("#minNote").hidden=!short;if(short)$("#minNote").textContent=`Delivery starts at ${eur(MIN)}. Add ${eur(MIN-sub)} more, or switch to pickup.`;
+ $("#place").textContent=`Place ${mode} order · ${eur(tot)}`;
+ const lab=n?`<span>Your order <span class="n">${n}</span></span><span>${eur(tot)}</span>`:"";
+ $("#barOrder").innerHTML=lab||"Start your order";
+ $("#navOrder").innerHTML=n?`Your order <span class="n">${n}</span> ${eur(tot)}`:"Order now"}
+function add(id,s,btn){
+ const it=BY[id],k=id+"|"+(it.a?s:0),l=cart.get(k);l?l.q++:cart.set(k,{id,s:it.a?s:0,q:1});renderCart();
+ bump($("#barOrder"));bump($("#navOrder"));
+ if(btn){clearTimeout(btn._t);btn.classList.add("ok");btn.textContent="Added ✓";btn._t=setTimeout(()=>{btn.classList.remove("ok");btn.textContent=btn.dataset.label||"Add"},1100)}
+ if(it.c==="deal")toast(`${it.n} added to your order.`)}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]");if(a){const id=a.dataset.add;add(id,sel[id]??1,a);return}
+ const t=e.target.closest("[data-toast]");if(t)toast(t.dataset.toast)});
+$("#lines").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const k=b.dataset.k,l=cart.get(k),act=b.dataset.act;
+ if(act==="inc")l.q++;else if(act==="dec"&&l.q>1)l.q--;else{cart.delete(k);toast(`${BY[l.id].n} removed.`)}
+ renderCart();const f=$(`[data-act="${act}"][data-k="${k}"]`)||$("#lines button")||$("#cartEmpty a");if(f)f.focus()};
+
+function slots(){
+ const lead=mode==="delivery"?(zone?zone[2]:35):15,out=[],up=m=>Math.ceil(m/15)*15;
+ if(mins<cT-lead-5){
+  let t;if(mins>=oT){out.push(`As soon as possible (about ${fmt(mins+lead)})`);t=up(mins+lead+10)}else t=up(oT+lead);
+  for(;t<=cT&&out.length<24;t+=15)out.push(`Today ${fmt(t)}`)}
+ else{const[o,c]=HOURS[nd];for(let t=up(o+lead);t<=c&&out.length<24;t+=15)out.push(`${DAYS[nd]} ${fmt(t)}`)}
+ const sl=$("#slot"),prev=sl.value;sl.innerHTML=out.map(o=>`<option>${o}</option>`).join("");if(out.includes(prev))sl.value=prev;
+ $("#slotL").textContent=mode==="delivery"?"Delivery time":"Pickup time";
+ const cn=$("#closedNote");cn.hidden=isOpen;if(!isOpen)cn.textContent=`We're closed right now. You can pre-order for ${out[0].replace("Today","today")}.`}
+function setMode(m){mode=m;$$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));$("#delF").hidden=m!=="delivery";slots();renderCart()}
+$$("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function checkPc(v){
+ v=v.trim();zone=ZONES[v]||null;const m=$("#pcMsg");m.className="hint";
+ if(!v)m.textContent="We deliver to 2101 to 2105.";
+ else if(zone){m.classList.add("good");m.textContent=`Zone ${zone[0]}: ${eur(zone[1])} delivery, about ${zone[2]} min. Free over ${eur(FREE)}.`}
+ else if(v.length>=4){m.classList.add("bad");m.textContent=`Sorry, we don't ride out to ${v} yet. Pickup is always open.`}
+ else m.textContent="Keep typing: four digits.";
+ slots();renderCart();return zone}
+$("#pc").oninput=e=>{checkPc(e.target.value);$("#pc2").value=e.target.value};
+$("#pcForm").onsubmit=e=>{e.preventDefault();const v=$("#pc2").value.trim(),m=$("#pc2Msg");
+ if(!/^\d{4}$/.test(v)){m.textContent="Pop in a four-digit postcode, for example 2103.";$("#pc2").focus();return}
+ $("#pc").value=v;const z=checkPc(v);
+ if(z){setMode("delivery");m.innerHTML=`Yes! ${v} is zone ${z[0]}: ${eur(z[1])} delivery, about ${z[2]} minutes. We've set your order to delivery. <a href="#menu">Go to the menu</a>`}
+ else m.innerHTML=`Not yet, sorry: ${v} is outside our rounds. You can still <a href="#menu">order for pickup</a>.`};
+
+form.onsubmit=e=>{e.preventDefault();const{n,sub}=totals();if(!n)return;
+ const need=(el,msg)=>{el.focus();toast(msg)};
+ if(mode==="delivery"){
+  if(!zone)return need($("#pc"),"Add a postcode we deliver to, or switch to pickup.");
+  if(sub<MIN)return toast(`Delivery starts at ${eur(MIN)}. Add ${eur(MIN-sub)} more, or switch to pickup.`);
+  if(!$("#addr").value.trim())return need($("#addr"),"Where should we ring the bell? Add your street and number.")}
+ const nm=$("#on").value.trim();if(!nm)return need($("#on"),"Please add your name for the box.");
+ if($("#op").value.replace(/\D/g,"").length<6)return need($("#op"),"Please add a phone number so we can reach you.");
+ const when=$("#slot").value.replace(/^As soon as possible \(about (.+)\)$/,"around $1").replace("Today","at");
+ cart.clear();renderCart();closeCart();$("#note").value="";
+ toast(`Grazie, ${nm.split(" ")[0]}! ${mode==="pickup"?"Pickup":"Delivery"} ${when}. Demo only: nothing was sent or paid.`)};
+
+/* drawer (phones and tablets) */
+function openCart(){
+ if(!MOBILE.matches){cartEl.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"center"});cartEl.classList.remove("flash");void cartEl.offsetWidth;cartEl.classList.add("flash");return}
+ cartEl.classList.add("show");$("#shade").classList.add("on");document.documentElement.classList.add("lock");$("#cartX").focus()}
+function closeCart(){if(!cartEl.classList.contains("show"))return;cartEl.classList.remove("show");$("#shade").classList.remove("on");document.documentElement.classList.remove("lock")}
+function goOrder(){if(cart.size)openCart();else $("#menu").scrollIntoView({behavior:REDUCED?"auto":"smooth"})}
+$("#barOrder").onclick=goOrder;$("#navOrder").onclick=goOrder;
+$("#cartX").onclick=closeCart;$("#shade").onclick=closeCart;
+$("[data-close]").onclick=closeCart;
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();setNav(false)}});
+MOBILE.addEventListener("change",closeCart);
+setMode("pickup");
+
+/* ---------- nav, FAQ, party form ---------- */
+function setNav(o){$("#nav").classList.toggle("menu",o);$("#burger").setAttribute("aria-expanded",o)}
+$("#burger").onclick=()=>setNav(!$("#nav").classList.contains("menu"));
+$("#links").onclick=e=>{if(e.target.closest("a"))setNav(false)};
+$$(".qa button").forEach(b=>b.onclick=()=>{const q=b.parentElement,o=!q.classList.contains("open");q.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});
+$("#party").onsubmit=e=>{e.preventDefault();const n=$("#pn"),p=$("#pp");
+ if(!n.value.trim()){n.focus();toast("Please add your name.");return}
+ if(p.value.replace(/\D/g,"").length<6){p.focus();toast("Please add a phone number.");return}
+ toast(`Thanks ${n.value.trim().split(" ")[0]}! We'd call you back within the hour. Demo only: nothing was sent.`);e.target.reset()};
+{const d=new Date(now);d.setDate(d.getDate()+1);$("#pd").min=d.toISOString().slice(0,10)}
+
+/* ---------- reveal, counters, hero ---------- */
+function count(el){const end=+el.dataset.count;if(REDUCED){el.textContent=end;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1300),v=1-Math.pow(1-k,3);el.textContent=Math.round(end*v);if(k<1)requestAnimationFrame(f)})(t0)}
+{const has="IntersectionObserver" in window;
+ const io=has&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ $$(".rv").forEach(el=>{if(!has||el.getBoundingClientRect().top<innerHeight)el.classList.add("in","now");else io.observe(el)});
+ const co=has&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);co.unobserve(e.target)}}));
+ $$("[data-count]").forEach(el=>{if(co&&el.getBoundingClientRect().top>=innerHeight)co.observe(el)});}
+if(!REDUCED){const im=$("#heroImg");let r=0;addEventListener("scroll",()=>{if(r)return;r=requestAnimationFrame(()=>{r=0;if(scrollY<900)im.style.transform=`scale(1.08) translateY(${scrollY*.03}px)`})},{passive:true})}
+</script>
+</body>
+</html>

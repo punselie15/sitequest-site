@@ -297,6 +297,14 @@
    "blurb": "A 3D sushi conveyor you pick from with chopsticks, roll-your-own maki with a live price, an omakase reveal, table booking and pickup or delivery."
   },
   {
+   "id": "lunaforno",
+   "cat": "restaurant",
+   "name": "Lunaforno",
+   "path": "/examples/lunaforno/",
+   "kind": "Wood-fired pizza restaurant",
+   "blurb": "An evening restaurant by candle-light: step-by-step table booking, a full menu with wine pairings, private dining and gift vouchers."
+  },
+  {
    "id": "lantern",
    "cat": "bar",
    "name": "The Lantern",
@@ -321,6 +329,14 @@
    "kind": "Sandwich bar ordering site",
    "blurb": "Customers stack their own sandwich in 3D, with a live price, toasting and pickup times.",
    "thumb": "/img/work/sandwich.jpg"
+  },
+  {
+   "id": "crosta",
+   "cat": "takeaway",
+   "name": "Crosta & Co.",
+   "path": "/examples/crosta/",
+   "kind": "Pizzeria with online ordering",
+   "blurb": "A friendly corner pizzeria: order pizzas by size for pickup or delivery, today’s deal, open-now sign and delivery area."
   },
   {
    "id": "pizzaplanet",
