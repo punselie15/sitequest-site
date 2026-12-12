@@ -814,17 +814,17 @@ const thumbRO = new ResizeObserver(es => es.forEach(e => sizeThumb(e.target)));
 {
   const reel = $("#reel");
   if (reel) {
+    const ex = (id, name, kind, url) => ({ name, kind, url, img: "examples/thumbs/" + id, href: "examples/" + id + "/" });
     const ITEMS = [
-      { name: "Forza Pizza", kind: "Restaurant", url: "forzapizza.com", img: "examples/thumbs/forza", href: "examples/forza/" },
+      ex("pizzaplanet", "Pizza Planet", "Pizzeria", "pizzaplanet.com"),
+      ex("copperkettle", "Copper Kettle", "Café and coffee bar", "copperkettle.com"),
       { full: "kebab", name: "Ember & Spit", kind: "Restaurant", url: "emberandspit.com" },
-      { id: "hotel", kind: "Hotel" },
+      ex("northside", "Northside Barbers", "Barber", "northsidebarbers.com"),
+      ex("sumiandshari", "Sumi & Shari", "Sushi", "sumiandshari.com"),
+      ex("torque", "Torque Auto Service", "Car garage", "torqueauto.com"),
       { full: "clothing", name: "Plainweave", kind: "Clothing webshop", url: "plainweave.com" },
-      { id: "auto", kind: "Car dealer" },
-      { full: "sandwich", name: "Two Slices", kind: "Sandwich bar", url: "twoslices.com" },
-      { id: "fashion", kind: "Fashion label" },
-      { id: "restaurant", kind: "Restaurant" },
-      { id: "spa", kind: "Spa" },
-      { id: "florist", kind: "Florist" },
+      ex("pawsandsuds", "Paws & Suds", "Pet groomer", "pawsandsuds.com"),
+      ex("northlight", "Northlight Studio", "Photographer portfolio", "northlightstudio.com"),
     ];
     const card = it => {
       const s = it.id && siteById(it.id); if (it.id && !s) return "";
