@@ -1657,3 +1657,10 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
 .reel__dots button.on { width: 26px; opacity: .9; }
 @media (max-width: 700px) { .reel--car { --rw: 74vw; } .reel__arr { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reel--car { overflow: hidden; } .reel--car .reel__item { transition: none; } }
+/* Phones: the carousel takes the place of the demo browser at the top; the browser only appears once the visitor types their own name or picks a business */
+@media (max-width: 860px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; }
+  .hero > .reel { order: -1; width: 100%; margin-top: 0; margin-bottom: 18px; }
+  .hero__canvas-wrap:not(.is-own) { display: none; }
+  .hero:has(.hero__canvas-wrap.is-own) > .reel { order: 0; margin-top: 28px; margin-bottom: 0; }
+}
