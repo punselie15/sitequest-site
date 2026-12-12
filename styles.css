@@ -1633,3 +1633,27 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
   .hero__canvas-wrap.is-own .hero__brand { display: none; }
   .hero__canvas-wrap.is-own .hero__brand ~ .hero__site { display: grid; }
 }
+
+/* ---- Hero carousel: the example sites in a 3D carousel ---- */
+.reel--car { --rw: clamp(250px, 42vw, 600px); position: relative; perspective: 1500px; height: calc(var(--rw) * .625 + 122px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.reel--car .reel__track { animation: none; display: block; width: auto; height: 100%; padding: 0; position: relative; transform-style: preserve-3d; }
+.reel--car .reel__item { position: absolute; left: 50%; top: 14px; width: var(--rw); margin-left: calc(var(--rw) / -2);
+  transform: translateX(calc(var(--d, 0) * var(--rw) * .6)) translateZ(calc(var(--a, 0) * -190px)) rotateY(calc(var(--d, 0) * -24deg));
+  opacity: calc(1 - var(--a, 0) * .3); filter: brightness(calc(1 - var(--a, 0) * .22));
+  transition: transform 1s cubic-bezier(.22, .8, .2, 1), opacity 1s var(--ease), filter 1s var(--ease); will-change: transform; }
+.reel--car .reel__item.is-far { opacity: 0; pointer-events: none; }
+.reel--car .reel__item p { opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .6s var(--ease); justify-content: center; gap: 14px; }
+.reel--car .reel__item.is-on p { opacity: 1; transform: none; transition-delay: .25s; }
+.reel--car .reel__item:hover .reel__shot { transform: none; }
+.reel--car .reel__item.is-on:hover .reel__shot { transform: translateY(-6px); }
+.reel--car .reel__item.is-on .reel__shot { box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 44px 80px -30px rgba(0,0,0,.6); }
+.reel__arr { position: absolute; top: calc(14px + var(--rw) * .3125 + 4px); z-index: 30; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 14px 30px -14px rgba(0,0,0,.5); transition: transform .3s var(--ease), background .3s; }
+.reel__arr:hover { transform: scale(1.1); }
+.reel__arr:active { transform: scale(.94); }
+.reel__arr--prev { left: calc(50% - var(--rw) / 2 - 24px); }
+.reel__arr--next { right: calc(50% - var(--rw) / 2 - 24px); }
+.reel__dots { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 30; display: flex; justify-content: center; gap: 8px; }
+.reel__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--ink); opacity: .25; cursor: pointer; transition: width .5s var(--ease), opacity .4s; }
+.reel__dots button.on { width: 26px; opacity: .9; }
+@media (max-width: 700px) { .reel--car { --rw: 74vw; } .reel__arr { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reel--car { overflow: hidden; } .reel--car .reel__item { transition: none; } }

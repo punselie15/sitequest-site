@@ -810,11 +810,12 @@ function sizeThumb(th) {
 }
 const thumbRO = new ResizeObserver(es => es.forEach(e => sizeThumb(e.target)));
 
-/* Hero reel: the best sites slide past; full sites link out, concepts open in the viewer */
+/* Hero carousel: the best sites in a 3D carousel; the middle one is in focus, the rest wait at the sides */
 {
   const reel = $("#reel");
   if (reel) {
     const ITEMS = [
+      { name: "Forza Pizza", kind: "Restaurant", url: "forzapizza.com", img: "examples/thumbs/forza", href: "examples/forza/" },
       { full: "kebab", name: "Ember & Spit", kind: "Restaurant", url: "emberandspit.com" },
       { id: "hotel", kind: "Hotel" },
       { full: "clothing", name: "Plainweave", kind: "Clothing webshop", url: "plainweave.com" },
@@ -825,20 +826,54 @@ const thumbRO = new ResizeObserver(es => es.forEach(e => sizeThumb(e.target)));
       { id: "spa", kind: "Spa" },
       { id: "florist", kind: "Florist" },
     ];
-    const card = (it, dup) => {
+    const card = it => {
       const s = it.id && siteById(it.id); if (it.id && !s) return "";
-      const name = it.full ? it.name : s.name, url = it.full ? it.url : slug(s.name) + ".com";
-      const inner = it.full ? `<img src="img/work/${it.full}.webp" onerror="this.onerror=null;this.src=this.src.replace('.webp','.jpg')" alt="" loading="lazy" decoding="async" width="1200" height="750">` : `<div class="mini" data-mini="${it.id}"></div>`;
-      const attrs = dup ? ' tabindex="-1" aria-hidden="true"' : "";
-      const open = it.full ? `href="portfolio/${it.full}/"` : `href="#portfolio" data-concept="${it.id}"`;
-      return `<a class="reel__item" ${open}${attrs}><div class="reel__shot"><div class="reel__bar"><i></i><i></i><i></i><span>${url}</span></div><div class="reel__view">${inner}</div></div><p><b>${name}</b><span>${it.kind}</span></p></a>`;
+      const name = it.id ? s.name : it.name, url = it.id ? slug(s.name) + ".com" : it.url;
+      const src = it.img || (it.full && `img/work/${it.full}`);
+      const inner = src ? `<img src="${src}.webp" onerror="this.onerror=null;this.src=this.src.replace('.webp','.jpg')" alt="" loading="lazy" decoding="async" width="1200" height="750" draggable="false">` : `<div class="mini" data-mini="${it.id}"></div>`;
+      const open = it.id ? `href="#portfolio" data-concept="${it.id}"` : `href="${it.href || `portfolio/${it.full}/`}"`;
+      return `<a class="reel__item" ${open} draggable="false"><div class="reel__shot"><div class="reel__bar"><i></i><i></i><i></i><span>${url}</span></div><div class="reel__view">${inner}</div></div><p><b>${name}</b><span>${it.kind}</span></p></a>`;
     };
-    reel.innerHTML = ITEMS.map(i => card(i, false)).join("") + ITEMS.map(i => card(i, true)).join("");
+    reel.innerHTML = ITEMS.map(card).join("");
+    const box = reel.parentNode, els = $$(".reel__item", reel), n = els.length;
+    box.classList.add("reel--car");
+    box.insertAdjacentHTML("beforeend", `<button class="reel__arr reel__arr--prev" type="button" aria-label="Previous example">←</button><button class="reel__arr reel__arr--next" type="button" aria-label="Next example">→</button><div class="reel__dots">${els.map((_, i) => `<button type="button" aria-label="Example ${i + 1}"></button>`).join("")}</div>`);
+    const dots = $$(".reel__dots button", box);
+    let cur = 0, timer = 0, seen = false, hold = false;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const place = () => els.forEach((el, i) => {
+      let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      const a = Math.abs(d);
+      el.style.setProperty("--d", d); el.style.setProperty("--a", a); el.style.zIndex = 20 - a;
+      el.classList.toggle("is-on", d === 0); el.classList.toggle("is-far", a > 2);
+      el.tabIndex = d === 0 ? 0 : -1; el.setAttribute("aria-hidden", d !== 0);
+      dots[i].classList.toggle("on", d === 0);
+    });
+    const go = i => { cur = (i + n) % n; place(); play(); };
+    const play = () => { clearInterval(timer); if (!still && seen && !hold) timer = setInterval(() => { cur = (cur + 1) % n; place(); }, 3800); };
+    place();
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; play(); }, { threshold: .25 }).observe(box);
+    box.addEventListener("mouseenter", () => { hold = true; play(); });
+    box.addEventListener("mouseleave", () => { hold = false; play(); });
+    $(".reel__arr--prev", box).addEventListener("click", () => go(cur - 1));
+    $(".reel__arr--next", box).addEventListener("click", () => go(cur + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    let x0 = null, moved = false;
+    box.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+    box.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1)); } });
+    box.addEventListener("pointercancel", () => { x0 = null; });
     const fill = () => $$(".reel__view .mini[data-mini]", reel).forEach(m => { if (!m.childElementCount) m.innerHTML = renderSite(siteById(m.dataset.mini), { motion: 1, thumb: true }); });
     const fit = () => $$(".reel__view", reel).forEach(v => { const m = $(".mini", v); if (m) m.style.transform = `scale(${v.clientWidth / 1280})`; });
     "requestIdleCallback" in window ? requestIdleCallback(() => { fill(); fit(); }) : setTimeout(() => { fill(); fit(); }, 300);
     addEventListener("resize", fit);
-    reel.addEventListener("click", e => { const c = e.target.closest("[data-concept]"); if (c) { e.preventDefault(); openModal(c.dataset.concept, c); } });
+    /* a side card first comes to the middle; the middle card opens */
+    reel.addEventListener("click", e => {
+      const it = e.target.closest(".reel__item"); if (!it) return;
+      if (moved) { moved = false; e.preventDefault(); return; }
+      const i = els.indexOf(it);
+      if (i !== cur) { e.preventDefault(); go(i); return; }
+      if (it.dataset.concept) { e.preventDefault(); openModal(it.dataset.concept, it); }
+    });
   }
 }
 
