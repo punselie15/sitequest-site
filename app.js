@@ -157,8 +157,10 @@ if (window.gsap && !REDUCED) {
 
 /* ============ Personalised hero: your name, blooming into a site ============ */
 const slug = n => (n || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "your-business";
-const me = Object.assign({ name: "", kind: "bakery", showName: false }, store.get("me", {}));
-const saveMe = () => store.set("me", me);
+/* the business name is only kept while the page is open; only the picked kind of business is remembered */
+const me = Object.assign({ kind: "bakery" }, store.get("me", {}), { name: "", showName: false });
+const saveMe = () => store.set("me", { kind: me.kind });
+saveMe();
 const HERO_KINDS = [["Café", "bakery"], ["Restaurant", "restaurant"], ["Shop", "shop"], ["Trades", "plumber"], ["Clinic", "dental"], ["Salon", "barber"], ["Hotel", "hotel"], ["App", "quill"]];
 const hero = (() => {
   const wrap = $(".hero__canvas-wrap"), view = $("#heroView"), input = $("#tryName"), kinds = $("#tryKinds");
@@ -226,7 +228,7 @@ const hero = (() => {
   };
   input.value = me.name;
   input.addEventListener("change", () => setTimeout(reveal, 260));
-  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { me.name = input.value.trim().slice(0, 32); saveMe(); render(); onNameChange(); }, 220); });
+  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { me.name = input.value.trim().slice(0, 32); const was = me.showName; me.showName = !!me.name; const tg = $("#showMe"); if (tg) tg.checked = me.showName; render(); onNameChange(); if (was !== me.showName && typeof renderGrid === "function") renderGrid(); }, 220); });
   $("#tryForm").addEventListener("submit", e => { e.preventDefault(); input.blur(); });
   kinds.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; picked = !(picked && me.kind === b.dataset.id); me.kind = b.dataset.id; saveMe(); render(); reveal(); });
   cta.addEventListener("click", () => {

@@ -1629,10 +1629,7 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
 }
 /* Desktop hero: the logo shows first; once the visitor types their own name (or picks a business),
    the logo makes way for their live homepage preview, as the label promises */
-@media (min-width: 861px) {
-  .hero__canvas-wrap.is-own .hero__brand { display: none; }
-  .hero__canvas-wrap.is-own .hero__brand ~ .hero__site { display: grid; }
-}
+
 
 /* ---- Hero carousel: the example sites in a 3D carousel ---- */
 .reel--car { --rw: clamp(250px, 42vw, 600px); position: relative; perspective: 1500px; height: calc(var(--rw) * .625 + 122px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -1661,6 +1658,8 @@ html[data-theme="dark"] #portfolio, html[data-theme="dark"] .build, html[data-th
 @media (max-width: 860px) {
   .hero { display: flex; flex-direction: column; align-items: stretch; }
   .hero > .reel { order: -1; width: 100%; margin-top: 0; margin-bottom: 18px; }
-  .hero__canvas-wrap:not(.is-own) { display: none; }
-  .hero:has(.hero__canvas-wrap.is-own) > .reel { order: 0; margin-top: 28px; margin-bottom: 0; }
+  .hero__canvas-wrap { display: none; }
 }
+
+/* the typed-name preview window is retired: the logo (computer) and the carousel (phone) stay put */
+.hero__site { display: none !important; }
